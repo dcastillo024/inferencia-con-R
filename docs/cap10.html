@@ -568,7 +568,7 @@ href="scripts/cap10.R"><code>cap10.R</code></a> y lea antes la página <a
 href="datos.html">Datos</a>.</p>
 </div>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>reg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">.p</span>(<span class="st">&quot;data/Record_Unificado_anonimo.csv&quot;</span>), <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>reg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">.p</span>(<span class="st">&quot;data/registro_simulado.csv&quot;</span>), <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>reg<span class="sc">$</span>Curso <span class="ot">&lt;-</span> <span class="fu">toupper</span>(reg<span class="sc">$</span>Curso)</span>
 <span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>reg <span class="ot">&lt;-</span> reg[<span class="sc">!</span><span class="fu">is.na</span>(reg<span class="sc">$</span>Ano) <span class="sc">&amp;</span> reg<span class="sc">$</span>Ano <span class="sc">&lt;=</span> <span class="dv">2026</span>, ]   <span class="co"># se descarta un registro con año inválido (2099)</span></span>
 <span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>reg<span class="sc">$</span>carrera <span class="ot">&lt;-</span> <span class="fu">sub</span>(<span class="st">&quot;[0-9]+$&quot;</span>, <span class="st">&quot;&quot;</span>, reg<span class="sc">$</span>Codigo_carrera)</span>
@@ -587,11 +587,11 @@ class="section level2">
 <span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>tabla_estado</span>
 <span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co">#&gt;  Aprobado Reprobado  Retirado </span></span>
-<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="co">#&gt;     49736      3541      1103</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="co">#&gt;     50583      3764      1023</span></span>
 <span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">prop.table</span>(tabla_estado), <span class="dv">1</span>)</span>
 <span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co">#&gt;  Aprobado Reprobado  Retirado </span></span>
-<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co">#&gt;      91.5       6.5       2.0</span></span></code></pre></div>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co">#&gt;      91.4       6.8       1.8</span></span></code></pre></div>
 </div>
 <div id="tablas-de-contingencia" class="section level3">
 <h3>Tablas de contingencia</h3>
@@ -599,34 +599,34 @@ class="section level2">
 <span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="fu">addmargins</span>(tc)</span>
 <span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="co">#&gt;        Estado</span></span>
 <span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">#&gt; Carrera Aprobado Reprobado Retirado   Sum</span></span>
-<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt;    ADMN     7052       489      139  7680</span></span>
-<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt;    EDUC    10833       634      300 11767</span></span>
-<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt;    ENFE     5771       333      149  6253</span></span>
-<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt;    ING      5334       704       95  6133</span></span>
-<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="co">#&gt;    PSIC     5750       423      144  6317</span></span>
-<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a><span class="co">#&gt;    TEO     14996       958      276 16230</span></span>
-<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="co">#&gt;    Sum     49736      3541     1103 54380</span></span></code></pre></div>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt;    ADMN     7120       534      137  7791</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt;    EDUC    10985       666      241 11892</span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt;    ENFE     5912       329      144  6385</span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt;    ING      5454       747       92  6293</span></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="co">#&gt;    PSIC     5858       472      131  6461</span></span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a><span class="co">#&gt;    TEO     15254      1016      278 16548</span></span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="co">#&gt;    Sum     50583      3764     1023 55370</span></span></code></pre></div>
 <div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">prop.table</span>(tc, <span class="dv">1</span>), <span class="dv">1</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="co">#&gt;        Estado</span></span>
 <span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="co">#&gt; Carrera Aprobado Reprobado Retirado</span></span>
-<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co">#&gt;    ADMN     91.8       6.4      1.8</span></span>
-<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt;    EDUC     92.1       5.4      2.5</span></span>
-<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co">#&gt;    ENFE     92.3       5.3      2.4</span></span>
-<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="co">#&gt;    ING      87.0      11.5      1.5</span></span>
-<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt;    PSIC     91.0       6.7      2.3</span></span>
-<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">#&gt;    TEO      92.4       5.9      1.7</span></span></code></pre></div>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co">#&gt;    ADMN     91.4       6.9      1.8</span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt;    EDUC     92.4       5.6      2.0</span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co">#&gt;    ENFE     92.6       5.2      2.3</span></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="co">#&gt;    ING      86.7      11.9      1.5</span></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt;    PSIC     90.7       7.3      2.0</span></span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">#&gt;    TEO      92.2       6.1      1.7</span></span></code></pre></div>
 <div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>pr <span class="ot">&lt;-</span> <span class="fu">prop.table</span>(tc, <span class="dv">1</span>)[, <span class="fu">c</span>(<span class="st">&quot;Aprobado&quot;</span>, <span class="st">&quot;Reprobado&quot;</span>, <span class="st">&quot;Retirado&quot;</span>)]</span>
 <span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="fu">par_libro</span>(); <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="fl">4.2</span>, <span class="fl">4.2</span>, <span class="dv">1</span>, <span class="fl">7.5</span>), <span class="at">xpd =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="fu">barplot</span>(<span class="fu">t</span>(<span class="dv">100</span> <span class="sc">*</span> pr), <span class="at">col =</span> <span class="fu">c</span>(COL[<span class="st">&quot;azul&quot;</span>], COL[<span class="st">&quot;rojo&quot;</span>], COL[<span class="st">&quot;oro&quot;</span>]), <span class="at">border =</span> <span class="st">&quot;white&quot;</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">70</span>, <span class="dv">100</span>), <span class="at">xpd =</span> <span class="cn">FALSE</span>,</span>
 <span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">&quot;Porcentaje dentro de la carrera&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;Carrera&quot;</span>)</span>
 <span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">&quot;topright&quot;</span>, <span class="at">inset =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.27</span>, <span class="dv">0</span>), <span class="fu">c</span>(<span class="st">&quot;Aprobado&quot;</span>, <span class="st">&quot;Reprobado&quot;</span>, <span class="st">&quot;Retirado&quot;</span>), <span class="at">fill =</span> <span class="fu">c</span>(COL[<span class="st">&quot;azul&quot;</span>], COL[<span class="st">&quot;rojo&quot;</span>], COL[<span class="st">&quot;oro&quot;</span>]), <span class="at">bty =</span> <span class="st">&quot;n&quot;</span>)</span></code></pre></div>
 <div class="figure">
-<img src="cap10_files/figure-html/fig-10-1-1.png" alt="Figura 10.1. Estado final de las notas por carrera (2015-2025), en porcentaje dentro de cada carrera. Las barras se recortan en el 70 % para que se aprecien las diferencias en reprobación (rojo) y retiro (dorado)." width="100%" />
+<img src="cap10_files/figure-html/fig-10-1-1.png" alt="Figura 10.1. Estado final de las notas por carrera (2015-2025), en porcentaje dentro de cada carrera. Las barras se recortan en el 70 % para que se aprecien las diferencias en reprobación (gris oscuro) y retiro (gris claro)." width="100%" />
 <p class="caption">
 Figura 10.1. Estado final de las notas por carrera (2015-2025), en
 porcentaje dentro de cada carrera. Las barras se recortan en el 70 %
-para que se aprecien las diferencias en reprobación (rojo) y retiro
-(dorado).
+para que se aprecien las diferencias en reprobación (gris oscuro) y
+retiro (gris claro).
 </p>
 </div>
 </div>
@@ -701,25 +701,25 @@ aprobación, concentra una frecuencia muy superior a la de sus vecinas.
 <span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>tn</span>
 <span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a><span class="co">#&gt;        Estado</span></span>
 <span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a><span class="co">#&gt; Nivel   Aprobado Reprobado Retirado</span></span>
-<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a><span class="co">#&gt;   Año 1     1468       279       40</span></span>
-<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a><span class="co">#&gt;   Año 2     1398       181       19</span></span>
-<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a><span class="co">#&gt;   Año 3     1097       102        6</span></span>
-<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a><span class="co">#&gt;   Año 4      972       112       24</span></span>
-<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a><span class="co">#&gt;   Año 5      399        30        6</span></span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a><span class="co">#&gt;   Año 1     1502       303       22</span></span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a><span class="co">#&gt;   Año 2     1502       207       26</span></span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a><span class="co">#&gt;   Año 3     1094        94       17</span></span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a><span class="co">#&gt;   Año 4     1006       105       17</span></span>
+<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a><span class="co">#&gt;   Año 5      352        40       10</span></span>
 <span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a><span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">prop.table</span>(tn, <span class="dv">1</span>), <span class="dv">1</span>)</span>
 <span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a><span class="co">#&gt;        Estado</span></span>
 <span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a><span class="co">#&gt; Nivel   Aprobado Reprobado Retirado</span></span>
-<span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a><span class="co">#&gt;   Año 1     82.1      15.6      2.2</span></span>
-<span id="cb10-14"><a href="#cb10-14" tabindex="-1"></a><span class="co">#&gt;   Año 2     87.5      11.3      1.2</span></span>
-<span id="cb10-15"><a href="#cb10-15" tabindex="-1"></a><span class="co">#&gt;   Año 3     91.0       8.5      0.5</span></span>
-<span id="cb10-16"><a href="#cb10-16" tabindex="-1"></a><span class="co">#&gt;   Año 4     87.7      10.1      2.2</span></span>
-<span id="cb10-17"><a href="#cb10-17" tabindex="-1"></a><span class="co">#&gt;   Año 5     91.7       6.9      1.4</span></span>
+<span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a><span class="co">#&gt;   Año 1     82.2      16.6      1.2</span></span>
+<span id="cb10-14"><a href="#cb10-14" tabindex="-1"></a><span class="co">#&gt;   Año 2     86.6      11.9      1.5</span></span>
+<span id="cb10-15"><a href="#cb10-15" tabindex="-1"></a><span class="co">#&gt;   Año 3     90.8       7.8      1.4</span></span>
+<span id="cb10-16"><a href="#cb10-16" tabindex="-1"></a><span class="co">#&gt;   Año 4     89.2       9.3      1.5</span></span>
+<span id="cb10-17"><a href="#cb10-17" tabindex="-1"></a><span class="co">#&gt;   Año 5     87.6      10.0      2.5</span></span>
 <span id="cb10-18"><a href="#cb10-18" tabindex="-1"></a><span class="fu">chisq.test</span>(tn)</span>
 <span id="cb10-19"><a href="#cb10-19" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb10-20"><a href="#cb10-20" tabindex="-1"></a><span class="co">#&gt;  Pearson&#39;s Chi-squared test</span></span>
 <span id="cb10-21"><a href="#cb10-21" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb10-22"><a href="#cb10-22" tabindex="-1"></a><span class="co">#&gt; data:  tn</span></span>
-<span id="cb10-23"><a href="#cb10-23" tabindex="-1"></a><span class="co">#&gt; X-squared = 72.5, df = 8, p-value = 1.6e-12</span></span></code></pre></div>
+<span id="cb10-23"><a href="#cb10-23" tabindex="-1"></a><span class="co">#&gt; X-squared = 69.6, df = 8, p-value = 6e-12</span></span></code></pre></div>
 </div>
 </div>
 <div id="frecuencias-esperadas-condiciones-y-prueba-exacta-de-fisher"
@@ -739,22 +739,22 @@ class="section level2">
 <span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a><span class="fu">round</span>(prueba_nivel<span class="sc">$</span>stdres, <span class="dv">2</span>)</span>
 <span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a><span class="co">#&gt;        Estado</span></span>
 <span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="co">#&gt; Nivel   Aprobado Reprobado Retirado</span></span>
-<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a><span class="co">#&gt;   Año 1    -7.20      6.51     2.80</span></span>
-<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a><span class="co">#&gt;   Año 2     0.71     -0.22    -1.36</span></span>
-<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a><span class="co">#&gt;   Año 3     4.68     -3.66    -3.30</span></span>
-<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a><span class="co">#&gt;   Año 4     0.82     -1.58     1.84</span></span>
-<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a><span class="co">#&gt;   Año 5     3.05     -3.11    -0.30</span></span></code></pre></div>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a><span class="co">#&gt;   Año 1    -6.61      7.35    -1.09</span></span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a><span class="co">#&gt;   Año 2    -0.11      0.05     0.15</span></span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a><span class="co">#&gt;   Año 3     4.70     -4.88    -0.16</span></span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a><span class="co">#&gt;   Año 4     2.77     -2.96     0.14</span></span>
+<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a><span class="co">#&gt;   Año 5     0.56     -1.24     1.77</span></span></code></pre></div>
 <div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">par_libro</span>(); <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="fl">4.2</span>, <span class="fl">4.2</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
 <span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>bp <span class="ot">&lt;-</span> <span class="fu">barplot</span>(<span class="fu">t</span>(sr), <span class="at">beside =</span> <span class="cn">TRUE</span>, <span class="at">col =</span> <span class="fu">ifelse</span>(<span class="fu">t</span>(sr) <span class="sc">&gt;</span> <span class="dv">0</span>, COL[<span class="st">&quot;azul&quot;</span>], COL[<span class="st">&quot;rojo&quot;</span>]), <span class="at">border =</span> <span class="cn">NA</span>,</span>
 <span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a>              <span class="at">ylab =</span> <span class="st">&quot;Residuo estandarizado&quot;</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">8</span>, <span class="dv">8</span>), <span class="at">names.arg =</span> <span class="fu">rownames</span>(sr))</span>
 <span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a><span class="fu">text</span>(bp, <span class="fu">ifelse</span>(<span class="fu">t</span>(sr) <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="fu">t</span>(sr) <span class="sc">+</span> <span class="fl">0.6</span>, <span class="fu">t</span>(sr) <span class="sc">-</span> <span class="fl">0.6</span>), <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">&quot;A&quot;</span>, <span class="st">&quot;R&quot;</span>, <span class="st">&quot;Ret&quot;</span>), <span class="fu">ncol</span>(<span class="fu">t</span>(sr))), <span class="at">cex =</span> <span class="fl">0.7</span>)</span>
 <span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">2</span>), <span class="at">lty =</span> <span class="dv">2</span>); <span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>)</span></code></pre></div>
 <div class="figure">
-<img src="cap10_files/figure-html/fig-10-4-1.png" alt="Figura 10.4. Residuos estandarizados de la tabla de estado final por año del curso (cursos IS, 2015-2025). Las barras rojas indican celdas con menos casos de los esperados bajo independencia y las azules, con más. Las líneas discontinuas marcan ±2." width="100%" />
+<img src="cap10_files/figure-html/fig-10-4-1.png" alt="Figura 10.4. Residuos estandarizados de la tabla de estado final por año del curso (cursos IS, 2015-2025). Las barras grises indican celdas con menos casos de los esperados bajo independencia y las negras, con más. Las líneas discontinuas marcan ±2." width="100%" />
 <p class="caption">
 Figura 10.4. Residuos estandarizados de la tabla de estado final por año
-del curso (cursos IS, 2015-2025). Las barras rojas indican celdas con
-menos casos de los esperados bajo independencia y las azules, con más.
+del curso (cursos IS, 2015-2025). Las barras grises indican celdas con
+menos casos de los esperados bajo independencia y las negras, con más.
 Las líneas discontinuas marcan ±2.
 </p>
 </div>
@@ -769,7 +769,7 @@ Las líneas discontinuas marcan ±2.
 <span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a>}</span>
 <span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a><span class="fu">c</span>(<span class="at">nivel_vs_estado =</span> <span class="fu">v_cramer</span>(tn), <span class="at">carrera_vs_estado =</span> <span class="fu">v_cramer</span>(tc), <span class="at">encuesta =</span> <span class="fu">v_cramer</span>(encuesta))</span>
 <span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a><span class="co">#&gt;   nivel_vs_estado carrera_vs_estado          encuesta </span></span>
-<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a><span class="co">#&gt;          0.076871          0.055394          0.272328</span></span></code></pre></div>
+<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a><span class="co">#&gt;          0.074327          0.055222          0.272328</span></span></code></pre></div>
 </div>
 <div id="la-paradoja-de-simpson" class="section level3">
 <h3>La paradoja de Simpson</h3>
@@ -795,12 +795,12 @@ class="section level2">
 <span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a>tg</span>
 <span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a><span class="co">#&gt;           </span></span>
 <span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a><span class="co">#&gt;            Aprobado Reprobado Retirado</span></span>
-<span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a><span class="co">#&gt;   Año 1        1468       279       40</span></span>
-<span id="cb16-7"><a href="#cb16-7" tabindex="-1"></a><span class="co">#&gt;   Año 2        1398       181       19</span></span>
-<span id="cb16-8"><a href="#cb16-8" tabindex="-1"></a><span class="co">#&gt;   Año 3        1097       102        6</span></span>
-<span id="cb16-9"><a href="#cb16-9" tabindex="-1"></a><span class="co">#&gt;   Años 4-5     1371       142       30</span></span>
+<span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a><span class="co">#&gt;   Año 1        1502       303       22</span></span>
+<span id="cb16-7"><a href="#cb16-7" tabindex="-1"></a><span class="co">#&gt;   Año 2        1502       207       26</span></span>
+<span id="cb16-8"><a href="#cb16-8" tabindex="-1"></a><span class="co">#&gt;   Año 3        1094        94       17</span></span>
+<span id="cb16-9"><a href="#cb16-9" tabindex="-1"></a><span class="co">#&gt;   Años 4-5     1358       145       27</span></span>
 <span id="cb16-10"><a href="#cb16-10" tabindex="-1"></a><span class="fu">min</span>(<span class="fu">chisq.test</span>(tg)<span class="sc">$</span>expected)       <span class="co"># el esperado mínimo sube</span></span>
-<span id="cb16-11"><a href="#cb16-11" tabindex="-1"></a><span class="co">#&gt; [1] 18.665</span></span></code></pre></div>
+<span id="cb16-11"><a href="#cb16-11" tabindex="-1"></a><span class="co">#&gt; [1] 17.605</span></span></code></pre></div>
 </div>
 <div id="privacidad-la-regla-de-las-celdas-pequeñas"
 class="section level3">
@@ -815,18 +815,18 @@ class="section level3">
 <span id="cb17-8"><a href="#cb17-8" tabindex="-1"></a><span class="fu">head</span>(cursos_pub, <span class="dv">6</span>)</span>
 <span id="cb17-9"><a href="#cb17-9" tabindex="-1"></a><span class="co">#&gt;        </span></span>
 <span id="cb17-10"><a href="#cb17-10" tabindex="-1"></a><span class="co">#&gt;         Aprobado Reprobado Retirado</span></span>
-<span id="cb17-11"><a href="#cb17-11" tabindex="-1"></a><span class="co">#&gt;   IS111       14         0        0</span></span>
-<span id="cb17-12"><a href="#cb17-12" tabindex="-1"></a><span class="co">#&gt;   IS112       17         0        0</span></span>
-<span id="cb17-13"><a href="#cb17-13" tabindex="-1"></a><span class="co">#&gt;   IS113       14                  0</span></span>
-<span id="cb17-14"><a href="#cb17-14" tabindex="-1"></a><span class="co">#&gt;   IS114       13                  0</span></span>
+<span id="cb17-11"><a href="#cb17-11" tabindex="-1"></a><span class="co">#&gt;   IS111       11         0        0</span></span>
+<span id="cb17-12"><a href="#cb17-12" tabindex="-1"></a><span class="co">#&gt;   IS112       15         0        0</span></span>
+<span id="cb17-13"><a href="#cb17-13" tabindex="-1"></a><span class="co">#&gt;   IS113       15         0        0</span></span>
+<span id="cb17-14"><a href="#cb17-14" tabindex="-1"></a><span class="co">#&gt;   IS114       10                  0</span></span>
 <span id="cb17-15"><a href="#cb17-15" tabindex="-1"></a><span class="co">#&gt;   IS115        9         0        0</span></span>
-<span id="cb17-16"><a href="#cb17-16" tabindex="-1"></a><span class="co">#&gt;   IS116                           0</span></span></code></pre></div>
+<span id="cb17-16"><a href="#cb17-16" tabindex="-1"></a><span class="co">#&gt;   IS116        5                  0</span></span></code></pre></div>
 </div>
 </div>
 <div id="desafío-de-integración-en-r" class="section level2">
 <h2>Desafío de integración en R</h2>
 <p><strong>Dos variables categóricas del registro.</strong> Elija dos
-variables categóricas del registro anonimizado (por ejemplo, carrera,
+variables categóricas del registro simulado (por ejemplo, carrera,
 estado de la nota, cuatrimestre, año del curso, período anterior o
 posterior a 2020) y formule una pregunta sobre su relación.</p>
 <p><strong>Parte A. Planteamiento.</strong> Defina la población (años,
@@ -886,7 +886,7 @@ errores y genere el informe.</p>
 </table>
 </div>
 
-<footer class="pie">Inferencia estadística con R · IS-241 Estadística Inferencial · Edición 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
+<footer class="pie">Inferencia estadística con R · Dodanim Castillo Arauz · Primera edición, 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
 
 
 </div>

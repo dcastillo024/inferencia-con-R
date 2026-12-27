@@ -15,7 +15,7 @@ La explicación de cada ejemplo está en el libro. Para trabajar en su computado
 
 ```{r cap10-setup, results='hide'}
 set.seed(2026)
-reg <- read.csv(.p("data/Record_Unificado_anonimo.csv"), encoding = "UTF-8")
+reg <- read.csv(.p("data/registro_simulado.csv"), encoding = "UTF-8")
 reg$Curso <- toupper(reg$Curso)
 reg <- reg[!is.na(reg$Ano) & reg$Ano <= 2026, ]   # se descarta un registro con año inválido (2099)
 reg$carrera <- sub("[0-9]+$", "", reg$Codigo_carrera)
@@ -48,7 +48,7 @@ addmargins(tc)
 round(100 * prop.table(tc, 1), 1)
 ```
 
-```{r fig-10-1, fig.cap="Figura 10.1. Estado final de las notas por carrera (2015-2025), en porcentaje dentro de cada carrera. Las barras se recortan en el 70 % para que se aprecien las diferencias en reprobación (rojo) y retiro (dorado).", fig.height=3.6}
+```{r fig-10-1, fig.cap="Figura 10.1. Estado final de las notas por carrera (2015-2025), en porcentaje dentro de cada carrera. Las barras se recortan en el 70 % para que se aprecien las diferencias en reprobación (gris oscuro) y retiro (gris claro).", fig.height=3.6}
 pr <- prop.table(tc, 1)[, c("Aprobado", "Reprobado", "Retirado")]
 par_libro(); par(mar = c(4.2, 4.2, 1, 7.5), xpd = TRUE)
 barplot(t(100 * pr), col = c(COL["azul"], COL["rojo"], COL["oro"]), border = "white", ylim = c(70, 100), xpd = FALSE,
@@ -158,7 +158,7 @@ round(prueba_nivel$stdres, 2)
 sr <- ct104$stdres
 ```
 
-```{r fig-10-4, fig.cap="Figura 10.4. Residuos estandarizados de la tabla de estado final por año del curso (cursos IS, 2015-2025). Las barras rojas indican celdas con menos casos de los esperados bajo independencia y las azules, con más. Las líneas discontinuas marcan ±2.", fig.height=3.6}
+```{r fig-10-4, fig.cap="Figura 10.4. Residuos estandarizados de la tabla de estado final por año del curso (cursos IS, 2015-2025). Las barras grises indican celdas con menos casos de los esperados bajo independencia y las negras, con más. Las líneas discontinuas marcan ±2.", fig.height=3.6}
 par_libro(); par(mar = c(4.2, 4.2, 1, 1))
 bp <- barplot(t(sr), beside = TRUE, col = ifelse(t(sr) > 0, COL["azul"], COL["rojo"]), border = NA,
               ylab = "Residuo estandarizado", ylim = c(-8, 8), names.arg = rownames(sr))
@@ -239,7 +239,7 @@ n_sup <- sum(cursos > 0 & cursos < 5)
 
 ## Desafío de integración en R
 
-**Dos variables categóricas del registro.** Elija dos variables categóricas del registro anonimizado (por ejemplo, carrera, estado de la nota, cuatrimestre, año del curso, período anterior o posterior a 2020) y formule una pregunta sobre su relación.
+**Dos variables categóricas del registro.** Elija dos variables categóricas del registro simulado (por ejemplo, carrera, estado de la nota, cuatrimestre, año del curso, período anterior o posterior a 2020) y formule una pregunta sobre su relación.
 
 **Parte A. Planteamiento.** Defina la población (años, carreras, cursos, qué estados de nota se incluyen), las variables y la hipótesis. Indique si la pregunta es de independencia o de homogeneidad y por qué.
 

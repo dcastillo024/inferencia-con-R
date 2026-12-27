@@ -7,7 +7,7 @@ source("_setup.R")
 ```
 
 
-Esta página resume, en forma de plantilla y lista de verificación, las recomendaciones del [capítulo 15](cap15.html). Está pensado para usarse al escribir los informes de los desafíos, de los laboratorios y del proyecto ABP.
+Este apéndice resume, en forma de plantilla y lista de verificación, las recomendaciones del capítulo 15. Está pensado para usarse al escribir los informes de los desafíos y de un proyecto final.
 
 ## G.1 Plantilla de informe
 

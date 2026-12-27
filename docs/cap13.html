@@ -568,7 +568,7 @@ href="scripts/cap13.R"><code>cap13.R</code></a> y lea antes la página <a
 href="datos.html">Datos</a>.</p>
 </div>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>reg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">.p</span>(<span class="st">&quot;data/Record_Unificado_anonimo.csv&quot;</span>), <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>reg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">.p</span>(<span class="st">&quot;data/registro_simulado.csv&quot;</span>), <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>reg<span class="sc">$</span>Curso <span class="ot">&lt;-</span> <span class="fu">toupper</span>(reg<span class="sc">$</span>Curso)</span>
 <span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>reg <span class="ot">&lt;-</span> reg[<span class="sc">!</span><span class="fu">is.na</span>(reg<span class="sc">$</span>Ano) <span class="sc">&amp;</span> reg<span class="sc">$</span>Ano <span class="sc">&lt;=</span> <span class="dv">2026</span>, ]   <span class="co"># se descarta un registro con año inválido (2099)</span></span>
 <span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>reg<span class="sc">$</span>carrera <span class="ot">&lt;-</span> <span class="fu">sub</span>(<span class="st">&quot;[0-9]+$&quot;</span>, <span class="st">&quot;&quot;</span>, reg<span class="sc">$</span>Codigo_carrera)</span>
@@ -635,11 +635,11 @@ medias, por el que siempre pasa la recta.
 <span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>     <span class="at">xlim =</span> <span class="fu">range</span>(cw[, <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>)]), <span class="at">ylim =</span> <span class="fu">range</span>(cw[, <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>)]))</span>
 <span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="fu">abline</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> COL[<span class="st">&quot;gris&quot;</span>]); <span class="fu">abline</span>(m_reg, <span class="at">col =</span> COL[<span class="st">&quot;rojo&quot;</span>], <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div>
 <div class="figure">
-<img src="cap13_files/figure-html/fig-13-3-1.png" alt="Figura 13.3. Nota media de cada curso del registro en 2010-2019 y en 2020-2025 (registro anonimizado; cursos con al menos 15 notas en cada período). La recta de regresión (roja) es menos inclinada que la diagonal (gris, discontinua): regresión hacia la media." width="100%" />
+<img src="cap13_files/figure-html/fig-13-3-1.png" alt="Figura 13.3. Nota media de cada curso del registro en 2010-2019 y en 2020-2025 (registro simulado; cursos con al menos 15 notas en cada período). La recta de regresión (gris oscuro) es menos inclinada que la diagonal (gris, discontinua): regresión hacia la media." width="100%" />
 <p class="caption">
 Figura 13.3. Nota media de cada curso del registro en 2010-2019 y en
-2020-2025 (registro anonimizado; cursos con al menos 15 notas en cada
-período). La recta de regresión (roja) es menos inclinada que la
+2020-2025 (registro simulado; cursos con al menos 15 notas en cada
+período). La recta de regresión (gris oscuro) es menos inclinada que la
 diagonal (gris, discontinua): regresión hacia la media.
 </p>
 </div>
@@ -712,11 +712,11 @@ class="section level2">
 <span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a><span class="fu">polygon</span>(<span class="fu">c</span>(xs<span class="sc">$</span>asistencia, <span class="fu">rev</span>(xs<span class="sc">$</span>asistencia)), <span class="fu">c</span>(bc[, <span class="dv">2</span>], <span class="fu">rev</span>(bc[, <span class="dv">3</span>])), <span class="at">col =</span> <span class="fu">adjustcolor</span>(COL[<span class="st">&quot;azul&quot;</span>], <span class="fl">0.35</span>), <span class="at">border =</span> <span class="cn">NA</span>)</span>
 <span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a><span class="fu">lines</span>(xs<span class="sc">$</span>asistencia, bc[, <span class="dv">1</span>], <span class="at">col =</span> COL[<span class="st">&quot;rojo&quot;</span>], <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div>
 <div class="figure">
-<img src="cap13_files/figure-html/fig-13-4-1.png" alt="Figura 13.5. Recta ajustada con la banda de confianza del 95 % para la media (azul) y la banda de predicción del 95 % para observaciones individuales (dorado). La banda de predicción es mucho más ancha y contiene a la gran mayoría de los puntos." width="100%" />
+<img src="cap13_files/figure-html/fig-13-4-1.png" alt="Figura 13.5. Recta ajustada con la banda de confianza del 95 % para la media (gris oscuro) y la banda de predicción del 95 % para observaciones individuales (gris claro). La banda de predicción es mucho más ancha y contiene a la gran mayoría de los puntos." width="100%" />
 <p class="caption">
 Figura 13.5. Recta ajustada con la banda de confianza del 95 % para la
-media (azul) y la banda de predicción del 95 % para observaciones
-individuales (dorado). La banda de predicción es mucho más ancha y
+media (gris oscuro) y la banda de predicción del 95 % para observaciones
+individuales (gris claro). La banda de predicción es mucho más ancha y
 contiene a la gran mayoría de los puntos.
 </p>
 </div>
@@ -790,7 +790,7 @@ es lineal.
 <p><strong>Un modelo simple del registro, validado con otro
 período.</strong> El objetivo es ajustar, diagnosticar y validar un
 modelo de regresión lineal simple con datos agregados del registro
-anonimizado.</p>
+simulado.</p>
 <p><strong>Parte A. Planteamiento.</strong> Defina unidades de análisis
 agregadas (por ejemplo, cursos o combinaciones de curso y año) y dos
 variables numéricas: una explicativa y una respuesta. Algunas opciones:
@@ -851,7 +851,7 @@ errores y genere el informe.</p>
 </table>
 </div>
 
-<footer class="pie">Inferencia estadística con R · IS-241 Estadística Inferencial · Edición 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
+<footer class="pie">Inferencia estadística con R · Dodanim Castillo Arauz · Primera edición, 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
 
 
 </div>

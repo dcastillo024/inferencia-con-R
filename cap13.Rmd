@@ -15,7 +15,7 @@ La explicación de cada ejemplo está en el libro. Para trabajar en su computado
 
 ```{r cap13-setup, results='hide'}
 set.seed(2026)
-reg <- read.csv(.p("data/Record_Unificado_anonimo.csv"), encoding = "UTF-8")
+reg <- read.csv(.p("data/registro_simulado.csv"), encoding = "UTF-8")
 reg$Curso <- toupper(reg$Curso)
 reg <- reg[!is.na(reg$Ano) & reg$Ano <= 2026, ]   # se descarta un registro con año inválido (2099)
 reg$carrera <- sub("[0-9]+$", "", reg$Codigo_carrera)
@@ -76,7 +76,7 @@ m_reg <- lm(media_despues ~ media_antes, data = cw); br <- coef(m_reg); sr <- su
 cr <- cor(cw$media_antes, cw$media_despues)
 ```
 
-```{r fig-13-3, fig.cap="Figura 13.3. Nota media de cada curso del registro en 2010-2019 y en 2020-2025 (registro anonimizado; cursos con al menos 15 notas en cada período). La recta de regresión (roja) es menos inclinada que la diagonal (gris, discontinua): regresión hacia la media.", fig.height=3.6}
+```{r fig-13-3, fig.cap="Figura 13.3. Nota media de cada curso del registro en 2010-2019 y en 2020-2025 (registro simulado; cursos con al menos 15 notas en cada período). La recta de regresión (gris oscuro) es menos inclinada que la diagonal (gris, discontinua): regresión hacia la media.", fig.height=3.6}
 par_libro()
 plot(cw$media_antes, cw$media_despues, pch = 16, col = adjustcolor(COL["azul"], 0.7), xlab = "Nota media 2010-2019", ylab = "Nota media 2020-2025",
      xlim = range(cw[, c(2, 4)]), ylim = range(cw[, c(2, 4)]))
@@ -129,7 +129,7 @@ pc90 <- predict(m1, data.frame(asistencia = 90), interval = "confidence")
 pp90 <- predict(m1, data.frame(asistencia = 90), interval = "prediction")
 ```
 
-```{r fig-13-4, fig.cap="Figura 13.5. Recta ajustada con la banda de confianza del 95 % para la media (azul) y la banda de predicción del 95 % para observaciones individuales (dorado). La banda de predicción es mucho más ancha y contiene a la gran mayoría de los puntos.", fig.height=3.6}
+```{r fig-13-4, fig.cap="Figura 13.5. Recta ajustada con la banda de confianza del 95 % para la media (gris oscuro) y la banda de predicción del 95 % para observaciones individuales (gris claro). La banda de predicción es mucho más ancha y contiene a la gran mayoría de los puntos.", fig.height=3.6}
 xs <- data.frame(asistencia = seq(min(curso$asistencia), max(curso$asistencia), length.out = 100))
 bc <- predict(m1, xs, interval = "confidence"); bp <- predict(m1, xs, interval = "prediction")
 par_libro()
@@ -198,7 +198,7 @@ recm_ing <- sqrt(mean((pru$media_despues - pru$media_antes)^2))
 
 ## Desafío de integración en R
 
-**Un modelo simple del registro, validado con otro período.** El objetivo es ajustar, diagnosticar y validar un modelo de regresión lineal simple con datos agregados del registro anonimizado.
+**Un modelo simple del registro, validado con otro período.** El objetivo es ajustar, diagnosticar y validar un modelo de regresión lineal simple con datos agregados del registro simulado.
 
 **Parte A. Planteamiento.** Defina unidades de análisis agregadas (por ejemplo, cursos o combinaciones de curso y año) y dos variables numéricas: una explicativa y una respuesta. Algunas opciones: la nota media de cada curso en un período y en el siguiente; la tasa de reprobación de cada curso y su nota media; la nota media de un curso y su número de estudiantes. Formule la pregunta y justifique cuál es la variable explicativa. Todas las unidades deben tener al menos 15 notas.
 

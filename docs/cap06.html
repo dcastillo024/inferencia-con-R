@@ -568,7 +568,7 @@ href="scripts/cap06.R"><code>cap06.R</code></a> y lea antes la página <a
 href="datos.html">Datos</a>.</p>
 </div>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>reg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">.p</span>(<span class="st">&quot;data/Record_Unificado_anonimo.csv&quot;</span>), <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>reg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">.p</span>(<span class="st">&quot;data/registro_simulado.csv&quot;</span>), <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>reg<span class="sc">$</span>Curso <span class="ot">&lt;-</span> <span class="fu">toupper</span>(reg<span class="sc">$</span>Curso)</span>
 <span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>is <span class="ot">&lt;-</span> <span class="fu">subset</span>(reg, <span class="fu">grepl</span>(<span class="st">&quot;^IS&quot;</span>, Curso) <span class="sc">&amp;</span> EstadoNota <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;Aprobado&quot;</span>, <span class="st">&quot;Reprobado&quot;</span>))</span>
 <span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>is<span class="sc">$</span>Periodo2 <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(is<span class="sc">$</span>Ano <span class="sc">&gt;=</span> <span class="dv">2020</span>, <span class="st">&quot;2020 en adelante&quot;</span>, <span class="st">&quot;Antes de 2020&quot;</span>)</span></code></pre></div>
@@ -690,7 +690,7 @@ segundo parcial.
 <div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>reprob <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">sum</span>(is<span class="sc">$</span>EstadoNota[is<span class="sc">$</span>Ano <span class="sc">&gt;=</span> <span class="dv">2020</span>] <span class="sc">==</span> <span class="st">&quot;Reprobado&quot;</span>), <span class="fu">sum</span>(is<span class="sc">$</span>EstadoNota[is<span class="sc">$</span>Ano <span class="sc">&lt;</span> <span class="dv">2020</span>] <span class="sc">==</span> <span class="st">&quot;Reprobado&quot;</span>))</span>
 <span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>total  <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">sum</span>(is<span class="sc">$</span>Ano <span class="sc">&gt;=</span> <span class="dv">2020</span>), <span class="fu">sum</span>(is<span class="sc">$</span>Ano <span class="sc">&lt;</span> <span class="dv">2020</span>))</span>
 <span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="fu">prop.test</span>(reprob, total)<span class="sc">$</span>conf.int        <span class="co"># (desde 2020) − (antes de 2020)</span></span>
-<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co">#&gt; [1] -0.041005 -0.013637</span></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co">#&gt; [1] -0.0363858 -0.0092964</span></span>
 <span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">#&gt; attr(,&quot;conf.level&quot;)</span></span>
 <span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt; [1] 0.95</span></span></code></pre></div>
 <div
@@ -703,7 +703,7 @@ datos</h3>
 <span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>  <span class="at">riesgo_relativo =</span> p_post <span class="sc">/</span> p_pre,</span>
 <span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>  <span class="at">razon_odds =</span> (p_post <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> p_post)) <span class="sc">/</span> (p_pre <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> p_pre)))</span>
 <span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="co">#&gt;      diferencia riesgo_relativo      razon_odds </span></span>
-<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a><span class="co">#&gt;       -0.027321        0.805827        0.780995</span></span></code></pre></div>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a><span class="co">#&gt;       -0.022841        0.835922        0.814314</span></span></code></pre></div>
 </div>
 </div>
 <div id="cociente-de-dos-varianzas" class="section level2">
@@ -778,9 +778,9 @@ tamaño de cada grupo, para tres tamaños de la diferencia (σ = 30, α =
 </div>
 <div id="desafío-de-integración-en-r" class="section level2">
 <h2>Desafío de integración en R</h2>
-<p><strong>El plan de muestreo del proyecto ABP.</strong> En este
-desafío usted construirá una herramienta para calcular tamaños de
-muestra y la aplicará a la pregunta de su proyecto.</p>
+<p><strong>El plan de muestreo de un proyecto.</strong> En este desafío
+usted construirá una herramienta para calcular tamaños de muestra y la
+aplicará a la pregunta de su proyecto.</p>
 <p><strong>Parte A. Funciones.</strong> Escriba en R dos funciones
 documentadas:
 <code>n_media(E, sigma, conf = 0.95, N = Inf, respuesta = 1)</code> y
@@ -788,14 +788,14 @@ documentadas:
 (esta última para la diferencia de dos medias con grupos del mismo
 tamaño). Compruebe que reproducen los resultados del ejemplo 6.7 y del
 ejercicio 6.</p>
-<p><strong>Parte B. Datos previos.</strong> Con el registro anonimizado,
+<p><strong>Parte B. Datos previos.</strong> Con el registro simulado,
 estime la desviación estándar de la nota final de un curso relacionado
 con su proyecto (o de los cursos IS en conjunto). Construya, con el
 capítulo 5, un intervalo para esa desviación y use su límite superior
 como valor conservador de <span
 class="math inline">\(\sigma\)</span>.</p>
 <p><strong>Parte C. Plan.</strong> Para la pregunta principal de su
-proyecto ABP, calcule el tamaño de muestra necesario con dos márgenes de
+proyecto, calcule el tamaño de muestra necesario con dos márgenes de
 error distintos y dos tasas de respuesta plausibles. Presente los
 resultados en una tabla y una figura que muestre cómo cambia <span
 class="math inline">\(n\)</span> con el margen de error.</p>
@@ -834,7 +834,7 @@ errores, con el informe en HTML o Word.</p>
 </table>
 </div>
 
-<footer class="pie">Inferencia estadística con R · IS-241 Estadística Inferencial · Edición 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
+<footer class="pie">Inferencia estadística con R · Dodanim Castillo Arauz · Primera edición, 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
 
 
 </div>

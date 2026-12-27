@@ -7,7 +7,7 @@ source("_setup.R")
 ```
 
 
-Las fórmulas del libro, ordenadas por tipo de problema. La notación es la del texto: $n$ es el tamaño de muestra, $\bar{x}$ y $s$ la media y la desviación estándar muestrales, $\hat{p}$ la proporción muestral, $z_{\alpha/2}$ y $t_{\alpha/2,\nu}$ los valores críticos de la normal y de la t (página [Tablas](tablas.html)).
+Las fórmulas del libro, ordenadas por tipo de problema. La notación es la del texto: $n$ es el tamaño de muestra, $\bar{x}$ y $s$ la media y la desviación estándar muestrales, $\hat{p}$ la proporción muestral, $z_{\alpha/2}$ y $t_{\alpha/2,\nu}$ los valores críticos de la normal y de la t (apéndice C).
 
 ## E.1 Modelos de probabilidad (capítulo 1)
 
@@ -80,7 +80,8 @@ Las fórmulas del libro, ordenadas por tipo de problema. La notación es la del 
 - Independencia y homogeneidad: $E_{ij} = f_i c_j/n$, $\chi^2 = \sum\sum (O_{ij} - E_{ij})^2/E_{ij}$, gl $= (r-1)(c-1)$.
 - Condiciones: esperados $\ge 1$ y no más del 20 % menores que 5. Si no: `fisher.test` o agrupar.
 - Residuo estandarizado: $(O_{ij} - E_{ij})/\sqrt{E_{ij}(1 - f_i/n)(1 - c_j/n)}$.
-- V de Cramér: $V = \sqrt{\chi^2/(n(\min(r,c)-1))}$. IC de la razón de odds: $\exp\left(\ln OR \pm z\sqrt{1/a + 1/b + 1/c + 1/d}\right)$.
+- V de Cramér: $V = \sqrt{\chi^2/(n(\min(r,c)-1))}$.
+- IC de la razón de odds: $\exp\left(\ln OR \pm z\sqrt{1/a + 1/b + 1/c + 1/d}\right)$.
 
 ## E.7 Análisis de varianza (capítulo 11)
 

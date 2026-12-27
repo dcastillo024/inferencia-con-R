@@ -567,7 +567,7 @@ href="scripts/cap08.R"><code>cap08.R</code></a> y lea antes la página <a
 href="datos.html">Datos</a>.</p>
 </div>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>reg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">.p</span>(<span class="st">&quot;data/Record_Unificado_anonimo.csv&quot;</span>), <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>reg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">.p</span>(<span class="st">&quot;data/registro_simulado.csv&quot;</span>), <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>reg<span class="sc">$</span>Curso <span class="ot">&lt;-</span> <span class="fu">toupper</span>(reg<span class="sc">$</span>Curso)</span>
 <span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>reg <span class="ot">&lt;-</span> reg[<span class="sc">!</span><span class="fu">is.na</span>(reg<span class="sc">$</span>Ano) <span class="sc">&amp;</span> reg<span class="sc">$</span>Ano <span class="sc">&lt;=</span> <span class="dv">2026</span>, ]   <span class="co"># se descarta un registro con año inválido (2099)</span></span>
 <span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>is241 <span class="ot">&lt;-</span> reg[reg<span class="sc">$</span>Curso <span class="sc">==</span> <span class="st">&quot;IS241&quot;</span> <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(reg<span class="sc">$</span>Nota) <span class="sc">&amp;</span> reg<span class="sc">$</span>Nota <span class="sc">&gt;</span> <span class="dv">0</span>, ]</span>
@@ -582,13 +582,13 @@ href="datos.html">Datos</a>.</p>
 <span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co">#&gt;  One Sample t-test</span></span>
 <span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co">#&gt; data:  is241$Nota</span></span>
-<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt; t = -1.32, df = 148, p-value = 0.19</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt; t = -0.98, df = 135, p-value = 0.33</span></span>
 <span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co">#&gt; alternative hypothesis: true mean is not equal to 75</span></span>
 <span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co">#&gt; 95 percent confidence interval:</span></span>
-<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co">#&gt;  70.885 75.813</span></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co">#&gt;  71.752 76.096</span></span>
 <span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co">#&gt; sample estimates:</span></span>
 <span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co">#&gt; mean of x </span></span>
-<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="co">#&gt;    73.349</span></span></code></pre></div>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="co">#&gt;    73.924</span></span></code></pre></div>
 </div>
 <div id="la-prueba-t-paso-a-paso-con-una-muestra-pequeña"
 class="section level3">
@@ -674,10 +674,10 @@ normal.
 <span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="fu">barplot</span>(pk, <span class="at">names.arg =</span> k, <span class="at">col =</span> <span class="fu">ifelse</span>(k <span class="sc">&gt;=</span> <span class="dv">14</span>, COL[<span class="st">&quot;rojo&quot;</span>], COL[<span class="st">&quot;gris&quot;</span>]), <span class="at">border =</span> <span class="cn">NA</span>,</span>
 <span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">&quot;Número de discos que fallan&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Probabilidad bajo H₀&quot;</span>)</span></code></pre></div>
 <div class="figure">
-<img src="cap08_files/figure-html/fig-8-2-1.png" alt="Figura 8.3. Distribución del número de fallas en 600 discos si la tasa real fuera del 1 % (H₀). Las barras rojas forman el valor p: la probabilidad de 14 o más fallas. El valor observado está muy lejos de lo que H₀ predice (unas 6 fallas)." width="100%" />
+<img src="cap08_files/figure-html/fig-8-2-1.png" alt="Figura 8.3. Distribución del número de fallas en 600 discos si la tasa real fuera del 1 % (H₀). Las barras grises forman el valor p: la probabilidad de 14 o más fallas. El valor observado está muy lejos de lo que H₀ predice (unas 6 fallas)." width="100%" />
 <p class="caption">
 Figura 8.3. Distribución del número de fallas en 600 discos si la tasa
-real fuera del 1 % (H₀). Las barras rojas forman el valor p: la
+real fuera del 1 % (H₀). Las barras grises forman el valor p: la
 probabilidad de 14 o más fallas. El valor observado está muy lejos de lo
 que H₀ predice (unas 6 fallas).
 </p>
@@ -722,12 +722,12 @@ fallas es discreto.
 <span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="fu">lines</span>(d, uni, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> COL[<span class="st">&quot;oro&quot;</span>]); <span class="fu">abline</span>(<span class="at">h =</span> <span class="fl">0.05</span>, <span class="at">lty =</span> <span class="dv">3</span>)</span>
 <span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">&quot;top&quot;</span>, <span class="fu">c</span>(<span class="st">&quot;Bilateral&quot;</span>, <span class="st">&quot;Unilateral derecha&quot;</span>), <span class="at">col =</span> <span class="fu">c</span>(COL[<span class="st">&quot;azul&quot;</span>], COL[<span class="st">&quot;oro&quot;</span>]), <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">bty =</span> <span class="st">&quot;n&quot;</span>)</span></code></pre></div>
 <div class="figure">
-<img src="cap08_files/figure-html/fig-8-3-1.png" alt="Figura 8.5. Potencia de una prueba z (n = 25, σ = 1, α = 0,05) según el efecto real. La prueba unilateral derecha (dorado) es más potente que la bilateral (azul) cuando el efecto es positivo, pero su potencia es prácticamente nula cuando el efecto es negativo." width="100%" />
+<img src="cap08_files/figure-html/fig-8-3-1.png" alt="Figura 8.5. Potencia de una prueba z (n = 25, σ = 1, α = 0,05) según el efecto real. La prueba unilateral derecha (gris claro) es más potente que la bilateral (negro) cuando el efecto es positivo, pero su potencia es prácticamente nula cuando el efecto es negativo." width="100%" />
 <p class="caption">
 Figura 8.5. Potencia de una prueba z (n = 25, σ = 1, α = 0,05) según el
-efecto real. La prueba unilateral derecha (dorado) es más potente que la
-bilateral (azul) cuando el efecto es positivo, pero su potencia es
-prácticamente nula cuando el efecto es negativo.
+efecto real. La prueba unilateral derecha (gris claro) es más potente
+que la bilateral (negro) cuando el efecto es positivo, pero su potencia
+es prácticamente nula cuando el efecto es negativo.
 </p>
 </div>
 </div>
@@ -746,9 +746,9 @@ prácticamente nula cuando el efecto es negativo.
 <span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a>         <span class="st">&quot;, valor p = &quot;</span>, <span class="fu">ifelse</span>(tt<span class="sc">$</span>p.value <span class="sc">&lt;</span> <span class="fl">0.0001</span>, <span class="st">&quot;&lt; 0,0001&quot;</span>, <span class="fu">f</span>(tt<span class="sc">$</span>p.value, <span class="dv">4</span>)), <span class="st">&quot;.&quot;</span>)</span>
 <span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a>}</span>
 <span id="cb12-13"><a href="#cb12-13" tabindex="-1"></a><span class="fu">informe_media</span>(is241<span class="sc">$</span>Nota, <span class="dv">75</span>, <span class="at">etiqueta =</span> <span class="st">&quot;la nota media de IS241&quot;</span>)</span>
-<span id="cb12-14"><a href="#cb12-14" tabindex="-1"></a><span class="co">#&gt; [1] &quot;No hay evidencia suficiente de que la nota media de IS241 es distinta de 75,0. Estimación: 73,3 (n = 149); IC 95 %: [70,9; 75,8]; t = -1,32, gl = 148, valor p = 0,1874.&quot;</span></span>
+<span id="cb12-14"><a href="#cb12-14" tabindex="-1"></a><span class="co">#&gt; [1] &quot;No hay evidencia suficiente de que la nota media de IS241 es distinta de 75,0. Estimación: 73,9 (n = 136); IC 95 %: [71,8; 76,1]; t = -0,98, gl = 135, valor p = 0,3290.&quot;</span></span>
 <span id="cb12-15"><a href="#cb12-15" tabindex="-1"></a><span class="fu">informe_media</span>(isrec<span class="sc">$</span>Nota, <span class="dv">80</span>, <span class="st">&quot;greater&quot;</span>, <span class="at">etiqueta =</span> <span class="st">&quot;la nota media de los cursos IS desde 2024&quot;</span>)</span>
-<span id="cb12-16"><a href="#cb12-16" tabindex="-1"></a><span class="co">#&gt; [1] &quot;Hay evidencia de que la nota media de los cursos IS desde 2024 es mayor que 80,0. Estimación: 84,4 (n = 1710); IC 95 %: [83,8; ∞]; t = 12,38, gl = 1709, valor p = &lt; 0,0001.&quot;</span></span>
+<span id="cb12-16"><a href="#cb12-16" tabindex="-1"></a><span class="co">#&gt; [1] &quot;Hay evidencia de que la nota media de los cursos IS desde 2024 es mayor que 80,0. Estimación: 84,9 (n = 1825); IC 95 %: [84,3; ∞]; t = 15,26, gl = 1824, valor p = &lt; 0,0001.&quot;</span></span>
 <span id="cb12-17"><a href="#cb12-17" tabindex="-1"></a><span class="fu">informe_media</span>(comp, <span class="dv">45</span>, <span class="st">&quot;less&quot;</span>, <span class="at">etiqueta =</span> <span class="st">&quot;el tiempo medio de compilación&quot;</span>, <span class="at">unidad =</span> <span class="st">&quot; s&quot;</span>)</span>
 <span id="cb12-18"><a href="#cb12-18" tabindex="-1"></a><span class="co">#&gt; [1] &quot;Hay evidencia de que el tiempo medio de compilación es menor que 45,0 s. Estimación: 41,5 s (n = 8); IC 95 %: [-∞; 42,9]; t = -4,66, gl = 7, valor p = 0,0012.&quot;</span></span></code></pre></div>
 </div>
@@ -817,7 +817,7 @@ intervalo</td>
 </table>
 </div>
 
-<footer class="pie">Inferencia estadística con R · IS-241 Estadística Inferencial · Edición 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
+<footer class="pie">Inferencia estadística con R · Dodanim Castillo Arauz · Primera edición, 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
 
 
 </div>

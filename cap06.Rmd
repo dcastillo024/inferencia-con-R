@@ -15,7 +15,7 @@ La explicación de cada ejemplo está en el libro. Para trabajar en su computado
 
 ```{r cap06-setup, results='hide'}
 set.seed(2026)
-reg <- read.csv(.p("data/Record_Unificado_anonimo.csv"), encoding = "UTF-8")
+reg <- read.csv(.p("data/registro_simulado.csv"), encoding = "UTF-8")
 reg$Curso <- toupper(reg$Curso)
 is <- subset(reg, grepl("^IS", Curso) & EstadoNota %in% c("Aprobado", "Reprobado"))
 is$Periodo2 <- ifelse(is$Ano >= 2020, "2020 en adelante", "Antes de 2020")
@@ -218,13 +218,13 @@ legend("bottomright", c("Diferencia 20", "Diferencia 15", "Diferencia 8"), col =
 
 ## Desafío de integración en R
 
-**El plan de muestreo del proyecto ABP.** En este desafío usted construirá una herramienta para calcular tamaños de muestra y la aplicará a la pregunta de su proyecto.
+**El plan de muestreo de un proyecto.** En este desafío usted construirá una herramienta para calcular tamaños de muestra y la aplicará a la pregunta de su proyecto.
 
 **Parte A. Funciones.** Escriba en R dos funciones documentadas: `n_media(E, sigma, conf = 0.95, N = Inf, respuesta = 1)` y `n_diferencia(E, sigma1, sigma2, conf = 0.95, respuesta = 1)` (esta última para la diferencia de dos medias con grupos del mismo tamaño). Compruebe que reproducen los resultados del ejemplo 6.7 y del ejercicio 6.
 
-**Parte B. Datos previos.** Con el registro anonimizado, estime la desviación estándar de la nota final de un curso relacionado con su proyecto (o de los cursos IS en conjunto). Construya, con el capítulo 5, un intervalo para esa desviación y use su límite superior como valor conservador de $\sigma$.
+**Parte B. Datos previos.** Con el registro simulado, estime la desviación estándar de la nota final de un curso relacionado con su proyecto (o de los cursos IS en conjunto). Construya, con el capítulo 5, un intervalo para esa desviación y use su límite superior como valor conservador de $\sigma$.
 
-**Parte C. Plan.** Para la pregunta principal de su proyecto ABP, calcule el tamaño de muestra necesario con dos márgenes de error distintos y dos tasas de respuesta plausibles. Presente los resultados en una tabla y una figura que muestre cómo cambia $n$ con el margen de error.
+**Parte C. Plan.** Para la pregunta principal de su proyecto, calcule el tamaño de muestra necesario con dos márgenes de error distintos y dos tasas de respuesta plausibles. Presente los resultados en una tabla y una figura que muestre cómo cambia $n$ con el margen de error.
 
 **Parte D. Justificación.** Redacte un plan de 200 a 250 palabras con: la pregunta y el parámetro, el diseño (independiente o pareado, y por qué), la precisión elegida y su justificación, el tamaño de muestra final con sus ajustes, y una evaluación honesta de su factibilidad.
 

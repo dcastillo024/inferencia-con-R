@@ -458,29 +458,51 @@ div.tocify {
 
 
 <div class="aviso">
-<p><strong>Cómo obtener el registro de notas.</strong> El archivo
-<code>Record_Unificado_anonimo.csv</code> no se publica en este sitio ni
-en el repositorio, porque contiene notas reales aunque no tenga
-identificadores. Los estudiantes del curso lo descargan desde Moodle y
-lo guardan en una carpeta <code>data/</code> junto a los scripts. Los
-ejemplos que usan conjuntos de datos de R (<code>mtcars</code>,
-<code>sleep</code>, <code>ToothGrowth</code>, etc.) funcionan sin ese
-archivo.</p>
+<p><strong>Descargar el registro.</strong> El archivo <a
+href="https://raw.githubusercontent.com/dcastillo024/inferencia-con-R/main/data/registro_simulado.csv"><code>registro_simulado.csv</code></a>
+está en la carpeta <code>data/</code> del repositorio. Si descarga el
+repositorio completo, ya viene incluido; si solo quiere los datos, use
+el enlace (clic derecho → <em>Guardar enlace como</em>). Los datos son
+<strong>simulados</strong>: no corresponden a personas ni a notas
+reales.</p>
 </div>
 <div id="b.1-origen" class="section level2">
 <h2>B.1 Origen</h2>
-<p>La mayoría de los ejemplos con datos reales del libro usan un solo
-archivo: <code>Record_Unificado_anonimo.csv</code>, un registro
-académico de notas de la institución. Cada fila corresponde a
+<p>La mayoría de los ejemplos del libro usan un solo archivo:
+<code>registro_simulado.csv</code>, un registro académico de notas de
+una universidad ficticia con seis escuelas principales (Teología,
+Educación, Administración, Enfermería, Psicología e Ingeniería en
+Sistemas) y algunos programas menores. Cada fila corresponde a
 <strong>una nota</strong>: la calificación que un estudiante obtuvo en
-un curso en un período determinado. El archivo tiene 111 417 filas y 24
-columnas, y abarca los años 198 a 2026.</p>
-<p>El archivo se obtuvo a partir del registro unificado de notas
-eliminando el identificador de cada estudiante (CIF) y cualquier otro
-dato personal. Por eso no es posible saber qué notas corresponden a una
-misma persona, ni seguir a un estudiante a lo largo del tiempo (véase el
-ejemplo 15.4). El libro trabaja exclusivamente con esta versión
-anonimizada.</p>
+un curso en un período determinado. El archivo tiene 113 049 filas y 24
+columnas, y abarca los años 1986 a 2026.</p>
+<p><strong>Los datos son simulados.</strong> Ninguna fila corresponde a
+una persona real ni a una nota real. El registro se generó con un modelo
+estadístico que reproduce la estructura y las imperfecciones típicas de
+un registro académico real:</p>
+<ul>
+<li>la organización en carreras, planes, cursos, períodos y secciones,
+con cursos que se abren o se dejan de ofrecer con los años;</li>
+<li>notas aprobadas entre 70 y 100 con una cola hacia la izquierda, una
+acumulación en 70 (la nota mínima de aprobación) y en 100, y
+reprobaciones que mezclan abandonos (nota 0) con notas bajas;</li>
+<li>diferencias entre carreras, entre cursos y entre secciones de un
+mismo curso, y cambios a lo largo del tiempo;</li>
+<li>estados poco frecuentes (convalidaciones, suficiencias, retiros,
+cursos en progreso) y algunos errores de captura deliberados, como notas
+cero con estado aprobado y un año 2099.</li>
+</ul>
+<p>Algunos patrones se incorporaron a propósito para que los ejemplos
+tengan algo que descubrir: por ejemplo, Programación I (IS122) funciona
+como un curso filtro, con más reprobación que los demás, y las notas de
+IS241 bajan a partir de 2020. Como en un registro real, el archivo no
+tiene un identificador de estudiante: no es posible saber qué notas
+corresponden a una misma persona, ni seguir a un estudiante a lo largo
+del tiempo (véase el ejemplo 15.4).</p>
+<p>Las conclusiones de los ejemplos son conclusiones sobre estos datos
+simulados y no describen a ninguna institución. Lo que sí se transfiere
+a datos reales es el razonamiento: cómo plantear la pregunta, qué
+filtros documentar, qué método elegir y cómo informar sus límites.</p>
 <p>Los demás ejemplos usan conjuntos de datos que vienen con R
 (<code>ToothGrowth</code>, <code>sleep</code>, <code>mtcars</code>,
 <code>airquality</code>, <code>faithful</code>, <code>cars</code>,
@@ -516,7 +538,7 @@ el texto.</p>
 algunas carreras tienen variantes con sufijo numérico según el plan</td>
 </tr>
 <tr class="odd">
-<td><code>Decripción_Carrera</code></td>
+<td><code>Descripción_Carrera</code></td>
 <td>Texto</td>
 <td>Nombre de la escuela o carrera</td>
 </tr>
@@ -599,9 +621,9 @@ período</td>
 </tr>
 </tbody>
 </table>
-<p><em>Tabla B.1. Variables del registro anonimizado. Las descripciones
-se basan en el contenido del archivo; algunas columnas técnicas no se
-usan en el libro.</em></p>
+<p><em>Tabla B.1. Variables del registro simulado. Las descripciones se
+basan en el contenido del archivo; algunas columnas técnicas no se usan
+en el libro.</em></p>
 </div>
 <div id="b.3-resúmenes-del-archivo" class="section level2">
 <h2>B.3 Resúmenes del archivo</h2>
@@ -617,43 +639,43 @@ menos de 5 notas).</caption>
 <tbody>
 <tr class="odd">
 <td align="left">Aprobado</td>
-<td align="right">94 171</td>
+<td align="right">95 744</td>
 </tr>
 <tr class="even">
 <td align="left">Reprobado</td>
-<td align="right">6 764</td>
+<td align="right">6 802</td>
 </tr>
 <tr class="odd">
 <td align="left">En progreso</td>
-<td align="right">4 528</td>
+<td align="right">4 441</td>
 </tr>
 <tr class="even">
 <td align="left">Reconocimiento - Convalidado</td>
-<td align="right">1 940</td>
+<td align="right">2 024</td>
 </tr>
 <tr class="odd">
 <td align="left">Retirado</td>
-<td align="right">1 467</td>
+<td align="right">1 485</td>
 </tr>
 <tr class="even">
 <td align="left">Tutoría</td>
-<td align="right">1 363</td>
+<td align="right">1 361</td>
 </tr>
 <tr class="odd">
 <td align="left">Suficiencia</td>
-<td align="right">874</td>
+<td align="right">905</td>
 </tr>
 <tr class="even">
 <td align="left">Convalidado</td>
-<td align="right">238</td>
+<td align="right">224</td>
 </tr>
 <tr class="odd">
 <td align="left">Tutoria</td>
-<td align="right">47</td>
+<td align="right">34</td>
 </tr>
 <tr class="even">
 <td align="left">En proceso</td>
-<td align="right">22</td>
+<td align="right">28</td>
 </tr>
 </tbody>
 </table>
@@ -669,55 +691,55 @@ códigos con menos de 5 notas).</caption>
 <tbody>
 <tr class="odd">
 <td align="left">TEO</td>
-<td align="right">35 150</td>
+<td align="right">35 362</td>
 </tr>
 <tr class="even">
 <td align="left">EDUC</td>
-<td align="right">27 029</td>
+<td align="right">27 368</td>
 </tr>
 <tr class="odd">
 <td align="left">ADMN</td>
-<td align="right">16 632</td>
+<td align="right">17 024</td>
 </tr>
 <tr class="even">
 <td align="left">ENFE</td>
-<td align="right">11 040</td>
+<td align="right">11 120</td>
 </tr>
 <tr class="odd">
 <td align="left">ING</td>
-<td align="right">10 336</td>
+<td align="right">10 623</td>
 </tr>
 <tr class="even">
 <td align="left">PSIC</td>
-<td align="right">9 429</td>
+<td align="right">9 708</td>
 </tr>
 <tr class="odd">
 <td align="left">TEOL</td>
-<td align="right">859</td>
+<td align="right">864</td>
 </tr>
 <tr class="even">
 <td align="left">SECR</td>
-<td align="right">457</td>
+<td align="right">485</td>
 </tr>
 <tr class="odd">
 <td align="left">TEC</td>
-<td align="right">245</td>
+<td align="right">248</td>
 </tr>
 <tr class="even">
-<td align="left">INGE</td>
-<td align="right">110</td>
-</tr>
-<tr class="odd">
 <td align="left">CRS-LIB</td>
-<td align="right">98</td>
-</tr>
-<tr class="even">
-<td align="left">COMPDEN</td>
-<td align="right">15</td>
+<td align="right">106</td>
 </tr>
 <tr class="odd">
+<td align="left">INGE</td>
+<td align="right">92</td>
+</tr>
+<tr class="even">
 <td align="left">DU</td>
-<td align="right">13</td>
+<td align="right">24</td>
+</tr>
+<tr class="odd">
+<td align="left">COMPDEN</td>
+<td align="right">21</td>
 </tr>
 </tbody>
 </table>
@@ -733,7 +755,7 @@ minúsculas distintas.</p>
 de plan (TEOL01 pasa a TEO, EDUC02 a EDUC), para agrupar a los
 estudiantes de una misma carrera.</p>
 <p>3. <strong>Año inválido.</strong> Se descarta un registro con año
-2099, que es un error de captura.</p>
+2099, un error de captura que el archivo incluye a propósito.</p>
 <p>4. <strong>Notas cero.</strong> Cuando el análisis se refiere a la
 nota obtenida, se excluyen las notas iguales a cero, que corresponden en
 su mayoría a cursos en progreso, retiros o ausencias. Cuando el análisis
@@ -749,10 +771,12 @@ corresponde.</p>
 </div>
 <div id="b.5-reglas-de-privacidad" class="section level2">
 <h2>B.5 Reglas de privacidad</h2>
-<p>El libro sigue cuatro reglas, que también se exigen en los desafíos y
-en el proyecto ABP:</p>
+<p>Aunque el registro del libro es simulado, los desafíos piden tratarlo
+como si fuera real, para practicar las cuatro reglas que se deben seguir
+con cualquier registro de personas:</p>
 <p>1. <strong>Solo datos anonimizados.</strong> Se trabaja
-exclusivamente con el archivo sin CIF. Ninguna versión con
+exclusivamente con una versión sin identificadores personales (nombre,
+número de carné o de identificación). Ninguna versión con
 identificadores se usa, se copia ni se distribuye.</p>
 <p>2. <strong>Ningún grupo con menos de 5 casos.</strong> Ninguna tabla
 ni figura muestra grupos o celdas con menos de 5 notas. Cuando hace
@@ -763,13 +787,12 @@ diferencia.</p>
 <p>4. <strong>Ningún intento de reidentificación.</strong> No se cruzan
 los datos con otras fuentes para identificar a personas, ni se publican
 combinaciones de variables que permitan hacerlo.</p>
-<p>Estas reglas protegen a los estudiantes cuyas notas forman el
-registro y, a la vez, enseñan una práctica que los futuros profesionales
-de la informática aplicarán con cualquier conjunto de datos sobre
-personas.</p>
+<p>En un registro real, estas reglas protegen a las personas cuyos datos
+forman el archivo. Practicarlas con datos simulados forma un hábito que
+cualquier profesional aplicará después con datos sobre personas.</p>
 </div>
 
-<footer class="pie">Inferencia estadística con R · IS-241 Estadística Inferencial · Edición 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
+<footer class="pie">Inferencia estadística con R · Dodanim Castillo Arauz · Primera edición, 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
 
 
 </div>

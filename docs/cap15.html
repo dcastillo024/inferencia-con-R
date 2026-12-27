@@ -568,7 +568,7 @@ href="scripts/cap15.R"><code>cap15.R</code></a> y lea antes la página <a
 href="datos.html">Datos</a>.</p>
 </div>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>reg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">.p</span>(<span class="st">&quot;data/Record_Unificado_anonimo.csv&quot;</span>), <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>reg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">.p</span>(<span class="st">&quot;data/registro_simulado.csv&quot;</span>), <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>reg<span class="sc">$</span>Curso <span class="ot">&lt;-</span> <span class="fu">toupper</span>(reg<span class="sc">$</span>Curso)</span>
 <span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>reg <span class="ot">&lt;-</span> reg[<span class="sc">!</span><span class="fu">is.na</span>(reg<span class="sc">$</span>Ano) <span class="sc">&amp;</span> reg<span class="sc">$</span>Ano <span class="sc">&lt;=</span> <span class="dv">2026</span>, ]   <span class="co"># se descarta un registro con año inválido (2099)</span></span>
 <span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>reg<span class="sc">$</span>carrera <span class="ot">&lt;-</span> <span class="fu">sub</span>(<span class="st">&quot;[0-9]+$&quot;</span>, <span class="st">&quot;&quot;</span>, reg<span class="sc">$</span>Codigo_carrera)</span>
@@ -608,7 +608,7 @@ recuadro remite al capítulo correspondiente.
 <div id="buenas-prácticas" class="section level3">
 <h3>Buenas prácticas</h3>
 <div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="co"># Esqueleto mínimo de un análisis reproducible</span></span>
-<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>datos <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;datos/Record_Unificado_anonimo.csv&quot;</span>, <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>datos <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;datos/registro_simulado.csv&quot;</span>, <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>datos <span class="ot">&lt;-</span> <span class="fu">subset</span>(datos, Ano <span class="sc">&gt;=</span> <span class="dv">2015</span> <span class="sc">&amp;</span> Ano <span class="sc">&lt;=</span> <span class="dv">2025</span> <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(Nota) <span class="sc">&amp;</span> Nota <span class="sc">&gt;</span> <span class="dv">0</span>)   <span class="co"># decisión documentada</span></span>
 <span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
 <span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>resultado <span class="ot">&lt;-</span> <span class="fu">t.test</span>(Nota <span class="sc">~</span> Ano <span class="sc">&gt;=</span> <span class="dv">2020</span>, <span class="at">data =</span> <span class="fu">subset</span>(datos, Curso <span class="sc">==</span> <span class="st">&quot;IS241&quot;</span>))</span>
@@ -659,9 +659,10 @@ incluye el rango habitual de notas.
 <div id="desafío-de-integración-en-r" class="section level2">
 <h2>Desafío de integración en R</h2>
 <p><strong>Una pregunta propia, de principio a fin.</strong> El desafío
-final del curso es responder una pregunta de investigación propia con el
-registro anonimizado y entregar un informe reproducible de unas tres
-páginas, que será la base del proyecto ABP y de su defensa oral.</p>
+final del libro es responder una pregunta de investigación propia con el
+registro simulado y entregar un informe reproducible de unas tres
+páginas, que puede servir como proyecto final de un curso y como base de
+una defensa oral.</p>
 <p><strong>Parte A. Pregunta.</strong> Formule una pregunta relevante
 para la gestión académica o para los estudiantes que pueda responderse
 con el registro. Justifique por qué importa.</p>
@@ -721,7 +722,7 @@ gráficos)</td>
 </table>
 </div>
 
-<footer class="pie">Inferencia estadística con R · IS-241 Estadística Inferencial · Edición 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
+<footer class="pie">Inferencia estadística con R · Dodanim Castillo Arauz · Primera edición, 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
 
 
 </div>

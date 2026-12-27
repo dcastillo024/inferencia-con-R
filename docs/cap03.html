@@ -568,7 +568,7 @@ href="scripts/cap03.R"><code>cap03.R</code></a> y lea antes la página <a
 href="datos.html">Datos</a>.</p>
 </div>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>reg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">.p</span>(<span class="st">&quot;data/Record_Unificado_anonimo.csv&quot;</span>), <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>reg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">.p</span>(<span class="st">&quot;data/registro_simulado.csv&quot;</span>), <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>reg<span class="sc">$</span>Curso <span class="ot">&lt;-</span> <span class="fu">toupper</span>(reg<span class="sc">$</span>Curso)</span>
 <span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>carreras <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;TEO&quot;</span>, <span class="st">&quot;EDUC&quot;</span>, <span class="st">&quot;ADMN&quot;</span>, <span class="st">&quot;ENFE&quot;</span>, <span class="st">&quot;PSIC&quot;</span>, <span class="st">&quot;ING&quot;</span>)</span>
 <span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>pob <span class="ot">&lt;-</span> <span class="fu">subset</span>(reg, Ano <span class="sc">&gt;=</span> <span class="dv">2015</span> <span class="sc">&amp;</span> EstadoNota <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;Aprobado&quot;</span>, <span class="st">&quot;Reprobado&quot;</span>) <span class="sc">&amp;</span> Nota <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> Codigo_carrera <span class="sc">%in%</span> carreras)</span>
@@ -578,7 +578,7 @@ href="datos.html">Datos</a>.</p>
 <h2>3.1 El estadístico como variable aleatoria</h2>
 <div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="fu">replicate</span>(<span class="dv">3</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(notas, <span class="dv">25</span>)))</span>
-<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt; [1] 86.549 84.332 84.940</span></span></code></pre></div>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt; [1] 88.203 85.480 86.350</span></span></code></pre></div>
 <div id="cada-estadístico-tiene-su-propia-distribución-muestral"
 class="section level3">
 <h3>Cada estadístico tiene su propia distribución muestral</h3>
@@ -601,7 +601,7 @@ tienen distinta dispersión.
 </div>
 <div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">ee_media =</span> <span class="fu">sd</span>(medias), <span class="at">ee_mediana =</span> <span class="fu">sd</span>(medianas)), <span class="dv">3</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="co">#&gt;   ee_media ee_mediana </span></span>
-<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="co">#&gt;      2.662      2.579</span></span></code></pre></div>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="co">#&gt;      2.575      2.950</span></span></code></pre></div>
 </div>
 </div>
 <div id="distribución-muestral-de-la-media-y-error-estándar"
@@ -777,8 +777,8 @@ histogramas coinciden con las densidades teóricas (curvas).
 </div>
 <div id="desafío-de-integración-en-r" class="section level2">
 <h2>Desafío de integración en R</h2>
-<p><strong>Poner a prueba el teorema central del límite con datos
-reales.</strong> En este desafío usted tratará el registro anonimizado
+<p><strong>Poner a prueba el teorema central del límite con el
+registro.</strong> En este desafío usted tratará el registro simulado
 como población y comprobará empíricamente qué tan rápido se cumple el
 TLC para variables con distinta forma.</p>
 <p><strong>Parte A. Tres poblaciones.</strong> Del registro (notas con
@@ -839,7 +839,7 @@ de muestra</td>
 </table>
 </div>
 
-<footer class="pie">Inferencia estadística con R · IS-241 Estadística Inferencial · Edición 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
+<footer class="pie">Inferencia estadística con R · Dodanim Castillo Arauz · Primera edición, 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
 
 
 </div>

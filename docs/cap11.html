@@ -568,7 +568,7 @@ href="scripts/cap11.R"><code>cap11.R</code></a> y lea antes la página <a
 href="datos.html">Datos</a>.</p>
 </div>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>reg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">.p</span>(<span class="st">&quot;data/Record_Unificado_anonimo.csv&quot;</span>), <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>reg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">.p</span>(<span class="st">&quot;data/registro_simulado.csv&quot;</span>), <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>reg<span class="sc">$</span>Curso <span class="ot">&lt;-</span> <span class="fu">toupper</span>(reg<span class="sc">$</span>Curso)</span>
 <span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>reg <span class="ot">&lt;-</span> reg[<span class="sc">!</span><span class="fu">is.na</span>(reg<span class="sc">$</span>Ano) <span class="sc">&amp;</span> reg<span class="sc">$</span>Ano <span class="sc">&lt;=</span> <span class="dv">2026</span>, ]   <span class="co"># se descarta un registro con año inválido (2099)</span></span>
 <span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>reg<span class="sc">$</span>carrera <span class="ot">&lt;-</span> <span class="fu">sub</span>(<span class="st">&quot;[0-9]+$&quot;</span>, <span class="st">&quot;&quot;</span>, reg<span class="sc">$</span>Codigo_carrera)</span>
@@ -661,8 +661,8 @@ class="section level3">
 <div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>modelo_prog <span class="ot">&lt;-</span> <span class="fu">aov</span>(Nota <span class="sc">~</span> Curso, <span class="at">data =</span> prog)</span>
 <span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="fu">summary</span>(modelo_prog)</span>
 <span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="co">#&gt;              Df Sum Sq Mean Sq F value  Pr(&gt;F)    </span></span>
-<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">#&gt; Curso         3  11416    3805      12 1.3e-07 ***</span></span>
-<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">#&gt; Residuals   496 157256     317                    </span></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">#&gt; Curso         3  16909    5636    21.7 2.7e-13 ***</span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">#&gt; Residuals   552 143423     260                    </span></span>
 <span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt; ---</span></span>
 <span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt; Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</span></span></code></pre></div>
 </div>
@@ -692,7 +692,7 @@ normales de los residuos; la cola izquierda se aparta de la recta.
 <span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a><span class="co">#&gt;  One-way analysis of means (not assuming equal variances)</span></span>
 <span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="co">#&gt; data:  Nota and Curso</span></span>
-<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a><span class="co">#&gt; F = 9.74, num df = 3, denom df = 274, p-value = 4e-06</span></span></code></pre></div>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a><span class="co">#&gt; F = 17.2, num df = 3, denom df = 287, p-value = 2.7e-10</span></span></code></pre></div>
 </div>
 <div id="transformar-la-variable" class="section level3">
 <h3>Transformar la variable</h3>
@@ -733,12 +733,12 @@ más dispersión; la raíz cuadrada iguala bastante las dispersiones.
 <span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a><span class="co">#&gt; $Curso</span></span>
 <span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a><span class="co">#&gt;                          diff     lwr     upr   p adj</span></span>
-<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a><span class="co">#&gt; Prog. II-Prog. I      10.5413  4.9471 16.1356 0.00001</span></span>
-<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a><span class="co">#&gt; Prog. III-Prog. I      7.3698  1.8397 12.8999 0.00358</span></span>
-<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a><span class="co">#&gt; Estr. datos-Prog. I   11.7943  5.9423 17.6463 0.00000</span></span>
-<span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a><span class="co">#&gt; Prog. III-Prog. II    -3.1715 -9.0617  2.7186 0.50746</span></span>
-<span id="cb12-13"><a href="#cb12-13" tabindex="-1"></a><span class="co">#&gt; Estr. datos-Prog. II   1.2529 -4.9404  7.4463 0.95391</span></span>
-<span id="cb12-14"><a href="#cb12-14" tabindex="-1"></a><span class="co">#&gt; Estr. datos-Prog. III  4.4245 -1.7110 10.5600 0.24729</span></span></code></pre></div>
+<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a><span class="co">#&gt; Prog. II-Prog. I       9.9510  5.2448 14.6573 0.00000</span></span>
+<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a><span class="co">#&gt; Prog. III-Prog. I     10.9923  6.2634 15.7212 0.00000</span></span>
+<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a><span class="co">#&gt; Estr. datos-Prog. I   13.2848  8.2429 18.3266 0.00000</span></span>
+<span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a><span class="co">#&gt; Prog. III-Prog. II     1.0413 -4.1714  6.2539 0.95556</span></span>
+<span id="cb12-13"><a href="#cb12-13" tabindex="-1"></a><span class="co">#&gt; Estr. datos-Prog. II   3.3337 -2.1644  8.8319 0.40107</span></span>
+<span id="cb12-14"><a href="#cb12-14" tabindex="-1"></a><span class="co">#&gt; Estr. datos-Prog. III  2.2925 -3.2251  7.8100 0.70759</span></span></code></pre></div>
 <div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">par_libro</span>(); <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="fl">4.2</span>, <span class="dv">9</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
 <span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>d <span class="ot">&lt;-</span> tk2[, <span class="st">&quot;diff&quot;</span>]; y <span class="ot">&lt;-</span> <span class="fu">seq_along</span>(d)</span>
 <span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a><span class="fu">plot</span>(d, y, <span class="at">xlim =</span> <span class="fu">range</span>(tk2[, <span class="fu">c</span>(<span class="st">&quot;lwr&quot;</span>, <span class="st">&quot;upr&quot;</span>)]), <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">yaxt =</span> <span class="st">&quot;n&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;Diferencia de medias (puntos)&quot;</span>, <span class="at">col =</span> COL[<span class="st">&quot;azul&quot;</span>])</span>
@@ -763,9 +763,9 @@ diferencias significativas: las tres comparaciones con Programación I.
 <span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a><span class="co">#&gt; data:  prog$Nota and prog$Curso </span></span>
 <span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a><span class="co">#&gt;             Prog. I Prog. II Prog. III</span></span>
-<span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a><span class="co">#&gt; Prog. II    3e-05   -        -        </span></span>
-<span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a><span class="co">#&gt; Prog. III   0.01    0.16     -        </span></span>
-<span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a><span class="co">#&gt; Estr. datos 4e-06   0.42     0.05     </span></span>
+<span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a><span class="co">#&gt; Prog. II    8e-08   -        -        </span></span>
+<span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a><span class="co">#&gt; Prog. III   3e-07   0.52     -        </span></span>
+<span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a><span class="co">#&gt; Estr. datos 3e-10   0.09     0.43     </span></span>
 <span id="cb14-11"><a href="#cb14-11" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb14-12"><a href="#cb14-12" tabindex="-1"></a><span class="co">#&gt; P value adjustment method: holm</span></span></code></pre></div>
 </div>
@@ -783,7 +783,7 @@ class="section level3">
 <div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>eta2 <span class="ot">&lt;-</span> <span class="cf">function</span>(m) { s <span class="ot">&lt;-</span> <span class="fu">summary</span>(m)[[<span class="dv">1</span>]]; s[<span class="dv">1</span>, <span class="st">&quot;Sum Sq&quot;</span>] <span class="sc">/</span> <span class="fu">sum</span>(s[, <span class="st">&quot;Sum Sq&quot;</span>]) }</span>
 <span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a><span class="fu">c</span>(<span class="at">servidores =</span> <span class="fu">eta2</span>(modelo), <span class="at">programacion =</span> <span class="fu">eta2</span>(modelo_prog))</span>
 <span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a><span class="co">#&gt;   servidores programacion </span></span>
-<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a><span class="co">#&gt;      0.73518      0.06768</span></span></code></pre></div>
+<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a><span class="co">#&gt;      0.73518      0.10546</span></span></code></pre></div>
 </div>
 <div id="nociones-de-anova-de-dos-factores" class="section level2">
 <h2>11.7 Nociones de ANOVA de dos factores</h2>
@@ -875,7 +875,7 @@ errores y genere el informe.</p>
 </table>
 </div>
 
-<footer class="pie">Inferencia estadística con R · IS-241 Estadística Inferencial · Edición 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
+<footer class="pie">Inferencia estadística con R · Dodanim Castillo Arauz · Primera edición, 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
 
 
 </div>

@@ -568,7 +568,7 @@ href="scripts/cap09.R"><code>cap09.R</code></a> y lea antes la página <a
 href="datos.html">Datos</a>.</p>
 </div>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>reg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">.p</span>(<span class="st">&quot;data/Record_Unificado_anonimo.csv&quot;</span>), <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>reg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">.p</span>(<span class="st">&quot;data/registro_simulado.csv&quot;</span>), <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>reg<span class="sc">$</span>Curso <span class="ot">&lt;-</span> <span class="fu">toupper</span>(reg<span class="sc">$</span>Curso)</span>
 <span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>reg <span class="ot">&lt;-</span> reg[<span class="sc">!</span><span class="fu">is.na</span>(reg<span class="sc">$</span>Ano) <span class="sc">&amp;</span> reg<span class="sc">$</span>Ano <span class="sc">&lt;=</span> <span class="dv">2026</span>, ]   <span class="co"># se descarta un registro con año inválido (2099)</span></span>
 <span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>isn <span class="ot">&lt;-</span> reg[<span class="fu">grepl</span>(<span class="st">&quot;^IS&quot;</span>, reg<span class="sc">$</span>Curso) <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(reg<span class="sc">$</span>Nota) <span class="sc">&amp;</span> reg<span class="sc">$</span>Nota <span class="sc">&gt;</span> <span class="dv">0</span>, ]</span>
@@ -642,20 +642,20 @@ dentro de cada paciente.
 <span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>tab</span>
 <span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="co">#&gt;             reprobada</span></span>
 <span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co">#&gt;              FALSE TRUE</span></span>
-<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">#&gt;   2024+       1610  100</span></span>
-<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co">#&gt;   Hasta 2023  7061  971</span></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">#&gt;   2024+       1721  104</span></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co">#&gt;   Hasta 2023  7252  940</span></span>
 <span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="fu">prop.test</span>(tab[, <span class="st">&quot;TRUE&quot;</span>], <span class="fu">rowSums</span>(tab))</span>
 <span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="co">#&gt;  2-sample test for equality of proportions with continuity correction</span></span>
 <span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a><span class="co">#&gt; data:  tab[, &quot;TRUE&quot;] out of rowSums(tab)</span></span>
-<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="co">#&gt; X-squared = 55.5, df = 1, p-value = 9.4e-14</span></span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="co">#&gt; X-squared = 52.7, df = 1, p-value = 3.9e-13</span></span>
 <span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a><span class="co">#&gt; alternative hypothesis: two.sided</span></span>
 <span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a><span class="co">#&gt; 95 percent confidence interval:</span></span>
-<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a><span class="co">#&gt;  -0.075977 -0.048847</span></span>
+<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a><span class="co">#&gt;  -0.070773 -0.044746</span></span>
 <span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a><span class="co">#&gt; sample estimates:</span></span>
-<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a><span class="co">#&gt;  prop 1  prop 2 </span></span>
-<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a><span class="co">#&gt; 0.05848 0.12089</span></span></code></pre></div>
+<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a><span class="co">#&gt;   prop 1   prop 2 </span></span>
+<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a><span class="co">#&gt; 0.056986 0.114746</span></span></code></pre></div>
 <div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>anual <span class="ot">&lt;-</span> <span class="fu">aggregate</span>(<span class="fu">cbind</span>(<span class="at">rep =</span> Nota <span class="sc">&lt;</span> <span class="dv">70</span>, <span class="at">n =</span> <span class="dv">1</span>) <span class="sc">~</span> Ano, <span class="at">data =</span> <span class="fu">subset</span>(isn, Ano <span class="sc">&gt;=</span> <span class="dv">2015</span>), <span class="at">FUN =</span> sum)</span>
 <span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>anual <span class="ot">&lt;-</span> anual[anual<span class="sc">$</span>n <span class="sc">&gt;=</span> <span class="dv">5</span>, ]</span>
 <span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>w <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">mapply</span>(<span class="cf">function</span>(x, n) <span class="fu">prop.test</span>(x, n, <span class="at">correct =</span> <span class="cn">FALSE</span>)<span class="sc">$</span>conf.int, anual<span class="sc">$</span>rep, anual<span class="sc">$</span>n))</span>
@@ -754,7 +754,7 @@ muchas del grupo con mayor media.
 <span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a><span class="fu">d_cohen</span>(oj, vc)                                             <span class="co"># ToothGrowth</span></span>
 <span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a><span class="co">#&gt; [1] 0.49452</span></span>
 <span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a><span class="fu">d_cohen</span>(isn<span class="sc">$</span>Nota[isn<span class="sc">$</span>periodo <span class="sc">==</span> <span class="st">&quot;2024+&quot;</span>], isn<span class="sc">$</span>Nota[isn<span class="sc">$</span>periodo <span class="sc">==</span> <span class="st">&quot;Hasta 2023&quot;</span>])</span>
-<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a><span class="co">#&gt; [1] 0.38067</span></span></code></pre></div>
+<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a><span class="co">#&gt; [1] 0.31112</span></span></code></pre></div>
 </div>
 <div id="efectos-inflados-en-estudios-con-poca-potencia"
 class="section level3">
@@ -764,12 +764,12 @@ class="section level3">
 <span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a><span class="fu">hist</span>(sims[sig, <span class="st">&quot;d&quot;</span>], <span class="at">breaks =</span> <span class="dv">50</span>, <span class="at">col =</span> COL[<span class="st">&quot;azul&quot;</span>], <span class="at">border =</span> <span class="st">&quot;white&quot;</span>, <span class="at">add =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> <span class="fl">0.3</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> COL[<span class="st">&quot;rojo&quot;</span>])</span></code></pre></div>
 <div class="figure">
-<img src="cap09_files/figure-html/fig-9-winner-1.png" alt="Figura 9.5. Diferencias estimadas en 5000 estudios con 15 personas por grupo y un efecto real de 0,3 (línea discontinua). En azul, los estudios significativos (p &lt; 0,05): todos sobrestiman el efecto real, y algunos lo hacen por mucho." width="100%" />
+<img src="cap09_files/figure-html/fig-9-winner-1.png" alt="Figura 9.5. Diferencias estimadas en 5000 estudios con 15 personas por grupo y un efecto real de 0,3 (línea discontinua). En negro, los estudios significativos (p &lt; 0,05): todos sobrestiman el efecto real, y algunos lo hacen por mucho." width="100%" />
 <p class="caption">
 Figura 9.5. Diferencias estimadas en 5000 estudios con 15 personas por
-grupo y un efecto real de 0,3 (línea discontinua). En azul, los estudios
-significativos (p &lt; 0,05): todos sobrestiman el efecto real, y
-algunos lo hacen por mucho.
+grupo y un efecto real de 0,3 (línea discontinua). En negro, los
+estudios significativos (p &lt; 0,05): todos sobrestiman el efecto real,
+y algunos lo hacen por mucho.
 </p>
 </div>
 </div>
@@ -858,7 +858,7 @@ duración)</td>
 </table>
 </div>
 
-<footer class="pie">Inferencia estadística con R · IS-241 Estadística Inferencial · Edición 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
+<footer class="pie">Inferencia estadística con R · Dodanim Castillo Arauz · Primera edición, 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
 
 
 </div>

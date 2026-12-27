@@ -567,7 +567,7 @@ href="scripts/cap04.R"><code>cap04.R</code></a> y lea antes la página <a
 href="datos.html">Datos</a>.</p>
 </div>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>reg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">.p</span>(<span class="st">&quot;data/Record_Unificado_anonimo.csv&quot;</span>), <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>reg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">.p</span>(<span class="st">&quot;data/registro_simulado.csv&quot;</span>), <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>reg<span class="sc">$</span>Curso <span class="ot">&lt;-</span> <span class="fu">toupper</span>(reg<span class="sc">$</span>Curso)</span>
 <span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>is <span class="ot">&lt;-</span> <span class="fu">subset</span>(reg, <span class="fu">grepl</span>(<span class="st">&quot;^IS&quot;</span>, Curso))</span>
 <span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>notas241 <span class="ot">&lt;-</span> <span class="fu">subset</span>(reg, Curso <span class="sc">==</span> <span class="st">&quot;IS241&quot;</span> <span class="sc">&amp;</span> EstadoNota <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;Aprobado&quot;</span>, <span class="st">&quot;Reprobado&quot;</span>))</span></code></pre></div>
@@ -664,10 +664,10 @@ class="section level2">
 <span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">100</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span>
 <span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">&quot;bottomright&quot;</span>, <span class="fu">c</span>(<span class="st">&quot;Divide entre n − 1&quot;</span>, <span class="st">&quot;Divide entre n&quot;</span>), <span class="at">fill =</span> <span class="fu">c</span>(COL[<span class="st">&quot;azul&quot;</span>], COL[<span class="st">&quot;rojo&quot;</span>]), <span class="at">bty =</span> <span class="st">&quot;n&quot;</span>)</span></code></pre></div>
 <div class="figure">
-<img src="cap04_files/figure-html/fig-4-3-1.png" alt="Figura 4.4. Valor promedio de 20 000 estimaciones de σ² = 100 dividiendo entre n − 1 (azul) y entre n (rojo), según el tamaño de muestra. El primero acierta en promedio; el segundo subestima, sobre todo con muestras pequeñas." width="100%" />
+<img src="cap04_files/figure-html/fig-4-3-1.png" alt="Figura 4.4. Valor promedio de 20 000 estimaciones de σ² = 100 dividiendo entre n − 1 (negro) y entre n (gris), según el tamaño de muestra. El primero acierta en promedio; el segundo subestima, sobre todo con muestras pequeñas." width="100%" />
 <p class="caption">
 Figura 4.4. Valor promedio de 20 000 estimaciones de σ² = 100 dividiendo
-entre n − 1 (azul) y entre n (rojo), según el tamaño de muestra. El
+entre n − 1 (negro) y entre n (gris), según el tamaño de muestra. El
 primero acierta en promedio; el segundo subestima, sobre todo con
 muestras pequeñas.
 </p>
@@ -695,9 +695,9 @@ muestras pequeñas.
 <span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="fu">curve</span>(<span class="fu">loglik</span>(x), <span class="fl">0.6</span>, <span class="fl">0.97</span>, <span class="at">lwd =</span> <span class="fl">2.5</span>, <span class="at">col =</span> COL[<span class="st">&quot;azul&quot;</span>], <span class="at">xlab =</span> <span class="st">&quot;p&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Log-verosimilitud&quot;</span>)</span>
 <span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> x <span class="sc">/</span> n, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> COL[<span class="st">&quot;rojo&quot;</span>], <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div>
 <div class="figure">
-<img src="cap04_files/figure-html/fig-4-4-1.png" alt="Figura 4.5. Log-verosimilitud de la tasa de aprobación de IS-241. El máximo se alcanza en la proporción muestral (línea vertical). Cuanto más puntiaguda es la curva, más información aportan los datos sobre p." width="100%" />
+<img src="cap04_files/figure-html/fig-4-4-1.png" alt="Figura 4.5. Log-verosimilitud de la tasa de aprobación de IS241. El máximo se alcanza en la proporción muestral (línea vertical). Cuanto más puntiaguda es la curva, más información aportan los datos sobre p." width="100%" />
 <p class="caption">
-Figura 4.5. Log-verosimilitud de la tasa de aprobación de IS-241. El
+Figura 4.5. Log-verosimilitud de la tasa de aprobación de IS241. El
 máximo se alcanza en la proporción muestral (línea vertical). Cuanto más
 puntiaguda es la curva, más información aportan los datos sobre p.
 </p>
@@ -723,10 +723,10 @@ puntiaguda es la curva, más información aportan los datos sobre p.
 <span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a><span class="fu">curve</span>(<span class="fu">dgamma</span>(x, emv[<span class="dv">1</span>], emv[<span class="dv">2</span>]), <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">col =</span> COL[<span class="st">&quot;azul&quot;</span>], <span class="at">lwd =</span> <span class="fl">2.5</span>)</span>
 <span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">&quot;topright&quot;</span>, <span class="fu">c</span>(<span class="st">&quot;Momentos&quot;</span>, <span class="st">&quot;Máx. verosimilitud&quot;</span>), <span class="at">col =</span> <span class="fu">c</span>(COL[<span class="st">&quot;rojo&quot;</span>], COL[<span class="st">&quot;azul&quot;</span>]), <span class="at">lwd =</span> <span class="fl">2.5</span>, <span class="at">bty =</span> <span class="st">&quot;n&quot;</span>)</span></code></pre></div>
 <div class="figure">
-<img src="cap04_files/figure-html/fig-4-5-1.png" alt="Figura 4.6. Histograma de las concentraciones de ozono con dos ajustes gamma: método de los momentos (rojo) y máxima verosimilitud (azul). Con estos datos ambos ajustes son parecidos." width="100%" />
+<img src="cap04_files/figure-html/fig-4-5-1.png" alt="Figura 4.6. Histograma de las concentraciones de ozono con dos ajustes gamma: método de los momentos (gris) y máxima verosimilitud (negro). Con estos datos ambos ajustes son parecidos." width="100%" />
 <p class="caption">
 Figura 4.6. Histograma de las concentraciones de ozono con dos ajustes
-gamma: método de los momentos (rojo) y máxima verosimilitud (azul). Con
+gamma: método de los momentos (gris) y máxima verosimilitud (negro). Con
 estos datos ambos ajustes son parecidos.
 </p>
 </div>
@@ -755,21 +755,20 @@ más precisa.
 <span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>ee <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">/</span> aj<span class="sc">$</span>hessian)</span>
 <span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="fu">c</span>(<span class="at">emv =</span> aj<span class="sc">$</span>par, <span class="at">error_estandar =</span> ee, <span class="at">formula =</span> <span class="fu">sqrt</span>(aj<span class="sc">$</span>par <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> aj<span class="sc">$</span>par) <span class="sc">/</span> n))</span>
 <span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a><span class="co">#&gt;            emv error_estandar        formula </span></span>
-<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a><span class="co">#&gt;       0.845070       0.030364       0.030365</span></span></code></pre></div>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a><span class="co">#&gt;       0.856000       0.031401       0.031402</span></span></code></pre></div>
 </div>
 </div>
 <div id="desafío-de-integración-en-r" class="section level2">
 <h2>Desafío de integración en R</h2>
 <p><strong>Momentos frente a máxima verosimilitud.</strong> En este
-desafío comparará los dos métodos de estimación con datos reales y por
+desafío comparará los dos métodos de estimación con el registro y por
 simulación.</p>
 <p><strong>Parte A. Modelo para las notas.</strong> Del registro
-anonimizado, tome las notas finales de los cursos IS con estado
-«Aprobado» o «Reprobado» y nota mayor que cero. Transfórmelas en
-proporciones <span class="math inline">\(y = (\text{Nota} -
-0{,}5)/100\)</span>, que quedan en el intervalo (0, 1). La
-<strong>distribución beta</strong>, con parámetros <span
-class="math inline">\(a\)</span> y <span
+simulado, tome las notas finales de los cursos IS con estado «Aprobado»
+o «Reprobado» y nota mayor que cero. Transfórmelas en proporciones <span
+class="math inline">\(y = (\text{Nota} - 0{,}5)/100\)</span>, que quedan
+en el intervalo (0, 1). La <strong>distribución beta</strong>, con
+parámetros <span class="math inline">\(a\)</span> y <span
 class="math inline">\(b\)</span>, es un modelo flexible para
 proporciones; su media es <span class="math inline">\(a/(a+b)\)</span> y
 su varianza <span
@@ -820,7 +819,7 @@ errores, con el informe en HTML o Word.</p>
 </table>
 </div>
 
-<footer class="pie">Inferencia estadística con R · IS-241 Estadística Inferencial · Edición 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
+<footer class="pie">Inferencia estadística con R · Dodanim Castillo Arauz · Primera edición, 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
 
 
 </div>

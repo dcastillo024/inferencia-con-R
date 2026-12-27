@@ -1,12 +1,12 @@
-# Capítulo 1 · Inferencia estadística con R (IS-241, edición 2027)
+# Capítulo 1 · Inferencia estadística con R (primera edición, 2027)
 # Código del capítulo, en el orden del libro. Ejecútelo desde la carpeta del proyecto,
-# con R/funciones.R y data/Record_Unificado_anonimo.csv (descargado de Moodle).
+# con R/funciones.R y data/registro_simulado.csv (incluido en el repositorio).
 
 source("R/funciones.R")
 
 
 set.seed(2026)
-reg <- read.csv(.p("data/Record_Unificado_anonimo.csv"), encoding = "UTF-8")
+reg <- read.csv(.p("data/registro_simulado.csv"), encoding = "UTF-8")
 reg$Curso <- toupper(reg$Curso)
 notas241 <- subset(reg, Curso == "IS241" & EstadoNota %in% c("Aprobado", "Reprobado"))
 p_rep <- mean(notas241$EstadoNota == "Reprobado")
@@ -32,7 +32,7 @@ E_rep <- n_sec * p_rep; sd_rep <- sqrt(n_sec * p_rep * (1 - p_rep))
 P8 <- 1 - pbinom(7, n_sec, p_rep)
 q95 <- qbinom(0.95, n_sec, p_rep)
 
-n <- 30; p <- 0.155
+n <- 30; p <- 0.144
 1 - pbinom(7, n, p)       # P(X >= 8)
 qbinom(0.95, n, p)        # percentil 95
 par_libro()
@@ -41,16 +41,16 @@ barplot(dbinom(k, n, p), names.arg = k, col = ifelse(k >= 8, COL["rojo"], COL["a
         border = NA, xlab = "Número de reprobados", ylab = "Probabilidad")
 
 set.seed(2026)
-homog <- rbinom(1e5, 30, 0.155)
-heter <- rbinom(1e5, 20, 0.05) + rbinom(1e5, 10, 0.36)
+homog <- rbinom(1e5, 30, 0.144)
+heter <- rbinom(1e5, 20, 0.05) + rbinom(1e5, 10, 0.332)
 c(media_homog = mean(homog), media_heter = mean(heter))
 c(P8_homog = mean(homog >= 8), P8_heter = mean(heter >= 8))
 
 par(mfrow = c(1, 3)); par_libro()
 for (n in c(10, 30, 100)) {
-  k <- 0:max(8, round(n * 0.4)); pr <- dbinom(k, n, 0.155)
+  k <- 0:max(8, round(n * 0.4)); pr <- dbinom(k, n, 0.144)
   plot(k, pr, type = "h", lwd = 3, col = COL["azul"], xlab = "k", ylab = "P(X = k)", main = paste("n =", n))
-  curve(dnorm(x, n * 0.155, sqrt(n * 0.155 * 0.845)), add = TRUE, col = COL["oro"], lwd = 2)
+  curve(dnorm(x, n * 0.144, sqrt(n * 0.144 * 0.856)), add = TRUE, col = COL["oro"], lwd = 2)
 }
 
 Ph <- 1 - dhyper(0, 4, 46, 10)
@@ -110,9 +110,9 @@ lam_s <- 3
 p_esp <- exp(-lam_s * 1); q_90 <- qexp(0.90, lam_s) * 60
 
 set.seed(2026)
-sim <- rbinom(100000, size = 30, prob = 0.155)   # 100 000 secciones simuladas
+sim <- rbinom(100000, size = 30, prob = 0.144)   # 100 000 secciones simuladas
 mean(sim >= 8)                                   # frecuencia simulada
-1 - pbinom(7, 30, 0.155)                         # probabilidad exacta
+1 - pbinom(7, 30, 0.144)                         # probabilidad exacta
 
 set.seed(2026)
 colision_sim <- function(k, N = 10000, B = 4000)

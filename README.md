@@ -1,6 +1,6 @@
 # Inferencia estadística con R
 
-**Conocer en parte, decidir con evidencia** · Sitio de código del libro de texto del curso IS-241 Estadística Inferencial (edición 2027), de Dodanim Castillo A.
+**Conocer en parte, decidir con evidencia** · Sitio de código del libro *Inferencia estadística con R* (primera edición, 2027), de Dodanim Castillo Arauz.
 
 Sitio publicado: <https://dcastillo024.github.io/inferencia-con-R/>
 
@@ -15,19 +15,17 @@ Sitio publicado: <https://dcastillo024.github.io/inferencia-con-R/>
 | `_site.yml`, `estilos.css`, `_footer.html`, `_setup.R` | Configuración y estilo del sitio |
 | `herramientas/` | Scripts para regenerar el sitio |
 | `docs/` | Sitio construido (lo que publica GitHub Pages) |
-| `data/` | Carpeta vacía: aquí va el registro de notas, que **no** se publica |
+| `data/` | El registro simulado de notas (`registro_simulado.csv`) |
 
 ## Datos y privacidad
 
-El registro de notas anonimizado (`Record_Unificado_anonimo.csv`) no forma parte del repositorio: contiene notas reales, aunque no tenga identificadores. Los estudiantes lo descargan desde Moodle y lo guardan en `data/`. El archivo `.gitignore` impide subirlo por error. Ninguna tabla ni figura del sitio muestra grupos con menos de cinco casos.
-
-El solucionario de los desafíos es material del docente y tampoco está en el repositorio.
+El registro de notas (`data/registro_simulado.csv`) es **simulado**: reproduce la estructura de un registro académico real, pero no contiene datos de personas reales. Aun así, el libro lo trata como si fuera real y ninguna tabla ni figura del sitio muestra grupos con menos de cinco casos.
 
 ## Cómo usar el código
 
 1. Descargue el repositorio (botón **Code → Download ZIP**) o clónelo.
 2. Abra la carpeta como proyecto en RStudio.
-3. Copie el CSV del registro en `data/`.
+3. Compruebe que `data/registro_simulado.csv` está en la carpeta (viene incluido).
 4. Abra el script del capítulo (`scripts/capNN.R`) y ejecútelo.
 
 Todo el código usa solo R base.

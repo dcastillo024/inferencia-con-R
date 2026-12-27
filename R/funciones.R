@@ -19,7 +19,7 @@ ic <- function(a, b, d = 2) paste0("(", f(a, d), "; ", f(b, d), ")")   # interva
 fpv <- function(p) ifelse(p < 0.0001, "menor que 0,0001", f(p, 4))      # valor p
 
 # --- Lectura y limpieza del registro anonimizado (capítulos 1 a 15) ----------
-leer_registro <- function(ruta = "data/Record_Unificado_anonimo.csv") {
+leer_registro <- function(ruta = "data/registro_simulado.csv") {
   reg <- read.csv(ruta, encoding = "UTF-8")
   reg$Curso <- toupper(reg$Curso)                         # normaliza códigos de curso
   reg <- reg[!is.na(reg$Ano) & reg$Ano <= 2026, ]         # descarta un año inválido (2099)

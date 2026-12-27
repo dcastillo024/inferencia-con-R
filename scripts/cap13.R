@@ -1,12 +1,12 @@
-# Capítulo 13 · Inferencia estadística con R (IS-241, edición 2027)
+# Capítulo 13 · Inferencia estadística con R (primera edición, 2027)
 # Código del capítulo, en el orden del libro. Ejecútelo desde la carpeta del proyecto,
-# con R/funciones.R y data/Record_Unificado_anonimo.csv (descargado de Moodle).
+# con R/funciones.R y data/registro_simulado.csv (incluido en el repositorio).
 
 source("R/funciones.R")
 
 
 set.seed(2026)
-reg <- read.csv(.p("data/Record_Unificado_anonimo.csv"), encoding = "UTF-8")
+reg <- read.csv(.p("data/registro_simulado.csv"), encoding = "UTF-8")
 reg$Curso <- toupper(reg$Curso)
 reg <- reg[!is.na(reg$Ano) & reg$Ano <= 2026, ]   # se descarta un registro con año inválido (2099)
 reg$carrera <- sub("[0-9]+$", "", reg$Codigo_carrera)

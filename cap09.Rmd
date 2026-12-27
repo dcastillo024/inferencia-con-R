@@ -15,7 +15,7 @@ La explicación de cada ejemplo está en el libro. Para trabajar en su computado
 
 ```{r cap09-setup, results='hide'}
 set.seed(2026)
-reg <- read.csv(.p("data/Record_Unificado_anonimo.csv"), encoding = "UTF-8")
+reg <- read.csv(.p("data/registro_simulado.csv"), encoding = "UTF-8")
 reg$Curso <- toupper(reg$Curso)
 reg <- reg[!is.na(reg$Ano) & reg$Ano <= 2026, ]   # se descarta un registro con año inválido (2099)
 isn <- reg[grepl("^IS", reg$Curso) & !is.na(reg$Nota) & reg$Nota > 0, ]
@@ -184,7 +184,7 @@ sims <- t(replicate(5000, { x <- rnorm(15, 0.3); y <- rnorm(15); c(d = mean(x) -
 sig <- sims[, "p"] < 0.05
 ```
 
-```{r fig-9-winner, fig.cap="Figura 9.5. Diferencias estimadas en 5000 estudios con 15 personas por grupo y un efecto real de 0,3 (línea discontinua). En azul, los estudios significativos (p < 0,05): todos sobrestiman el efecto real, y algunos lo hacen por mucho.", fig.height=3.3}
+```{r fig-9-winner, fig.cap="Figura 9.5. Diferencias estimadas en 5000 estudios con 15 personas por grupo y un efecto real de 0,3 (línea discontinua). En negro, los estudios significativos (p < 0,05): todos sobrestiman el efecto real, y algunos lo hacen por mucho.", fig.height=3.3}
 par_libro()
 hist(sims[, "d"], breaks = 50, col = COL["gris"], border = "white", main = "", xlab = "Diferencia estimada", ylab = "Número de estudios")
 hist(sims[sig, "d"], breaks = 50, col = COL["azul"], border = "white", add = TRUE)

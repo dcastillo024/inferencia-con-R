@@ -6,13 +6,14 @@ title: "Tablas estadísticas"
 source("_setup.R")
 ```
 
+
 ```{r apC-setup, include=FALSE}
 if (!exists(".p")) source(if (file.exists("_setup.R")) "_setup.R" else "../_setup.R")
 fx <- function(x, d) formatC(x, format = "f", digits = d, decimal.mark = ",")
 ```
 
 
-Las tablas de esta página se generaron con R. Con R disponible, conviene usar directamente la función que se indica en cada caso: es más exacta y funciona con cualquier valor.
+Las tablas de este apéndice se generaron con R. Con R disponible, conviene usar directamente la función que se indica en cada caso: es más exacta y funciona con cualquier valor.
 
 ## C.1 Distribución normal estándar
 
@@ -89,4 +90,4 @@ Para $n > 30$ se usa la aproximación normal: $Z = (V - n(n+1)/4)/\sqrt{n(n+1)(2
 | $P(X = k)$ binomial | `dbinom(k, n, p)` | `DISTR.BINOM.N(k; n; p; FALSO)` |
 | $P(X = k)$ Poisson | `dpois(k, lambda)` | `POISSON.DIST(k; lambda; FALSO)` |
 
-*Tabla C.6. Funciones de R y de Excel (versión en español) para las distribuciones más usadas. Los libros de Excel del curso (Excel Demos) usan estas funciones.*
+*Tabla C.6. Funciones de R y de Excel (versión en español) para las distribuciones más usadas.*

@@ -568,7 +568,7 @@ href="scripts/cap07.R"><code>cap07.R</code></a> y lea antes la página <a
 href="datos.html">Datos</a>.</p>
 </div>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>reg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">.p</span>(<span class="st">&quot;data/Record_Unificado_anonimo.csv&quot;</span>), <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>reg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">.p</span>(<span class="st">&quot;data/registro_simulado.csv&quot;</span>), <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>reg<span class="sc">$</span>Curso <span class="ot">&lt;-</span> <span class="fu">toupper</span>(reg<span class="sc">$</span>Curso)</span>
 <span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>reg <span class="ot">&lt;-</span> reg[<span class="sc">!</span><span class="fu">is.na</span>(reg<span class="sc">$</span>Ano) <span class="sc">&amp;</span> reg<span class="sc">$</span>Ano <span class="sc">&lt;=</span> <span class="dv">2026</span>, ]   <span class="co"># se descarta un registro con año inválido (2099)</span></span></code></pre></div>
 <div id="estadístico-de-prueba-y-región-de-rechazo"
@@ -603,13 +603,13 @@ con α = 0,05. Izquierda: prueba bilateral (0,025 en cada cola, |z| &gt;
 <span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt;  Exact binomial test</span></span>
 <span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt; data:  sum(rec$Nota &lt; 70) and nrow(rec)</span></span>
-<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt; number of successes = 100, number of trials = 1710, p-value &lt;2e-16</span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt; number of successes = 104, number of trials = 1825, p-value &lt;2e-16</span></span>
 <span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="co">#&gt; alternative hypothesis: true probability of success is not equal to 0.12</span></span>
 <span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a><span class="co">#&gt; 95 percent confidence interval:</span></span>
-<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="co">#&gt;  0.047831 0.070672</span></span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="co">#&gt;  0.046796 0.068628</span></span>
 <span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a><span class="co">#&gt; sample estimates:</span></span>
 <span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a><span class="co">#&gt; probability of success </span></span>
-<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="co">#&gt;                0.05848</span></span></code></pre></div>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="co">#&gt;               0.056986</span></span></code></pre></div>
 </div>
 </div>
 <div id="el-valor-p" class="section level2">
@@ -683,12 +683,13 @@ igual de pequeño.
 <span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="co">#&gt;     beta potencia </span></span>
 <span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a><span class="co">#&gt;    0.196    0.804</span></span></code></pre></div>
 <div class="figure">
-<img src="cap07_files/figure-html/fig-7-3-1.png" alt="Figura 7.4. Errores tipo I (rojo) y tipo II (amarillo) para una prueba unilateral. La curva gris es la distribución del estadístico bajo H₀; la azul, bajo una alternativa con efecto 2,5. Izquierda: α = 0,05. Derecha: α = 0,01. Bajar α reduce el área roja pero agranda la amarilla." width="100%" />
+<img src="cap07_files/figure-html/fig-7-3-1.png" alt="Figura 7.4. Errores tipo I (gris oscuro) y tipo II (gris claro) para una prueba unilateral. La curva gris es la distribución del estadístico bajo H₀; la negra, bajo una alternativa con efecto 2,5. Izquierda: α = 0,05. Derecha: α = 0,01. Bajar α reduce el área gris oscura pero agranda la gris clara." width="100%" />
 <p class="caption">
-Figura 7.4. Errores tipo I (rojo) y tipo II (amarillo) para una prueba
-unilateral. La curva gris es la distribución del estadístico bajo H₀; la
-azul, bajo una alternativa con efecto 2,5. Izquierda: α = 0,05. Derecha:
-α = 0,01. Bajar α reduce el área roja pero agranda la amarilla.
+Figura 7.4. Errores tipo I (gris oscuro) y tipo II (gris claro) para una
+prueba unilateral. La curva gris es la distribución del estadístico bajo
+H₀; la negra, bajo una alternativa con efecto 2,5. Izquierda: α = 0,05.
+Derecha: α = 0,01. Bajar α reduce el área gris oscura pero agranda la
+gris clara.
 </p>
 </div>
 <pre><code>#&gt;     beta potencia 
@@ -787,7 +788,7 @@ efecto real de 0,5 desviaciones estándar en <strong>5</strong> de las 20
 pruebas. Calcule la proporción de esas 5 pruebas que se detectan con
 cada método. Discuta el costo, en potencia, de corregir.</p>
 <p><strong>Parte C. Aplicación al registro.</strong> Con el registro
-anonimizado, compare la nota media de los cursos IS con la de los demás
+simulado, compare la nota media de los cursos IS con la de los demás
 cursos <strong>en cada año</strong> desde 2015 (una prueba de Welch por
 año). Ajuste los valores p con Holm y con Benjamini-Hochberg. ¿Cuántas
 diferencias son significativas antes y después de la corrección?
@@ -826,7 +827,7 @@ errores, con el informe en HTML o Word.</p>
 </table>
 </div>
 
-<footer class="pie">Inferencia estadística con R · IS-241 Estadística Inferencial · Edición 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
+<footer class="pie">Inferencia estadística con R · Dodanim Castillo Arauz · Primera edición, 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
 
 
 </div>

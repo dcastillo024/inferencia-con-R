@@ -15,7 +15,7 @@ La explicación de cada ejemplo está en el libro. Para trabajar en su computado
 
 ```{r cap12-setup, results='hide'}
 set.seed(2026)
-reg <- read.csv(.p("data/Record_Unificado_anonimo.csv"), encoding = "UTF-8")
+reg <- read.csv(.p("data/registro_simulado.csv"), encoding = "UTF-8")
 reg$Curso <- toupper(reg$Curso)
 reg <- reg[!is.na(reg$Ano) & reg$Ano <= 2026, ]   # se descarta un registro con año inválido (2099)
 is241 <- reg[reg$Curso == "IS241" & !is.na(reg$Nota) & reg$Nota > 0, ]
@@ -35,7 +35,7 @@ tp <- t.test(post, pre, paired = TRUE); wp <- wilcox.test(post, pre, paired = TR
 sp <- binom.test(sum(dif < 0), sum(dif != 0))
 ```
 
-```{r fig-12-1, fig.cap="Figura 12.1. Diferencias de tiempo (después menos antes) en los doce servidores. Diez están ligeramente por debajo de cero (mejora) y dos muy por encima. La media (línea roja) queda arrastrada hacia arriba por los dos valores extremos; la mediana (línea azul) representa bien a la mayoría.", fig.height=3.2}
+```{r fig-12-1, fig.cap="Figura 12.1. Diferencias de tiempo (después menos antes) en los doce servidores. Diez están ligeramente por debajo de cero (mejora) y dos muy por encima. La media (línea gris) queda arrastrada hacia arriba por los dos valores extremos; la mediana (línea negra) representa bien a la mayoría.", fig.height=3.2}
 par_libro()
 plot(dif, 1:12, pch = 16, col = ifelse(dif > 0, COL["rojo"], COL["azul"]), xlab = "Diferencia (ms)", ylab = "Servidor", yaxt = "n")
 axis(2, at = 1:12, labels = 1:12, cex.axis = 0.7)
@@ -203,7 +203,7 @@ perm_test <- function(x, y, estad = function(a, b) mean(a) - mean(b), B = 10000)
 set.seed(2026); pm <- perm_test(desde, antes); pmed <- perm_test(desde, antes, estad = function(a, b) median(a) - median(b))
 ```
 
-```{r fig-12-4, fig.cap="Figura 12.5. Distribución de permutación de la diferencia de medias de las notas de IS241 (desde 2020 menos hasta 2019), con 10 000 permutaciones. La línea roja marca la diferencia observada y la de trazos, su simétrica. El valor p es la proporción de la distribución que queda fuera de ambas líneas.", fig.height=3.3}
+```{r fig-12-4, fig.cap="Figura 12.5. Distribución de permutación de la diferencia de medias de las notas de IS241 (desde 2020 menos hasta 2019), con 10 000 permutaciones. La línea gris marca la diferencia observada y la de trazos, su simétrica. El valor p es la proporción de la distribución que queda fuera de ambas líneas.", fig.height=3.3}
 par_libro()
 hist(pm$sim, breaks = 50, col = COL["gris"], border = "white", main = "", xlab = "Diferencia de medias bajo H₀", ylab = "Frecuencia")
 abline(v = pm$observado, col = COL["rojo"], lwd = 2); abline(v = -pm$observado, col = COL["rojo"], lwd = 2, lty = 2)
@@ -227,7 +227,7 @@ med_perm <- apply(signos, 1, function(s) median(s * abs(dif))); ppar <- mean(abs
 
 **Una prueba de permutación y un bootstrap desde cero.** El objetivo es programar los dos métodos de remuestreo sin usar paquetes y compararlos con las pruebas clásicas.
 
-**Parte A. Datos.** Elija dos grupos del registro anonimizado con al menos 20 notas cada uno (por ejemplo, un curso en dos períodos, o dos cursos de una misma línea). Describa los grupos con un diagrama de cajas, medias, medianas y desviaciones estándar.
+**Parte A. Datos.** Elija dos grupos del registro simulado con al menos 20 notas cada uno (por ejemplo, un curso en dos períodos, o dos cursos de una misma línea). Describa los grupos con un diagrama de cajas, medias, medianas y desviaciones estándar.
 
 **Parte B. Prueba de permutación.** Escriba una función `perm_test(x, y, estad, B)` que devuelva el estadístico observado, el valor p bilateral y la distribución de permutación. Aplíquela a la diferencia de medias y a la diferencia de medianas, y grafique ambas distribuciones.
 

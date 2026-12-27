@@ -15,7 +15,7 @@ La explicación de cada ejemplo está en el libro. Para trabajar en su computado
 
 ```{r cap04-setup, results='hide'}
 set.seed(2026)
-reg <- read.csv(.p("data/Record_Unificado_anonimo.csv"), encoding = "UTF-8")
+reg <- read.csv(.p("data/registro_simulado.csv"), encoding = "UTF-8")
 reg$Curso <- toupper(reg$Curso)
 is <- subset(reg, grepl("^IS", Curso))
 notas241 <- subset(reg, Curso == "IS241" & EstadoNota %in% c("Aprobado", "Reprobado"))
@@ -91,7 +91,7 @@ nn <- c(3, 5, 10, 30)
 v <- sapply(nn, function(n) { s <- replicate(20000, { x <- rnorm(n, 0, 10); c(n1 = var(x), n0 = var(x) * (n - 1) / n) }); rowMeans(s) })
 ```
 
-```{r fig-4-3, fig.cap="Figura 4.4. Valor promedio de 20 000 estimaciones de σ² = 100 dividiendo entre n − 1 (azul) y entre n (rojo), según el tamaño de muestra. El primero acierta en promedio; el segundo subestima, sobre todo con muestras pequeñas.", fig.height=3.4}
+```{r fig-4-3, fig.cap="Figura 4.4. Valor promedio de 20 000 estimaciones de σ² = 100 dividiendo entre n − 1 (negro) y entre n (gris), según el tamaño de muestra. El primero acierta en promedio; el segundo subestima, sobre todo con muestras pequeñas.", fig.height=3.4}
 set.seed(2026)
 nn <- c(3, 5, 10, 30)
 v <- sapply(nn, function(n) { s <- replicate(20000, { x <- rnorm(n, 0, 10); c(var(x), var(x) * (n - 1) / n) }); rowMeans(s) })
@@ -125,7 +125,7 @@ mean(oz > 100)                                # proporción observada
 x44 <- sum(notas241$EstadoNota == "Aprobado"); n44 <- nrow(notas241)
 ```
 
-```{r fig-4-4, fig.cap="Figura 4.5. Log-verosimilitud de la tasa de aprobación de IS-241. El máximo se alcanza en la proporción muestral (línea vertical). Cuanto más puntiaguda es la curva, más información aportan los datos sobre p.", fig.height=3.4}
+```{r fig-4-4, fig.cap="Figura 4.5. Log-verosimilitud de la tasa de aprobación de IS241. El máximo se alcanza en la proporción muestral (línea vertical). Cuanto más puntiaguda es la curva, más información aportan los datos sobre p.", fig.height=3.4}
 x <- sum(notas241$EstadoNota == "Aprobado"); n <- nrow(notas241)
 loglik <- function(p) x * log(p) + (n - x) * log(1 - p)
 par_libro()
@@ -151,7 +151,7 @@ nll <- function(par) -sum(dgamma(oz, shape = exp(par[1]), rate = exp(par[2]), lo
 emv45 <- exp(optim(log(c(a_mm, b_mm)), nll)$par)
 ```
 
-```{r fig-4-5, fig.cap="Figura 4.6. Histograma de las concentraciones de ozono con dos ajustes gamma: método de los momentos (rojo) y máxima verosimilitud (azul). Con estos datos ambos ajustes son parecidos.", fig.height=3.5}
+```{r fig-4-5, fig.cap="Figura 4.6. Histograma de las concentraciones de ozono con dos ajustes gamma: método de los momentos (gris) y máxima verosimilitud (negro). Con estos datos ambos ajustes son parecidos.", fig.height=3.5}
 par_libro()
 hist(oz, breaks = 20, freq = FALSE, col = COL["gris"], border = "white", main = "",
      xlab = "Ozono (partes por mil millones)", ylab = "Densidad", ylim = c(0, 0.022))
@@ -201,9 +201,9 @@ sg <- sg[match(carreras, sg$Carrera), ]
 
 ## Desafío de integración en R
 
-**Momentos frente a máxima verosimilitud.** En este desafío comparará los dos métodos de estimación con datos reales y por simulación.
+**Momentos frente a máxima verosimilitud.** En este desafío comparará los dos métodos de estimación con el registro y por simulación.
 
-**Parte A. Modelo para las notas.** Del registro anonimizado, tome las notas finales de los cursos IS con estado «Aprobado» o «Reprobado» y nota mayor que cero. Transfórmelas en proporciones $y = (\text{Nota} - 0{,}5)/100$, que quedan en el intervalo (0, 1). La **distribución beta**, con parámetros $a$ y $b$, es un modelo flexible para proporciones; su media es $a/(a+b)$ y su varianza $ab/[(a+b)^2(a+b+1)]$.
+**Parte A. Modelo para las notas.** Del registro simulado, tome las notas finales de los cursos IS con estado «Aprobado» o «Reprobado» y nota mayor que cero. Transfórmelas en proporciones $y = (\text{Nota} - 0{,}5)/100$, que quedan en el intervalo (0, 1). La **distribución beta**, con parámetros $a$ y $b$, es un modelo flexible para proporciones; su media es $a/(a+b)$ y su varianza $ab/[(a+b)^2(a+b+1)]$.
 
 **Parte B. Estimación.** (1) Obtenga los estimadores de momentos de $a$ y $b$ (despeje a partir de la media y la varianza). (2) Obtenga los EMV con `optim`, usando `dbeta(..., log = TRUE)` y optimizando sobre el logaritmo de los parámetros. (3) Dibuje el histograma de $y$ con las dos densidades ajustadas.
 

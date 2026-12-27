@@ -1,12 +1,12 @@
-# Capítulo 15 · Inferencia estadística con R (IS-241, edición 2027)
+# Capítulo 15 · Inferencia estadística con R (primera edición, 2027)
 # Código del capítulo, en el orden del libro. Ejecútelo desde la carpeta del proyecto,
-# con R/funciones.R y data/Record_Unificado_anonimo.csv (descargado de Moodle).
+# con R/funciones.R y data/registro_simulado.csv (incluido en el repositorio).
 
 source("R/funciones.R")
 
 
 set.seed(2026)
-reg <- read.csv(.p("data/Record_Unificado_anonimo.csv"), encoding = "UTF-8")
+reg <- read.csv(.p("data/registro_simulado.csv"), encoding = "UTF-8")
 reg$Curso <- toupper(reg$Curso)
 reg <- reg[!is.na(reg$Ano) & reg$Ano <= 2026, ]   # se descarta un registro con año inválido (2099)
 reg$carrera <- sub("[0-9]+$", "", reg$Codigo_carrera)
@@ -48,7 +48,7 @@ m3 <- lm(media_despues ~ media_antes, data = cw); s3 <- summary(m3); ci3 <- conf
 n_is122 <- sum(reg$Curso == "IS122" & reg$EstadoNota == "Reprobado" & reg$Ano >= 2015 & reg$Ano <= 2025)
 
 ## # Esqueleto mínimo de un análisis reproducible
-## datos <- read.csv("datos/Record_Unificado_anonimo.csv", encoding = "UTF-8")
+## datos <- read.csv("datos/registro_simulado.csv", encoding = "UTF-8")
 ## datos <- subset(datos, Ano >= 2015 & Ano <= 2025 & !is.na(Nota) & Nota > 0)   # decisión documentada
 ## set.seed(2026)
 ## resultado <- t.test(Nota ~ Ano >= 2020, data = subset(datos, Curso == "IS241"))

@@ -15,7 +15,7 @@ La explicación de cada ejemplo está en el libro. Para trabajar en su computado
 
 ```{r cap15-setup, results='hide'}
 set.seed(2026)
-reg <- read.csv(.p("data/Record_Unificado_anonimo.csv"), encoding = "UTF-8")
+reg <- read.csv(.p("data/registro_simulado.csv"), encoding = "UTF-8")
 reg$Curso <- toupper(reg$Curso)
 reg <- reg[!is.na(reg$Ano) & reg$Ano <= 2026, ]   # se descarta un registro con año inválido (2099)
 reg$carrera <- sub("[0-9]+$", "", reg$Codigo_carrera)
@@ -77,7 +77,7 @@ n_is122 <- sum(reg$Curso == "IS122" & reg$EstadoNota == "Reprobado" & reg$Ano >=
 
 ```{r ej-15-flujo, eval=FALSE}
 # Esqueleto mínimo de un análisis reproducible
-datos <- read.csv("datos/Record_Unificado_anonimo.csv", encoding = "UTF-8")
+datos <- read.csv("datos/registro_simulado.csv", encoding = "UTF-8")
 datos <- subset(datos, Ano >= 2015 & Ano <= 2025 & !is.na(Nota) & Nota > 0)   # decisión documentada
 set.seed(2026)
 resultado <- t.test(Nota ~ Ano >= 2020, data = subset(datos, Curso == "IS241"))
@@ -117,7 +117,7 @@ axis(1, at = 1:4, labels = names(mu), cex.axis = 0.7); segments(1:4, mu - 1.96 *
 
 ## Desafío de integración en R
 
-**Una pregunta propia, de principio a fin.** El desafío final del curso es responder una pregunta de investigación propia con el registro anonimizado y entregar un informe reproducible de unas tres páginas, que será la base del proyecto ABP y de su defensa oral.
+**Una pregunta propia, de principio a fin.** El desafío final del libro es responder una pregunta de investigación propia con el registro simulado y entregar un informe reproducible de unas tres páginas, que puede servir como proyecto final de un curso y como base de una defensa oral.
 
 **Parte A. Pregunta.** Formule una pregunta relevante para la gestión académica o para los estudiantes que pueda responderse con el registro. Justifique por qué importa.
 

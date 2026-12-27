@@ -568,7 +568,7 @@ href="scripts/cap14.R"><code>cap14.R</code></a> y lea antes la página <a
 href="datos.html">Datos</a>.</p>
 </div>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>reg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">.p</span>(<span class="st">&quot;data/Record_Unificado_anonimo.csv&quot;</span>), <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>reg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">.p</span>(<span class="st">&quot;data/registro_simulado.csv&quot;</span>), <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>reg<span class="sc">$</span>Curso <span class="ot">&lt;-</span> <span class="fu">toupper</span>(reg<span class="sc">$</span>Curso)</span>
 <span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>reg <span class="ot">&lt;-</span> reg[<span class="sc">!</span><span class="fu">is.na</span>(reg<span class="sc">$</span>Ano) <span class="sc">&amp;</span> reg<span class="sc">$</span>Ano <span class="sc">&lt;=</span> <span class="dv">2026</span>, ]   <span class="co"># se descarta un registro con año inválido (2099)</span></span>
 <span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>fpv <span class="ot">&lt;-</span> <span class="cf">function</span>(p) <span class="fu">ifelse</span>(p <span class="sc">&lt;</span> <span class="fl">0.0001</span>, <span class="st">&quot;menor que 0,0001&quot;</span>, <span class="fu">f</span>(p, <span class="dv">4</span>))</span>
@@ -824,12 +824,11 @@ corresponde a un clasificador al azar.
 </div>
 <div id="desafío-de-integración-en-r" class="section level2">
 <h2>Desafío de integración en R</h2>
-<p><strong>El modelo final del proyecto ABP.</strong> Este desafío
-prepara el modelo que se presentará en el proyecto de aprendizaje basado
-en problemas del curso.</p>
+<p><strong>El modelo final de un proyecto.</strong> Este desafío prepara
+el modelo que se presentará en el proyecto final (capítulo 15).</p>
 <p><strong>Parte A. Pregunta y tipo de modelo.</strong> Formule una
-pregunta sobre el registro anonimizado (u otro conjunto aprobado por el
-profesor) que requiera varias variables explicativas. Decida si la
+pregunta sobre el registro simulado (u otro conjunto de datos de su
+interés) que requiera varias variables explicativas. Decida si la
 respuesta es numérica (regresión lineal múltiple) o binaria (regresión
 logística) y si el propósito es estimar efectos o predecir.</p>
 <p><strong>Parte B. Variables.</strong> Justifique cada variable con un
@@ -882,7 +881,7 @@ errores y genere el informe.</p>
 </table>
 </div>
 
-<footer class="pie">Inferencia estadística con R · IS-241 Estadística Inferencial · Edición 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
+<footer class="pie">Inferencia estadística con R · Dodanim Castillo Arauz · Primera edición, 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
 
 
 </div>

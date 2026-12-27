@@ -15,7 +15,7 @@ La explicación de cada ejemplo está en el libro. Para trabajar en su computado
 
 ```{r cap05-setup, results='hide'}
 set.seed(2026)
-reg <- read.csv(.p("data/Record_Unificado_anonimo.csv"), encoding = "UTF-8")
+reg <- read.csv(.p("data/registro_simulado.csv"), encoding = "UTF-8")
 reg$Curso <- toupper(reg$Curso)
 notas241 <- subset(reg, Curso == "IS241" & EstadoNota %in% c("Aprobado", "Reprobado"))
 n241   <- nrow(notas241)
@@ -31,7 +31,7 @@ me_enc <- qnorm(0.975) * sqrt(p_enc * (1 - p_enc) / n_enc)
 
 ### Una simulación para entender la confianza
 
-```{r fig-5-1, fig.cap="Figura 5.1. Cien intervalos del 95 % para μ, cada uno calculado con una muestra distinta de tamaño 25. La línea vertical marca el valor verdadero μ = 70; los intervalos en rojo no lo contienen.", fig.height=5.2}
+```{r fig-5-1, fig.cap="Figura 5.1. Cien intervalos del 95 % para μ, cada uno calculado con una muestra distinta de tamaño 25. La línea vertical marca el valor verdadero μ = 70; los intervalos en gris no lo contienen.", fig.height=5.2}
 set.seed(2026)
 mu <- 70; sigma <- 10; n <- 25; B <- 100
 z <- qnorm(0.975)
@@ -107,14 +107,14 @@ t.test(temp)$conf.int
 ic_media_z(temp, sigma = sd(temp))   # usando s como si fuera σ
 ```
 
-### Un ejemplo con el registro del curso
+### Un ejemplo con el registro de notas
 
 ```{r ej-5-4, include=FALSE}
 xb54 <- mean(notas241$Nota); s54 <- sd(notas241$Nota)
 ic54 <- t.test(notas241$Nota)$conf.int
 ```
 
-```{r ej-5-4-r, fig.cap="Figura 5.3. Distribución de las notas finales de IS-241 en el registro anonimizado. La distribución es asimétrica: hay un grupo de notas muy bajas que corresponde a abandonos.", fig.height=3.6}
+```{r ej-5-4-r, fig.cap="Figura 5.3. Distribución de las notas finales de IS241 en el registro simulado. La distribución es asimétrica: hay un grupo de notas muy bajas que corresponde a abandonos.", fig.height=3.6}
 notas <- notas241$Nota
 t.test(notas)$conf.int
 par_libro()
@@ -242,7 +242,7 @@ ceiling(qnorm(0.975)^2 * 0.5 * 0.5 / 0.03^2)  # proporción: E = 3 puntos
 
 **Parte A. Simulación.** Escriba una función `cobertura_sim(p, n, metodo, B = 5000)` que genere `B` muestras binomiales, construya en cada una el intervalo del 95 % (Wald o Wilson) y devuelva la proporción de intervalos que contienen a `p`. Evalúela para $n \in \{10, 30, 100\}$ y $p \in \{0{,}02;\ 0{,}05;\ 0{,}10;\ 0{,}30;\ 0{,}50\}$ y presente los resultados en una tabla y en un gráfico.
 
-**Parte B. Datos reales.** Con el registro anonimizado, calcule la tasa de reprobación de cada curso cuyo nombre contenga «Estadística» y tenga al menos 30 notas con estado «Aprobado» o «Reprobado». Para cada curso, obtenga los intervalos de Wald y de Wilson. Ordene los cursos por tamaño de muestra y comente en qué cursos difieren más los dos métodos.
+**Parte B. El registro.** Con el registro simulado, calcule la tasa de reprobación de cada curso cuyo nombre contenga «Estadística» y tenga al menos 30 notas con estado «Aprobado» o «Reprobado». Para cada curso, obtenga los intervalos de Wald y de Wilson. Ordene los cursos por tamaño de muestra y comente en qué cursos difieren más los dos métodos.
 
 **Parte C. Conclusión.** Redacte un párrafo de 120 a 180 palabras dirigido a la coordinación académica que explique qué método recomienda para informar tasas de reprobación y por qué, citando al menos un resultado de la parte A y uno de la parte B. No incluya grupos con menos de 5 casos.
 

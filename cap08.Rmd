@@ -15,7 +15,7 @@ La explicación de cada ejemplo está en el libro. Para trabajar en su computado
 
 ```{r cap08-setup, results='hide'}
 set.seed(2026)
-reg <- read.csv(.p("data/Record_Unificado_anonimo.csv"), encoding = "UTF-8")
+reg <- read.csv(.p("data/registro_simulado.csv"), encoding = "UTF-8")
 reg$Curso <- toupper(reg$Curso)
 reg <- reg[!is.na(reg$Ano) & reg$Ano <= 2026, ]   # se descarta un registro con año inválido (2099)
 is241 <- reg[reg$Curso == "IS241" & !is.na(reg$Nota) & reg$Nota > 0, ]
@@ -103,7 +103,7 @@ pb83 <- 1 - pbinom(13, 600, 0.01)
 binom.test(14, 600, p = 0.01, alternative = "greater")
 ```
 
-```{r fig-8-2, fig.cap="Figura 8.3. Distribución del número de fallas en 600 discos si la tasa real fuera del 1 % (H₀). Las barras rojas forman el valor p: la probabilidad de 14 o más fallas. El valor observado está muy lejos de lo que H₀ predice (unas 6 fallas).", fig.height=3.3}
+```{r fig-8-2, fig.cap="Figura 8.3. Distribución del número de fallas en 600 discos si la tasa real fuera del 1 % (H₀). Las barras grises forman el valor p: la probabilidad de 14 o más fallas. El valor observado está muy lejos de lo que H₀ predice (unas 6 fallas).", fig.height=3.3}
 k <- 0:20; pk <- dbinom(k, 600, 0.01)
 par_libro()
 barplot(pk, names.arg = k, col = ifelse(k >= 14, COL["rojo"], COL["gris"]), border = NA,
@@ -162,13 +162,13 @@ cr_norm <- chi_t(rnorm, 1); cr_t5 <- chi_t(function(n) rt(n, 5), 5 / 3)
 
 ```{r var-reg-calc, include=FALSE}
 s241 <- sd(is241$Nota); n241 <- nrow(is241)
-x241 <- (n241 - 1) * s241^2 / 12^2; p241 <- 1 - pchisq(x241, n241 - 1)
+x241 <- (n241 - 1) * s241^2 / 10^2; p241 <- 1 - pchisq(x241, n241 - 1)
 set.seed(2026); bs <- replicate(4000, sd(sample(is241$Nota, replace = TRUE)))
 ```
 
 ## 8.5 Pruebas unilaterales y bilaterales
 
-```{r fig-8-3, fig.cap="Figura 8.5. Potencia de una prueba z (n = 25, σ = 1, α = 0,05) según el efecto real. La prueba unilateral derecha (dorado) es más potente que la bilateral (azul) cuando el efecto es positivo, pero su potencia es prácticamente nula cuando el efecto es negativo.", fig.height=3.3}
+```{r fig-8-3, fig.cap="Figura 8.5. Potencia de una prueba z (n = 25, σ = 1, α = 0,05) según el efecto real. La prueba unilateral derecha (gris claro) es más potente que la bilateral (negro) cuando el efecto es positivo, pero su potencia es prácticamente nula cuando el efecto es negativo.", fig.height=3.3}
 d <- seq(-0.8, 0.8, by = 0.01); se <- 1 / 5
 bil <- pnorm(-1.96 - d / se) + 1 - pnorm(1.96 - d / se)
 uni <- 1 - pnorm(1.645 - d / se)

@@ -8,7 +8,7 @@ source("_setup.R")
 ```
 
 ::: {.lead}
-Sitio de código del libro de texto del curso **IS-241 Estadística Inferencial** (edición 2027). Aquí está el código R de los quince capítulos, con sus salidas y gráficos, los enunciados de los desafíos de integración y los recursos de consulta del libro.
+Sitio de código del libro *Inferencia estadística con R* (primera edición, 2027). Aquí está el código R de los quince capítulos, con sus salidas y gráficos, los enunciados de los desafíos de integración y los recursos de consulta del libro.
 :::
 
 > «Ahora conozco en parte» (1 Corintios 13:12). Toda muestra es una visión parcial de una realidad más amplia; la inferencia estadística enseña a razonar desde esa parte, medir la incertidumbre y decidir con evidencia.
@@ -42,11 +42,11 @@ Sitio de código del libro de texto del curso **IS-241 Estadística Inferencial*
 
 ## Recursos
 
-- [Datos del libro](datos.html): el registro de notas anonimizado, sus variables y las reglas de privacidad.
+- [Datos del libro](datos.html): el registro simulado de notas, su descarga, sus variables y las reglas de privacidad.
 - [Funciones auxiliares](funciones.html): las funciones que se programan en el libro, en un solo archivo.
 - [Tablas estadísticas](tablas.html), [Formulario](formulario.html) y [Glosario español-inglés](glosario.html).
-- [Guía de redacción de informes](guia-informes.html), para los desafíos y el proyecto ABP.
+- [Guía de redacción de informes](guia-informes.html), para los desafíos y el proyecto final.
 
 ## Datos y privacidad
 
-Los ejemplos con datos reales usan un registro de notas al que se le quitó el identificador de cada estudiante. Ese archivo **no se publica** en este sitio: los estudiantes del curso lo obtienen en Moodle. Ninguna tabla ni figura del sitio muestra grupos con menos de cinco casos. Más detalles en [Datos](datos.html).
+Los ejemplos usan un registro académico **simulado** de una universidad ficticia: no contiene datos de personas reales y se puede descargar libremente desde [Datos](datos.html) o desde la carpeta `data/` del repositorio. Ninguna tabla ni figura del sitio muestra grupos con menos de cinco casos. Más detalles en [Datos](datos.html).

@@ -558,10 +558,10 @@ div.tocify {
 </div>
 
 
-<p>Esta página reúne lo necesario para reproducir todos los análisis del
-libro: la instalación del software, la organización de un proyecto, los
-fundamentos de R Markdown, la lectura del registro de notas y una guía
-de las funciones que se usan en cada capítulo.</p>
+<p>Este apéndice reúne lo necesario para reproducir todos los análisis
+del libro: la instalación del software, la organización de un proyecto,
+los fundamentos de R Markdown, la lectura del registro de notas y una
+guía de las funciones que se usan en cada capítulo.</p>
 <div id="a.1-instalación" class="section level2">
 <h2>A.1 Instalación</h2>
 <p>1. <strong>R.</strong> Descargue la versión más reciente para su
@@ -593,7 +593,7 @@ funciona en cualquier computadora. Una estructura recomendada es:</p>
 <pre><code>mi_proyecto/
 ├── mi_proyecto.Rproj
 ├── datos/
-│   └── Record_Unificado_anonimo.csv
+│   └── registro_simulado.csv
 ├── informe.Rmd
 └── salidas/</code></pre>
 <p>Reglas básicas: los datos originales no se modifican nunca a mano;
@@ -635,7 +635,7 @@ compila, el análisis es reproducible.</p>
 </div>
 <div id="a.4-leer-el-registro-de-notas" class="section level2">
 <h2>A.4 Leer el registro de notas</h2>
-<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>reg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;datos/Record_Unificado_anonimo.csv&quot;</span>, <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>reg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;datos/registro_simulado.csv&quot;</span>, <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>reg<span class="sc">$</span>Curso <span class="ot">&lt;-</span> <span class="fu">toupper</span>(reg<span class="sc">$</span>Curso)                          <span class="co"># normaliza los códigos de curso</span></span>
 <span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>reg <span class="ot">&lt;-</span> reg[<span class="sc">!</span><span class="fu">is.na</span>(reg<span class="sc">$</span>Ano) <span class="sc">&amp;</span> reg<span class="sc">$</span>Ano <span class="sc">&lt;=</span> <span class="dv">2026</span>, ]          <span class="co"># descarta un registro con año inválido</span></span>
 <span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>reg<span class="sc">$</span>carrera <span class="ot">&lt;-</span> <span class="fu">sub</span>(<span class="st">&quot;[0-9]+$&quot;</span>, <span class="st">&quot;&quot;</span>, reg<span class="sc">$</span>Codigo_carrera)    <span class="co"># unifica códigos como TEO y TEOL01</span></span>
@@ -645,8 +645,7 @@ compila, el análisis es reproducible.</p>
 <span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>finales <span class="ot">&lt;-</span> <span class="fu">subset</span>(reg, EstadoNota <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;Aprobado&quot;</span>, <span class="st">&quot;Reprobado&quot;</span>))      <span class="co"># estado final definido</span></span>
 <span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>is_cursos <span class="ot">&lt;-</span> <span class="fu">subset</span>(reg, <span class="fu">grepl</span>(<span class="st">&quot;^IS&quot;</span>, Curso))                           <span class="co"># cursos de Ingeniería en Sistemas</span></span>
 <span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>recientes <span class="ot">&lt;-</span> <span class="fu">subset</span>(reg, Ano <span class="sc">&gt;=</span> <span class="dv">2015</span> <span class="sc">&amp;</span> Ano <span class="sc">&lt;=</span> <span class="dv">2025</span>)                     <span class="co"># período 2015-2025</span></span></code></pre></div>
-<p>La página <a href="datos.html">Datos</a> describe las variables y las
-reglas de privacidad.</p>
+<p>El apéndice B describe las variables y las reglas de privacidad.</p>
 </div>
 <div id="a.5-funciones-auxiliares-del-libro" class="section level2">
 <h2>A.5 Funciones auxiliares del libro</h2>
@@ -907,8 +906,8 @@ confusión)</td>
 </tr>
 <tr class="odd">
 <td><code>data/</code></td>
-<td>Carpeta vacía donde el estudiante guarda el registro de notas que
-descarga de Moodle</td>
+<td>El registro simulado de notas (<code>registro_simulado.csv</code>)
+que usan los ejemplos</td>
 </tr>
 <tr class="even">
 <td><code>capNN.Rmd</code> y demás <code>.Rmd</code></td>
@@ -952,8 +951,10 @@ cambios.</p>
 <p>1. Abra la carpeta del repositorio como proyecto de RStudio (con la
 opción 1, use <em>File → New Project → Existing Directory</em> y elija
 la carpeta descomprimida).</p>
-<p>2. Copie el archivo <code>Record_Unificado_anonimo.csv</code>,
-descargado de Moodle, en la carpeta <code>data/</code>.</p>
+<p>2. Compruebe que el archivo <code>data/registro_simulado.csv</code>
+está en la carpeta del proyecto. Viene incluido en el repositorio; si
+solo necesita los datos, puede descargarlo directamente desde la página
+del sitio <em>Datos</em>.</p>
 <p>3. Abra el script del capítulo, por ejemplo
 <code>scripts/cap07.R</code>. La primera línea carga las funciones
 auxiliares con <code>source("R/funciones.R")</code>.</p>
@@ -961,44 +962,38 @@ auxiliares con <code>source("R/funciones.R")</code>.</p>
 <em>Cmd + Enter</em> en Mac) para ver cada resultado, o completo con el
 botón <strong>Source</strong>.</p>
 <p>Los capítulos que solo usan conjuntos de datos de R (como
-<code>mtcars</code>, <code>sleep</code> o <code>ToothGrowth</code>)
-funcionan aunque no se haya copiado el registro de notas.</p>
+<code>mtcars</code>, <code>sleep</code> o <code>ToothGrowth</code>) no
+necesitan el registro.</p>
 </div>
 <div id="qué-no-está-en-el-repositorio" class="section level3">
 <h3>Qué no está en el repositorio</h3>
 <ul>
-<li><strong>El registro de notas.</strong> Aunque no tiene
-identificadores, contiene notas reales, por lo que no se publica. Se
-distribuye solo a los estudiantes del curso por Moodle, y el repositorio
-tiene una regla que impide subirlo por error. Quien no sea estudiante
-del curso puede leer las salidas en el sitio, pero no ejecutar esos
-ejemplos.</li>
 <li><strong>El texto del libro.</strong> Las explicaciones, los ejemplos
 resueltos, los ejercicios y las preguntas de control están solo en el
 libro.</li>
-<li><strong>Las soluciones de los desafíos.</strong> Son material del
-docente.</li>
+<li><strong>Las soluciones de los desafíos.</strong> Los desafíos son
+proyectos abiertos y no tienen una única respuesta; las respuestas de
+los ejercicios de afirmación están en el apéndice D.</li>
 </ul>
 </div>
 <div id="errores-y-sugerencias" class="section level3">
 <h3>Errores y sugerencias</h3>
 <p>Si encuentra un error en el código o una diferencia entre el sitio y
 el libro, puede informarlo en la pestaña <strong>Issues</strong> del
-repositorio (requiere una cuenta gratuita de GitHub) o comunicarlo al
-docente. Indique el capítulo, el bloque de código y el mensaje de
-error.</p>
-<div class="aviso">
+repositorio (requiere una cuenta gratuita de GitHub). Indique el
+capítulo, el bloque de código y el mensaje de error.</p>
+<div custom-style="Enlapractica">
 <p><strong>En la práctica.</strong> Trabaje siempre en una copia propia
 de los scripts. Si modifica <code>scripts/cap07.R</code> y después
 actualiza el repositorio con <strong>Pull</strong>, sus cambios pueden
-entrar en conflicto con los del docente. Guarde sus ejercicios con otro
-nombre (por ejemplo, <code>mis_ejercicios_cap07.R</code>) o en una
-carpeta aparte.</p>
+entrar en conflicto con las actualizaciones del repositorio. Guarde sus
+ejercicios con otro nombre (por ejemplo,
+<code>mis_ejercicios_cap07.R</code>) o en una carpeta aparte.</p>
 </div>
 </div>
 </div>
 
-<footer class="pie">Inferencia estadística con R · IS-241 Estadística Inferencial · Edición 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
+<footer class="pie">Inferencia estadística con R · Dodanim Castillo Arauz · Primera edición, 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
 
 
 </div>

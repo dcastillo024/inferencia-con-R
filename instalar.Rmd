@@ -7,7 +7,7 @@ source("_setup.R")
 ```
 
 
-Esta página reúne lo necesario para reproducir todos los análisis del libro: la instalación del software, la organización de un proyecto, los fundamentos de R Markdown, la lectura del registro de notas y una guía de las funciones que se usan en cada capítulo.
+Este apéndice reúne lo necesario para reproducir todos los análisis del libro: la instalación del software, la organización de un proyecto, los fundamentos de R Markdown, la lectura del registro de notas y una guía de las funciones que se usan en cada capítulo.
 
 ## A.1 Instalación
 
@@ -31,7 +31,7 @@ En RStudio, cree un **proyecto** para cada trabajo (*File → New Project*). El 
 mi_proyecto/
 ├── mi_proyecto.Rproj
 ├── datos/
-│   └── Record_Unificado_anonimo.csv
+│   └── registro_simulado.csv
 ├── informe.Rmd
 └── salidas/
 ```
@@ -63,7 +63,7 @@ El documento se compila con el botón *Knit* de RStudio o con `rmarkdown::render
 ## A.4 Leer el registro de notas
 
 ```{r apA-leer, eval=FALSE}
-reg <- read.csv("datos/Record_Unificado_anonimo.csv", encoding = "UTF-8")
+reg <- read.csv("datos/registro_simulado.csv", encoding = "UTF-8")
 reg$Curso <- toupper(reg$Curso)                          # normaliza los códigos de curso
 reg <- reg[!is.na(reg$Ano) & reg$Ano <= 2026, ]          # descarta un registro con año inválido
 reg$carrera <- sub("[0-9]+$", "", reg$Codigo_carrera)    # unifica códigos como TEO y TEOL01
@@ -79,7 +79,7 @@ is_cursos <- subset(reg, grepl("^IS", Curso))                           # cursos
 recientes <- subset(reg, Ano >= 2015 & Ano <= 2025)                     # período 2015-2025
 ```
 
-La página [Datos](datos.html) describe las variables y las reglas de privacidad.
+El apéndice B describe las variables y las reglas de privacidad.
 
 ## A.5 Funciones auxiliares del libro
 
@@ -152,7 +152,7 @@ Para usar el sitio no hace falta tener una cuenta de GitHub: tanto el sitio como
 | --- | --- |
 | `scripts/` | Un script por capítulo (`cap01.R` a `cap15.R`), con el código en el orden del libro |
 | `R/funciones.R` | Las funciones auxiliares que se programan en el libro (formato con coma decimal, tamaño de muestra, intervalo de Wilson, permutación, bootstrap, tamaños del efecto, validación cruzada, matriz de confusión) |
-| `data/` | Carpeta vacía donde el estudiante guarda el registro de notas que descarga de Moodle |
+| `data/` | El registro simulado de notas (`registro_simulado.csv`) que usan los ejemplos |
 | `capNN.Rmd` y demás `.Rmd` | Fuentes de las páginas del sitio |
 | `docs/` | El sitio ya construido (no hace falta abrirlo) |
 | `README.md` | Instrucciones generales |
@@ -179,24 +179,23 @@ Con las opciones 2 y 3, cuando el repositorio se actualice basta con pulsar **Pu
 
 1\. Abra la carpeta del repositorio como proyecto de RStudio (con la opción 1, use *File → New Project → Existing Directory* y elija la carpeta descomprimida).
 
-2\. Copie el archivo `Record_Unificado_anonimo.csv`, descargado de Moodle, en la carpeta `data/`.
+2\. Compruebe que el archivo `data/registro_simulado.csv` está en la carpeta del proyecto. Viene incluido en el repositorio; si solo necesita los datos, puede descargarlo directamente desde la página del sitio *Datos*.
 
 3\. Abra el script del capítulo, por ejemplo `scripts/cap07.R`. La primera línea carga las funciones auxiliares con `source("R/funciones.R")`.
 
 4\. Ejecute el script línea por línea (*Ctrl + Enter*, o *Cmd + Enter* en Mac) para ver cada resultado, o completo con el botón **Source**.
 
-Los capítulos que solo usan conjuntos de datos de R (como `mtcars`, `sleep` o `ToothGrowth`) funcionan aunque no se haya copiado el registro de notas.
+Los capítulos que solo usan conjuntos de datos de R (como `mtcars`, `sleep` o `ToothGrowth`) no necesitan el registro.
 
 ### Qué no está en el repositorio
 
-- **El registro de notas.** Aunque no tiene identificadores, contiene notas reales, por lo que no se publica. Se distribuye solo a los estudiantes del curso por Moodle, y el repositorio tiene una regla que impide subirlo por error. Quien no sea estudiante del curso puede leer las salidas en el sitio, pero no ejecutar esos ejemplos.
 - **El texto del libro.** Las explicaciones, los ejemplos resueltos, los ejercicios y las preguntas de control están solo en el libro.
-- **Las soluciones de los desafíos.** Son material del docente.
+- **Las soluciones de los desafíos.** Los desafíos son proyectos abiertos y no tienen una única respuesta; las respuestas de los ejercicios de afirmación están en el apéndice D.
 
 ### Errores y sugerencias
 
-Si encuentra un error en el código o una diferencia entre el sitio y el libro, puede informarlo en la pestaña **Issues** del repositorio (requiere una cuenta gratuita de GitHub) o comunicarlo al docente. Indique el capítulo, el bloque de código y el mensaje de error.
+Si encuentra un error en el código o una diferencia entre el sitio y el libro, puede informarlo en la pestaña **Issues** del repositorio (requiere una cuenta gratuita de GitHub). Indique el capítulo, el bloque de código y el mensaje de error.
 
-::: {.aviso}
-**En la práctica.** Trabaje siempre en una copia propia de los scripts. Si modifica `scripts/cap07.R` y después actualiza el repositorio con **Pull**, sus cambios pueden entrar en conflicto con los del docente. Guarde sus ejercicios con otro nombre (por ejemplo, `mis_ejercicios_cap07.R`) o en una carpeta aparte.
+::: {custom-style="Enlapractica"}
+**En la práctica.** Trabaje siempre en una copia propia de los scripts. Si modifica `scripts/cap07.R` y después actualiza el repositorio con **Pull**, sus cambios pueden entrar en conflicto con las actualizaciones del repositorio. Guarde sus ejercicios con otro nombre (por ejemplo, `mis_ejercicios_cap07.R`) o en una carpeta aparte.
 :::

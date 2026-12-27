@@ -567,7 +567,7 @@ href="scripts/cap02.R"><code>cap02.R</code></a> y lea antes la página <a
 href="datos.html">Datos</a>.</p>
 </div>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>reg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">.p</span>(<span class="st">&quot;data/Record_Unificado_anonimo.csv&quot;</span>), <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>reg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">.p</span>(<span class="st">&quot;data/registro_simulado.csv&quot;</span>), <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>reg<span class="sc">$</span>Curso <span class="ot">&lt;-</span> <span class="fu">toupper</span>(reg<span class="sc">$</span>Curso)</span>
 <span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>carreras <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;TEO&quot;</span>, <span class="st">&quot;EDUC&quot;</span>, <span class="st">&quot;ADMN&quot;</span>, <span class="st">&quot;ENFE&quot;</span>, <span class="st">&quot;PSIC&quot;</span>, <span class="st">&quot;ING&quot;</span>)</span>
 <span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>pob <span class="ot">&lt;-</span> <span class="fu">subset</span>(reg, Ano <span class="sc">&gt;=</span> <span class="dv">2015</span> <span class="sc">&amp;</span> EstadoNota <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;Aprobado&quot;</span>, <span class="st">&quot;Reprobado&quot;</span>) <span class="sc">&amp;</span> Nota <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> Codigo_carrera <span class="sc">%in%</span> carreras)</span>
@@ -580,9 +580,9 @@ href="datos.html">Datos</a>.</p>
 <span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>idx <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">nrow</span>(pob), <span class="at">size =</span> <span class="dv">400</span>)          <span class="co"># MAS sin reposición</span></span>
 <span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>muestra <span class="ot">&lt;-</span> pob[idx, ]</span>
 <span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="fu">mean</span>(muestra<span class="sc">$</span>Nota)                            <span class="co"># estimación de μ</span></span>
-<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="co">#&gt; [1] 86.04</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="co">#&gt; [1] 86.916</span></span>
 <span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="fu">mean</span>(pob<span class="sc">$</span>Nota)                                <span class="co"># valor verdadero (solo lo conocemos aquí)</span></span>
-<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt; [1] 86.964</span></span></code></pre></div>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt; [1] 87.334</span></span></code></pre></div>
 <div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>medias <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">2000</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(pob<span class="sc">$</span>Nota, <span class="dv">400</span>)))</span>
 <span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="fu">par_libro</span>()</span>
@@ -597,7 +597,7 @@ tamaño 400. La línea vertical marca la media verdadera de la población.
 </p>
 </div>
 <div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">sd</span>(medias)</span>
-<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="co">#&gt; [1] 0.64529</span></span></code></pre></div>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="co">#&gt; [1] 0.62902</span></span></code></pre></div>
 </div>
 <div id="muestreo-sistemático" class="section level2">
 <h2>2.3 Muestreo sistemático</h2>
@@ -609,9 +609,9 @@ tamaño 400. La línea vertical marca la media verdadera de la población.
 <span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
 <span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>idx <span class="ot">&lt;-</span> <span class="fu">sistematico</span>(<span class="fu">nrow</span>(pob), <span class="dv">400</span>)</span>
 <span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="fu">head</span>(idx)</span>
-<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co">#&gt; [1] 121 250 379 508 637 766</span></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co">#&gt; [1] 121 253 385 517 649 781</span></span>
 <span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="fu">mean</span>(pob<span class="sc">$</span>Nota[idx])</span>
-<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a><span class="co">#&gt; [1] 87.602</span></span></code></pre></div>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a><span class="co">#&gt; [1] 87.972</span></span></code></pre></div>
 <div
 id="cuando-el-orden-ayuda-listas-ordenadas-por-una-variable-relacionada"
 class="section level3">
@@ -626,7 +626,7 @@ relacionada</h3>
 <span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>  <span class="at">sistematico_azar     =</span> <span class="fu">sd</span>(<span class="fu">replicate</span>(<span class="dv">2000</span>, <span class="fu">sist</span>(orden_azar))),</span>
 <span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a>  <span class="at">MAS                  =</span> <span class="fu">sd</span>(<span class="fu">replicate</span>(<span class="dv">2000</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(pob<span class="sc">$</span>Nota, <span class="dv">400</span>)))))</span>
 <span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="co">#&gt; sistematico_ordenada     sistematico_azar                  MAS </span></span>
-<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="co">#&gt;             0.070432             0.670156             0.673373</span></span></code></pre></div>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="co">#&gt;              0.07113              0.65085              0.62427</span></span></code></pre></div>
 <div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>temp <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(nottem)</span>
 <span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>sist <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">12</span>, <span class="cf">function</span>(i) <span class="fu">mean</span>(temp[<span class="fu">seq</span>(i, <span class="at">by =</span> <span class="dv">12</span>, <span class="at">length.out =</span> <span class="dv">20</span>)]))</span>
 <span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
@@ -661,12 +661,12 @@ verdadero.
 <span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a>est<span class="sc">$</span>media <span class="ot">&lt;-</span> <span class="fu">round</span>(est<span class="sc">$</span>media, <span class="dv">2</span>); est<span class="sc">$</span>S <span class="ot">&lt;-</span> <span class="fu">round</span>(est<span class="sc">$</span>S, <span class="dv">2</span>); est<span class="sc">$</span>W <span class="ot">&lt;-</span> <span class="fu">round</span>(est<span class="sc">$</span>W, <span class="dv">3</span>)</span>
 <span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a>est</span>
 <span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a><span class="co">#&gt;   Carrera     N media     S     W n_prop n_neyman</span></span>
-<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a><span class="co">#&gt; 1     TEO 15474 88.26 11.54 0.298    119      107</span></span>
-<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a><span class="co">#&gt; 2    EDUC 11177 88.14 13.40 0.215     86       90</span></span>
-<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a><span class="co">#&gt; 3    ADMN  7231 86.60 12.94 0.139     56       56</span></span>
-<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a><span class="co">#&gt; 4    ENFE  6058 86.22 11.79 0.117     47       43</span></span>
-<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a><span class="co">#&gt; 5    PSIC  6023 88.87 12.71 0.116     46       46</span></span>
-<span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a><span class="co">#&gt; 6     ING  5939 80.66 16.52 0.114     46       59</span></span></code></pre></div>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a><span class="co">#&gt; 1     TEO 15847 88.69 11.66 0.300    120      111</span></span>
+<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a><span class="co">#&gt; 2    EDUC 11294 88.55 12.31 0.214     85       83</span></span>
+<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a><span class="co">#&gt; 3    ADMN  7279 86.78 12.92 0.138     55       56</span></span>
+<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a><span class="co">#&gt; 4    ENFE  6193 86.57 12.19 0.117     47       45</span></span>
+<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a><span class="co">#&gt; 5    PSIC  6189 88.60 12.73 0.117     47       47</span></span>
+<span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a><span class="co">#&gt; 6     ING  6089 81.72 15.61 0.115     46       57</span></span></code></pre></div>
 </div>
 <div id="cuánto-se-gana-una-comparación-por-simulación"
 class="section level3">
@@ -685,7 +685,7 @@ Figura 2.3. Distribución de 2000 estimaciones de la nota media con n =
 </div>
 <div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="fu">round</span>(ee, <span class="dv">4</span>)</span>
 <span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a><span class="co">#&gt;          MAS Proporcional       Neyman </span></span>
-<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="co">#&gt;       0.6453       0.6614       0.6314</span></span></code></pre></div>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="co">#&gt;       0.6290       0.6284       0.6206</span></span></code></pre></div>
 </div>
 <div id="estimar-una-proporción-con-muestreo-estratificado"
 class="section level3">
@@ -698,7 +698,7 @@ class="section level3">
 <span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a>ee_st <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">sum</span>(W<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> ph <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> ph) <span class="sc">/</span> nh))</span>
 <span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">estimacion =</span> p_st, <span class="at">error_est =</span> ee_st, <span class="at">verdadera =</span> <span class="fu">mean</span>(pob<span class="sc">$</span>Nota <span class="sc">&lt;</span> <span class="dv">70</span>)), <span class="dv">4</span>)</span>
 <span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a><span class="co">#&gt; estimacion  error_est  verdadera </span></span>
-<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a><span class="co">#&gt;     0.0600     0.0118     0.0489</span></span></code></pre></div>
+<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a><span class="co">#&gt;     0.0574     0.0115     0.0495</span></span></code></pre></div>
 </div>
 <div id="ponderación-cuando-la-muestra-no-es-proporcional"
 class="section level3">
@@ -706,7 +706,7 @@ class="section level3">
 <div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>pesos <span class="ot">&lt;-</span> <span class="fu">table</span>(pob<span class="sc">$</span>Carrera)[ms<span class="sc">$</span>Carrera] <span class="sc">/</span> <span class="fu">table</span>(ms<span class="sc">$</span>Carrera)[ms<span class="sc">$</span>Carrera]</span>
 <span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a><span class="fu">c</span>(<span class="at">sin_pesos =</span> <span class="fu">mean</span>(ms<span class="sc">$</span>Nota), <span class="at">con_pesos =</span> <span class="fu">weighted.mean</span>(ms<span class="sc">$</span>Nota, <span class="fu">as.numeric</span>(pesos)), <span class="at">verdadera =</span> <span class="fu">mean</span>(pob<span class="sc">$</span>Nota))</span>
 <span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a><span class="co">#&gt; sin_pesos con_pesos verdadera </span></span>
-<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a><span class="co">#&gt;    85.753    86.416    86.964</span></span></code></pre></div>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a><span class="co">#&gt;    85.745    87.062    87.334</span></span></code></pre></div>
 </div>
 </div>
 <div id="muestreo-por-conglomerados-y-en-varias-etapas"
@@ -731,14 +731,14 @@ conglomerados.
 </div>
 <div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>secciones <span class="ot">&lt;-</span> <span class="fu">split</span>(pob<span class="sc">$</span>Nota, pob<span class="sc">$</span>Seccion)     <span class="co"># cada sección es un conglomerado</span></span>
 <span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a><span class="fu">length</span>(secciones); <span class="fu">mean</span>(<span class="fu">lengths</span>(secciones))   <span class="co"># número y tamaño medio</span></span>
-<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a><span class="co">#&gt; [1] 6077</span></span>
-<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a><span class="co">#&gt; [1] 8.5407</span></span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a><span class="co">#&gt; [1] 6530</span></span>
+<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a><span class="co">#&gt; [1] 8.0997</span></span>
 <span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
 <span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a>elegidas <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">length</span>(secciones), <span class="dv">47</span>)     <span class="co"># 47 secciones ≈ 400 notas</span></span>
 <span id="cb15-7"><a href="#cb15-7" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">unlist</span>(secciones[elegidas])</span>
 <span id="cb15-8"><a href="#cb15-8" tabindex="-1"></a><span class="fu">c</span>(<span class="at">n =</span> <span class="fu">length</span>(x), <span class="at">media =</span> <span class="fu">mean</span>(x))</span>
 <span id="cb15-9"><a href="#cb15-9" tabindex="-1"></a><span class="co">#&gt;       n   media </span></span>
-<span id="cb15-10"><a href="#cb15-10" tabindex="-1"></a><span class="co">#&gt; 413.000  87.264</span></span></code></pre></div>
+<span id="cb15-10"><a href="#cb15-10" tabindex="-1"></a><span class="co">#&gt; 434.000  89.026</span></span></code></pre></div>
 </div>
 <div id="muestreo-no-probabilístico-y-sesgo-de-selección"
 class="section level2">
@@ -842,7 +842,7 @@ claro</td>
 </table>
 </div>
 
-<footer class="pie">Inferencia estadística con R · IS-241 Estadística Inferencial · Edición 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
+<footer class="pie">Inferencia estadística con R · Dodanim Castillo Arauz · Primera edición, 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
 
 
 </div>

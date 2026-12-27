@@ -7,12 +7,12 @@ source("_setup.R")
 ```
 
 ::: {.aviso}
-**Cómo obtener el registro de notas.** El archivo `Record_Unificado_anonimo.csv` no se publica en este sitio ni en el repositorio, porque contiene notas reales aunque no tenga identificadores. Los estudiantes del curso lo descargan desde Moodle y lo guardan en una carpeta `data/` junto a los scripts. Los ejemplos que usan conjuntos de datos de R (`mtcars`, `sleep`, `ToothGrowth`, etc.) funcionan sin ese archivo.
+**Descargar el registro.** El archivo [`registro_simulado.csv`](https://raw.githubusercontent.com/dcastillo024/inferencia-con-R/main/data/registro_simulado.csv) está en la carpeta `data/` del repositorio. Si descarga el repositorio completo, ya viene incluido; si solo quiere los datos, use el enlace (clic derecho → *Guardar enlace como*). Los datos son **simulados**: no corresponden a personas ni a notas reales.
 :::
 
 ```{r apB-setup, include=FALSE}
 if (!exists(".p")) source(if (file.exists("_setup.R")) "_setup.R" else "../_setup.R")
-regB <- read.csv(.p("data/Record_Unificado_anonimo.csv"), encoding = "UTF-8")
+regB <- read.csv(.p("data/registro_simulado.csv"), encoding = "UTF-8")
 regB$Curso <- toupper(regB$Curso)
 regB$carrera <- sub("[0-9]+$", "", regB$Codigo_carrera)
 anos <- range(regB$Ano[regB$Ano <= 2026], na.rm = TRUE)
@@ -21,9 +21,18 @@ anos <- range(regB$Ano[regB$Ano <= 2026], na.rm = TRUE)
 
 ## B.1 Origen
 
-La mayoría de los ejemplos con datos reales del libro usan un solo archivo: `Record_Unificado_anonimo.csv`, un registro académico de notas de la institución. Cada fila corresponde a **una nota**: la calificación que un estudiante obtuvo en un curso en un período determinado. El archivo tiene `r format(nrow(regB), big.mark = " ")` filas y `r ncol(regB)` columnas, y abarca los años `r anos[1]` a `r anos[2]`.
+La mayoría de los ejemplos del libro usan un solo archivo: `registro_simulado.csv`, un registro académico de notas de una universidad ficticia con seis escuelas principales (Teología, Educación, Administración, Enfermería, Psicología e Ingeniería en Sistemas) y algunos programas menores. Cada fila corresponde a **una nota**: la calificación que un estudiante obtuvo en un curso en un período determinado. El archivo tiene `r format(nrow(regB), big.mark = " ")` filas y `r ncol(regB)` columnas, y abarca los años `r anos[1]` a `r anos[2]`.
 
-El archivo se obtuvo a partir del registro unificado de notas eliminando el identificador de cada estudiante (CIF) y cualquier otro dato personal. Por eso no es posible saber qué notas corresponden a una misma persona, ni seguir a un estudiante a lo largo del tiempo (véase el ejemplo 15.4). El libro trabaja exclusivamente con esta versión anonimizada.
+**Los datos son simulados.** Ninguna fila corresponde a una persona real ni a una nota real. El registro se generó con un modelo estadístico que reproduce la estructura y las imperfecciones típicas de un registro académico real:
+
+- la organización en carreras, planes, cursos, períodos y secciones, con cursos que se abren o se dejan de ofrecer con los años;
+- notas aprobadas entre 70 y 100 con una cola hacia la izquierda, una acumulación en 70 (la nota mínima de aprobación) y en 100, y reprobaciones que mezclan abandonos (nota 0) con notas bajas;
+- diferencias entre carreras, entre cursos y entre secciones de un mismo curso, y cambios a lo largo del tiempo;
+- estados poco frecuentes (convalidaciones, suficiencias, retiros, cursos en progreso) y algunos errores de captura deliberados, como notas cero con estado aprobado y un año 2099.
+
+Algunos patrones se incorporaron a propósito para que los ejemplos tengan algo que descubrir: por ejemplo, Programación I (IS122) funciona como un curso filtro, con más reprobación que los demás, y las notas de IS241 bajan a partir de 2020. Como en un registro real, el archivo no tiene un identificador de estudiante: no es posible saber qué notas corresponden a una misma persona, ni seguir a un estudiante a lo largo del tiempo (véase el ejemplo 15.4).
+
+Las conclusiones de los ejemplos son conclusiones sobre estos datos simulados y no describen a ninguna institución. Lo que sí se transfiere a datos reales es el razonamiento: cómo plantear la pregunta, qué filtros documentar, qué método elegir y cómo informar sus límites.
 
 Los demás ejemplos usan conjuntos de datos que vienen con R (`ToothGrowth`, `sleep`, `mtcars`, `airquality`, `faithful`, `cars`, `iris`, `quakes`, `UCBAdmissions`, entre otros) o datos simulados, que se identifican siempre como tales en el texto.
 
@@ -33,7 +42,7 @@ Los demás ejemplos usan conjuntos de datos que vienen con R (`ToothGrowth`, `sl
 | --- | --- | --- |
 | `Ano` | Entero | Año académico de la nota |
 | `Codigo_carrera` | Texto | Código de la carrera del estudiante (por ejemplo, ING, TEO, EDUC); algunas carreras tienen variantes con sufijo numérico según el plan |
-| `Decripción_Carrera` | Texto | Nombre de la escuela o carrera |
+| `Descripción_Carrera` | Texto | Nombre de la escuela o carrera |
 | `NIVEL` | Texto | Código del grado académico del plan |
 | `Descripción_Nivel` | Texto | Nombre del grado (bachillerato, licenciatura, etc.) |
 | `Codigo_Plan`, `Descripción_Plan` | Texto | Código y nombre del plan de estudios |
@@ -49,7 +58,7 @@ Los demás ejemplos usan conjuntos de datos que vienen con R (`ToothGrowth`, `sl
 | `Periodo`, `SubPeriodo`, `TipoPeriodo` | Número, texto | Período académico (cuatrimestre u otro), subperíodo y tipo de período |
 | `Origen` | Texto | Indicador técnico del sistema de registro |
 
-*Tabla B.1. Variables del registro anonimizado. Las descripciones se basan en el contenido del archivo; algunas columnas técnicas no se usan en el libro.*
+*Tabla B.1. Variables del registro simulado. Las descripciones se basan en el contenido del archivo; algunas columnas técnicas no se usan en el libro.*
 
 ## B.3 Resúmenes del archivo
 
@@ -75,7 +84,7 @@ Cada capítulo documenta sus filtros, pero hay decisiones comunes:
 
 2\. **Códigos de carrera.** Se elimina el sufijo numérico de plan (TEOL01 pasa a TEO, EDUC02 a EDUC), para agrupar a los estudiantes de una misma carrera.
 
-3\. **Año inválido.** Se descarta un registro con año 2099, que es un error de captura.
+3\. **Año inválido.** Se descarta un registro con año 2099, un error de captura que el archivo incluye a propósito.
 
 4\. **Notas cero.** Cuando el análisis se refiere a la nota obtenida, se excluyen las notas iguales a cero, que corresponden en su mayoría a cursos en progreso, retiros o ausencias. Cuando el análisis se refiere al estado del curso, se usa `EstadoNota`.
 
@@ -85,9 +94,9 @@ Cada capítulo documenta sus filtros, pero hay decisiones comunes:
 
 ## B.5 Reglas de privacidad
 
-El libro sigue cuatro reglas, que también se exigen en los desafíos y en el proyecto ABP:
+Aunque el registro del libro es simulado, los desafíos piden tratarlo como si fuera real, para practicar las cuatro reglas que se deben seguir con cualquier registro de personas:
 
-1\. **Solo datos anonimizados.** Se trabaja exclusivamente con el archivo sin CIF. Ninguna versión con identificadores se usa, se copia ni se distribuye.
+1\. **Solo datos anonimizados.** Se trabaja exclusivamente con una versión sin identificadores personales (nombre, número de carné o de identificación). Ninguna versión con identificadores se usa, se copia ni se distribuye.
 
 2\. **Ningún grupo con menos de 5 casos.** Ninguna tabla ni figura muestra grupos o celdas con menos de 5 notas. Cuando hace falta, se agrupan categorías o se suprimen celdas (sección 10.7).
 
@@ -95,4 +104,4 @@ El libro sigue cuatro reglas, que también se exigen en los desafíos y en el pr
 
 4\. **Ningún intento de reidentificación.** No se cruzan los datos con otras fuentes para identificar a personas, ni se publican combinaciones de variables que permitan hacerlo.
 
-Estas reglas protegen a los estudiantes cuyas notas forman el registro y, a la vez, enseñan una práctica que los futuros profesionales de la informática aplicarán con cualquier conjunto de datos sobre personas.
+En un registro real, estas reglas protegen a las personas cuyos datos forman el archivo. Practicarlas con datos simulados forma un hábito que cualquier profesional aplicará después con datos sobre personas.

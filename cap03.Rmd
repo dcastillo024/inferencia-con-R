@@ -15,7 +15,7 @@ La explicación de cada ejemplo está en el libro. Para trabajar en su computado
 
 ```{r cap03-setup, results='hide'}
 set.seed(2026)
-reg <- read.csv(.p("data/Record_Unificado_anonimo.csv"), encoding = "UTF-8")
+reg <- read.csv(.p("data/registro_simulado.csv"), encoding = "UTF-8")
 reg$Curso <- toupper(reg$Curso)
 carreras <- c("TEO", "EDUC", "ADMN", "ENFE", "PSIC", "ING")
 pob <- subset(reg, Ano >= 2015 & EstadoNota %in% c("Aprobado", "Reprobado") & Nota > 0 & Codigo_carrera %in% carreras)
@@ -203,7 +203,7 @@ curve(df(x, 7, 11), add = TRUE, col = COL["oro"], lwd = 2)
 
 ## Desafío de integración en R
 
-**Poner a prueba el teorema central del límite con datos reales.** En este desafío usted tratará el registro anonimizado como población y comprobará empíricamente qué tan rápido se cumple el TLC para variables con distinta forma.
+**Poner a prueba el teorema central del límite con el registro.** En este desafío usted tratará el registro simulado como población y comprobará empíricamente qué tan rápido se cumple el TLC para variables con distinta forma.
 
 **Parte A. Tres poblaciones.** Del registro (notas con estado «Aprobado» o «Reprobado»), construya tres variables poblacionales: (1) la nota final de las notas mayores que cero; (2) una variable 0/1 que indique reprobación; (3) el número de cursos registrados por sección (curso, año, periodo y grupo). Describa la forma de cada una con un histograma y su asimetría.
 

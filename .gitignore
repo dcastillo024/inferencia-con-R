@@ -1,6 +1,7 @@
-# Datos reales: no se publican (se distribuyen por Moodle)
+# Solo se publica el registro simulado; cualquier otro archivo de datos queda fuera
 data/*.csv
 data/*.xlsx
+!data/registro_simulado.csv
 # Archivos temporales de R
 .Rhistory
 .RData

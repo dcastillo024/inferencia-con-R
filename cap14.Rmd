@@ -15,7 +15,7 @@ La explicación de cada ejemplo está en el libro. Para trabajar en su computado
 
 ```{r cap14-setup, results='hide'}
 set.seed(2026)
-reg <- read.csv(.p("data/Record_Unificado_anonimo.csv"), encoding = "UTF-8")
+reg <- read.csv(.p("data/registro_simulado.csv"), encoding = "UTF-8")
 reg$Curso <- toupper(reg$Curso)
 reg <- reg[!is.na(reg$Ano) & reg$Ano <= 2026, ]   # se descarta un registro con año inválido (2099)
 fpv <- function(p) ifelse(p < 0.0001, "menor que 0,0001", f(p, 4))
@@ -259,9 +259,9 @@ auc <- mean(outer(pp[real == 1], pp[real == 0], ">") + 0.5 * outer(pp[real == 1]
 
 ## Desafío de integración en R
 
-**El modelo final del proyecto ABP.** Este desafío prepara el modelo que se presentará en el proyecto de aprendizaje basado en problemas del curso.
+**El modelo final de un proyecto.** Este desafío prepara el modelo que se presentará en el proyecto final (capítulo 15).
 
-**Parte A. Pregunta y tipo de modelo.** Formule una pregunta sobre el registro anonimizado (u otro conjunto aprobado por el profesor) que requiera varias variables explicativas. Decida si la respuesta es numérica (regresión lineal múltiple) o binaria (regresión logística) y si el propósito es estimar efectos o predecir.
+**Parte A. Pregunta y tipo de modelo.** Formule una pregunta sobre el registro simulado (u otro conjunto de datos de su interés) que requiera varias variables explicativas. Decida si la respuesta es numérica (regresión lineal múltiple) o binaria (regresión logística) y si el propósito es estimar efectos o predecir.
 
 **Parte B. Variables.** Justifique cada variable con un argumento teórico o práctico. Indique la categoría de referencia de las variables categóricas y si considera alguna interacción. Revise la multicolinealidad con el VIF.
 
