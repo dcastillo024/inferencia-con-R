@@ -829,6 +829,174 @@ sesión limpia</td>
 </table>
 <p><em>Tabla A.2. Problemas frecuentes y sus soluciones.</em></p>
 </div>
+<div id="a.8-el-sitio-del-libro-en-github" class="section level2">
+<h2>A.8 El sitio del libro en GitHub</h2>
+<div id="qué-es-github-y-qué-hay-en-el-sitio" class="section level3">
+<h3>Qué es GitHub y qué hay en el sitio</h3>
+<p>GitHub es una plataforma para guardar y compartir proyectos de
+código. Cada proyecto se guarda en un <strong>repositorio</strong>, que
+conserva todos los archivos y el historial de sus cambios. GitHub
+también puede publicar un sitio web a partir de un repositorio (el
+servicio se llama GitHub Pages). El código de este libro usa los
+dos:</p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Recurso</th>
+<th>Dirección</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sitio del libro</td>
+<td><a href="https://dcastillo024.github.io/inferencia-con-R/"
+class="uri">https://dcastillo024.github.io/inferencia-con-R/</a></td>
+<td>Leer en el navegador el código de cada capítulo con sus salidas y
+figuras</td>
+</tr>
+<tr class="even">
+<td>Repositorio</td>
+<td><a href="https://github.com/dcastillo024/inferencia-con-R"
+class="uri">https://github.com/dcastillo024/inferencia-con-R</a></td>
+<td>Descargar todos los archivos para trabajar en RStudio</td>
+</tr>
+</tbody>
+</table>
+<p><em>Tabla A.3. Recursos del libro en GitHub.</em></p>
+<p>El sitio está organizado como el libro. El menú superior agrupa los
+capítulos por partes (Fundamentos, Estimación, Pruebas, Más métodos y
+Regresión), y el menú <strong>Recursos</strong> lleva a las páginas de
+datos, funciones auxiliares, instalación de R, tablas estadísticas,
+formulario, glosario y guía de informes. Cada página de capítulo empieza
+con un enlace a su script y termina con el enunciado del desafío de
+integración y su rúbrica.</p>
+<p>Para usar el sitio no hace falta tener una cuenta de GitHub: tanto el
+sitio como el repositorio son públicos.</p>
+</div>
+<div id="estructura-del-repositorio" class="section level3">
+<h3>Estructura del repositorio</h3>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Carpeta o archivo</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>scripts/</code></td>
+<td>Un script por capítulo (<code>cap01.R</code> a
+<code>cap15.R</code>), con el código en el orden del libro</td>
+</tr>
+<tr class="even">
+<td><code>R/funciones.R</code></td>
+<td>Las funciones auxiliares que se programan en el libro (formato con
+coma decimal, tamaño de muestra, intervalo de Wilson, permutación,
+bootstrap, tamaños del efecto, validación cruzada, matriz de
+confusión)</td>
+</tr>
+<tr class="odd">
+<td><code>data/</code></td>
+<td>Carpeta vacía donde el estudiante guarda el registro de notas que
+descarga de Moodle</td>
+</tr>
+<tr class="even">
+<td><code>capNN.Rmd</code> y demás <code>.Rmd</code></td>
+<td>Fuentes de las páginas del sitio</td>
+</tr>
+<tr class="odd">
+<td><code>docs/</code></td>
+<td>El sitio ya construido (no hace falta abrirlo)</td>
+</tr>
+<tr class="even">
+<td><code>README.md</code></td>
+<td>Instrucciones generales</td>
+</tr>
+</tbody>
+</table>
+<p><em>Tabla A.4. Carpetas y archivos del repositorio.</em></p>
+</div>
+<div id="descargar-el-repositorio" class="section level3">
+<h3>Descargar el repositorio</h3>
+<p>Hay tres maneras, de la más sencilla a la más completa:</p>
+<p>1. <strong>Descargar un ZIP.</strong> En la página del repositorio,
+pulse el botón verde <strong>Code</strong> y elija <strong>Download
+ZIP</strong>. Descomprima el archivo en una carpeta de su computadora.
+Es la opción recomendada si nunca ha usado Git.</p>
+<p>2. <strong>Crear un proyecto de RStudio desde el
+repositorio.</strong> Si tiene Git instalado, en RStudio elija <em>File
+→ New Project → Version Control → Git</em>, pegue la dirección del
+repositorio
+(<code>https://github.com/dcastillo024/inferencia-con-R.git</code>) y
+elija la carpeta donde se guardará. RStudio descarga los archivos y abre
+el proyecto.</p>
+<p>3. <strong>Clonar desde la terminal.</strong> Con Git instalado:</p>
+<pre><code>git clone https://github.com/dcastillo024/inferencia-con-R.git</code></pre>
+<p>Con las opciones 2 y 3, cuando el repositorio se actualice basta con
+pulsar <strong>Pull</strong> en la pestaña <em>Git</em> de RStudio (o
+ejecutar <code>git pull</code> en la terminal) para recibir los
+cambios.</p>
+</div>
+<div id="ejecutar-el-código-de-un-capítulo" class="section level3">
+<h3>Ejecutar el código de un capítulo</h3>
+<p>1. Abra la carpeta del repositorio como proyecto de RStudio (con la
+opción 1, use <em>File → New Project → Existing Directory</em> y elija
+la carpeta descomprimida).</p>
+<p>2. Copie el archivo <code>Record_Unificado_anonimo.csv</code>,
+descargado de Moodle, en la carpeta <code>data/</code>.</p>
+<p>3. Abra el script del capítulo, por ejemplo
+<code>scripts/cap07.R</code>. La primera línea carga las funciones
+auxiliares con <code>source("R/funciones.R")</code>.</p>
+<p>4. Ejecute el script línea por línea (<em>Ctrl + Enter</em>, o
+<em>Cmd + Enter</em> en Mac) para ver cada resultado, o completo con el
+botón <strong>Source</strong>.</p>
+<p>Los capítulos que solo usan conjuntos de datos de R (como
+<code>mtcars</code>, <code>sleep</code> o <code>ToothGrowth</code>)
+funcionan aunque no se haya copiado el registro de notas.</p>
+</div>
+<div id="qué-no-está-en-el-repositorio" class="section level3">
+<h3>Qué no está en el repositorio</h3>
+<ul>
+<li><strong>El registro de notas.</strong> Aunque no tiene
+identificadores, contiene notas reales, por lo que no se publica. Se
+distribuye solo a los estudiantes del curso por Moodle, y el repositorio
+tiene una regla que impide subirlo por error. Quien no sea estudiante
+del curso puede leer las salidas en el sitio, pero no ejecutar esos
+ejemplos.</li>
+<li><strong>El texto del libro.</strong> Las explicaciones, los ejemplos
+resueltos, los ejercicios y las preguntas de control están solo en el
+libro.</li>
+<li><strong>Las soluciones de los desafíos.</strong> Son material del
+docente.</li>
+</ul>
+</div>
+<div id="errores-y-sugerencias" class="section level3">
+<h3>Errores y sugerencias</h3>
+<p>Si encuentra un error en el código o una diferencia entre el sitio y
+el libro, puede informarlo en la pestaña <strong>Issues</strong> del
+repositorio (requiere una cuenta gratuita de GitHub) o comunicarlo al
+docente. Indique el capítulo, el bloque de código y el mensaje de
+error.</p>
+<div class="aviso">
+<p><strong>En la práctica.</strong> Trabaje siempre en una copia propia
+de los scripts. Si modifica <code>scripts/cap07.R</code> y después
+actualiza el repositorio con <strong>Pull</strong>, sus cambios pueden
+entrar en conflicto con los del docente. Guarde sus ejercicios con otro
+nombre (por ejemplo, <code>mis_ejercicios_cap07.R</code>) o en una
+carpeta aparte.</p>
+</div>
+</div>
+</div>
 
 <footer class="pie">Inferencia estadística con R · IS-241 Estadística Inferencial · Edición 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
 

@@ -128,3 +128,75 @@ ic(70.9, 75.8, 1)   # "(70,9; 75,8)"
 | Un factor aparece como número en `lm` o `aov` | La variable de grupo es numérica | Convertirla con `factor()` |
 
 *Tabla A.2. Problemas frecuentes y sus soluciones.*
+
+## A.8 El sitio del libro en GitHub
+
+### Qué es GitHub y qué hay en el sitio
+
+GitHub es una plataforma para guardar y compartir proyectos de código. Cada proyecto se guarda en un **repositorio**, que conserva todos los archivos y el historial de sus cambios. GitHub también puede publicar un sitio web a partir de un repositorio (el servicio se llama GitHub Pages). El código de este libro usa los dos:
+
+| Recurso | Dirección | Para qué sirve |
+| --- | --- | --- |
+| Sitio del libro | https://dcastillo024.github.io/inferencia-con-R/ | Leer en el navegador el código de cada capítulo con sus salidas y figuras |
+| Repositorio | https://github.com/dcastillo024/inferencia-con-R | Descargar todos los archivos para trabajar en RStudio |
+
+*Tabla A.3. Recursos del libro en GitHub.*
+
+El sitio está organizado como el libro. El menú superior agrupa los capítulos por partes (Fundamentos, Estimación, Pruebas, Más métodos y Regresión), y el menú **Recursos** lleva a las páginas de datos, funciones auxiliares, instalación de R, tablas estadísticas, formulario, glosario y guía de informes. Cada página de capítulo empieza con un enlace a su script y termina con el enunciado del desafío de integración y su rúbrica.
+
+Para usar el sitio no hace falta tener una cuenta de GitHub: tanto el sitio como el repositorio son públicos.
+
+### Estructura del repositorio
+
+| Carpeta o archivo | Contenido |
+| --- | --- |
+| `scripts/` | Un script por capítulo (`cap01.R` a `cap15.R`), con el código en el orden del libro |
+| `R/funciones.R` | Las funciones auxiliares que se programan en el libro (formato con coma decimal, tamaño de muestra, intervalo de Wilson, permutación, bootstrap, tamaños del efecto, validación cruzada, matriz de confusión) |
+| `data/` | Carpeta vacía donde el estudiante guarda el registro de notas que descarga de Moodle |
+| `capNN.Rmd` y demás `.Rmd` | Fuentes de las páginas del sitio |
+| `docs/` | El sitio ya construido (no hace falta abrirlo) |
+| `README.md` | Instrucciones generales |
+
+*Tabla A.4. Carpetas y archivos del repositorio.*
+
+### Descargar el repositorio
+
+Hay tres maneras, de la más sencilla a la más completa:
+
+1\. **Descargar un ZIP.** En la página del repositorio, pulse el botón verde **Code** y elija **Download ZIP**. Descomprima el archivo en una carpeta de su computadora. Es la opción recomendada si nunca ha usado Git.
+
+2\. **Crear un proyecto de RStudio desde el repositorio.** Si tiene Git instalado, en RStudio elija *File → New Project → Version Control → Git*, pegue la dirección del repositorio (`https://github.com/dcastillo024/inferencia-con-R.git`) y elija la carpeta donde se guardará. RStudio descarga los archivos y abre el proyecto.
+
+3\. **Clonar desde la terminal.** Con Git instalado:
+
+```
+git clone https://github.com/dcastillo024/inferencia-con-R.git
+```
+
+Con las opciones 2 y 3, cuando el repositorio se actualice basta con pulsar **Pull** en la pestaña *Git* de RStudio (o ejecutar `git pull` en la terminal) para recibir los cambios.
+
+### Ejecutar el código de un capítulo
+
+1\. Abra la carpeta del repositorio como proyecto de RStudio (con la opción 1, use *File → New Project → Existing Directory* y elija la carpeta descomprimida).
+
+2\. Copie el archivo `Record_Unificado_anonimo.csv`, descargado de Moodle, en la carpeta `data/`.
+
+3\. Abra el script del capítulo, por ejemplo `scripts/cap07.R`. La primera línea carga las funciones auxiliares con `source("R/funciones.R")`.
+
+4\. Ejecute el script línea por línea (*Ctrl + Enter*, o *Cmd + Enter* en Mac) para ver cada resultado, o completo con el botón **Source**.
+
+Los capítulos que solo usan conjuntos de datos de R (como `mtcars`, `sleep` o `ToothGrowth`) funcionan aunque no se haya copiado el registro de notas.
+
+### Qué no está en el repositorio
+
+- **El registro de notas.** Aunque no tiene identificadores, contiene notas reales, por lo que no se publica. Se distribuye solo a los estudiantes del curso por Moodle, y el repositorio tiene una regla que impide subirlo por error. Quien no sea estudiante del curso puede leer las salidas en el sitio, pero no ejecutar esos ejemplos.
+- **El texto del libro.** Las explicaciones, los ejemplos resueltos, los ejercicios y las preguntas de control están solo en el libro.
+- **Las soluciones de los desafíos.** Son material del docente.
+
+### Errores y sugerencias
+
+Si encuentra un error en el código o una diferencia entre el sitio y el libro, puede informarlo en la pestaña **Issues** del repositorio (requiere una cuenta gratuita de GitHub) o comunicarlo al docente. Indique el capítulo, el bloque de código y el mensaje de error.
+
+::: {.aviso}
+**En la práctica.** Trabaje siempre en una copia propia de los scripts. Si modifica `scripts/cap07.R` y después actualiza el repositorio con **Pull**, sus cambios pueden entrar en conflicto con los del docente. Guarde sus ejercicios con otro nombre (por ejemplo, `mis_ejercicios_cap07.R`) o en una carpeta aparte.
+:::
