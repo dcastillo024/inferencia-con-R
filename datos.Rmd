@@ -1,0 +1,98 @@
+---
+title: "Datos del libro"
+---
+
+```{r config-sitio, include=FALSE}
+source("_setup.R")
+```
+
+::: {.aviso}
+**Cómo obtener el registro de notas.** El archivo `Record_Unificado_anonimo.csv` no se publica en este sitio ni en el repositorio, porque contiene notas reales aunque no tenga identificadores. Los estudiantes del curso lo descargan desde Moodle y lo guardan en una carpeta `data/` junto a los scripts. Los ejemplos que usan conjuntos de datos de R (`mtcars`, `sleep`, `ToothGrowth`, etc.) funcionan sin ese archivo.
+:::
+
+```{r apB-setup, include=FALSE}
+if (!exists(".p")) source(if (file.exists("_setup.R")) "_setup.R" else "../_setup.R")
+regB <- read.csv(.p("data/Record_Unificado_anonimo.csv"), encoding = "UTF-8")
+regB$Curso <- toupper(regB$Curso)
+regB$carrera <- sub("[0-9]+$", "", regB$Codigo_carrera)
+anos <- range(regB$Ano[regB$Ano <= 2026], na.rm = TRUE)
+```
+
+
+## B.1 Origen
+
+La mayoría de los ejemplos con datos reales del libro usan un solo archivo: `Record_Unificado_anonimo.csv`, un registro académico de notas de la institución. Cada fila corresponde a **una nota**: la calificación que un estudiante obtuvo en un curso en un período determinado. El archivo tiene `r format(nrow(regB), big.mark = " ")` filas y `r ncol(regB)` columnas, y abarca los años `r anos[1]` a `r anos[2]`.
+
+El archivo se obtuvo a partir del registro unificado de notas eliminando el identificador de cada estudiante (CIF) y cualquier otro dato personal. Por eso no es posible saber qué notas corresponden a una misma persona, ni seguir a un estudiante a lo largo del tiempo (véase el ejemplo 15.4). El libro trabaja exclusivamente con esta versión anonimizada.
+
+Los demás ejemplos usan conjuntos de datos que vienen con R (`ToothGrowth`, `sleep`, `mtcars`, `airquality`, `faithful`, `cars`, `iris`, `quakes`, `UCBAdmissions`, entre otros) o datos simulados, que se identifican siempre como tales en el texto.
+
+## B.2 Diccionario de variables
+
+| Variable | Tipo | Descripción |
+| --- | --- | --- |
+| `Ano` | Entero | Año académico de la nota |
+| `Codigo_carrera` | Texto | Código de la carrera del estudiante (por ejemplo, ING, TEO, EDUC); algunas carreras tienen variantes con sufijo numérico según el plan |
+| `Decripción_Carrera` | Texto | Nombre de la escuela o carrera |
+| `NIVEL` | Texto | Código del grado académico del plan |
+| `Descripción_Nivel` | Texto | Nombre del grado (bachillerato, licenciatura, etc.) |
+| `Codigo_Plan`, `Descripción_Plan` | Texto | Código y nombre del plan de estudios |
+| `Compania`, `Sede` | Entero | Institución y sede (constantes en este archivo) |
+| `Curso` | Texto | Código del curso; en los cursos IS, el tercer carácter indica el año de la carrera al que pertenece |
+| `Descripción_curso` | Texto | Nombre del curso |
+| `CursoOptativo`, `CursoParaOferta` | Texto | Indicadores de cursos optativos o de oferta especial (casi siempre vacíos) |
+| `EstadoAdmision` | Texto | Situación del estudiante en el sistema (activo, inactivo, graduado, egresado, aprobado) |
+| `EstadoNota` | Texto | Estado de la nota: aprobado, reprobado, retirado, en progreso, convalidado, suficiencia, tutoría, entre otros |
+| `EstadoNotaExt`, `NotaExt` | Texto, número | Estado y nota extendidos (en casi todos los casos iguales a `EstadoNota` y `Nota`) |
+| `Grupo` | Número | Número de grupo o sección del curso en el período |
+| `Nota` | Número | Nota final, de 0 a 100 |
+| `Periodo`, `SubPeriodo`, `TipoPeriodo` | Número, texto | Período académico (cuatrimestre u otro), subperíodo y tipo de período |
+| `Origen` | Texto | Indicador técnico del sistema de registro |
+
+*Tabla B.1. Variables del registro anonimizado. Las descripciones se basan en el contenido del archivo; algunas columnas técnicas no se usan en el libro.*
+
+## B.3 Resúmenes del archivo
+
+```{r apB-estado, echo=FALSE}
+te <- sort(table(regB$EstadoNota), decreasing = TRUE)
+te <- te[te >= 5]
+knitr::kable(data.frame(Estado = names(te), Notas = format(as.numeric(te), big.mark = " ")), align = c("l", "r"),
+             caption = "Tabla B.2. Notas según su estado (se omiten los estados con menos de 5 notas).")
+```
+
+```{r apB-carrera, echo=FALSE}
+tc <- sort(table(regB$carrera), decreasing = TRUE)
+tc <- tc[tc >= 5]
+knitr::kable(data.frame(Carrera = names(tc), Notas = format(as.numeric(tc), big.mark = " ")), align = c("l", "r"),
+             caption = "Tabla B.3. Notas por código de carrera unificado (se omiten los códigos con menos de 5 notas).")
+```
+
+## B.4 Decisiones de limpieza usadas en el libro
+
+Cada capítulo documenta sus filtros, pero hay decisiones comunes:
+
+1\. **Códigos de curso.** Se convierten a mayúsculas (`toupper`), porque algunos cursos aparecen con mayúsculas y minúsculas distintas.
+
+2\. **Códigos de carrera.** Se elimina el sufijo numérico de plan (TEOL01 pasa a TEO, EDUC02 a EDUC), para agrupar a los estudiantes de una misma carrera.
+
+3\. **Año inválido.** Se descarta un registro con año 2099, que es un error de captura.
+
+4\. **Notas cero.** Cuando el análisis se refiere a la nota obtenida, se excluyen las notas iguales a cero, que corresponden en su mayoría a cursos en progreso, retiros o ausencias. Cuando el análisis se refiere al estado del curso, se usa `EstadoNota`.
+
+5\. **Período de análisis.** Muchos ejemplos se limitan a 2015-2025 para trabajar con datos recientes y con planes de estudio comparables.
+
+6\. **Unidad de análisis.** Cada fila es una nota, no un estudiante. Los análisis que tratan las notas como independientes tienden a exagerar la evidencia, porque un mismo estudiante aporta varias notas. El texto lo señala como limitación cada vez que corresponde.
+
+## B.5 Reglas de privacidad
+
+El libro sigue cuatro reglas, que también se exigen en los desafíos y en el proyecto ABP:
+
+1\. **Solo datos anonimizados.** Se trabaja exclusivamente con el archivo sin CIF. Ninguna versión con identificadores se usa, se copia ni se distribuye.
+
+2\. **Ningún grupo con menos de 5 casos.** Ninguna tabla ni figura muestra grupos o celdas con menos de 5 notas. Cuando hace falta, se agrupan categorías o se suprimen celdas (sección 10.7).
+
+3\. **Ninguna celda deducible.** Si se publican totales, se verifica que una celda suprimida no pueda reconstruirse por diferencia.
+
+4\. **Ningún intento de reidentificación.** No se cruzan los datos con otras fuentes para identificar a personas, ni se publican combinaciones de variables que permitan hacerlo.
+
+Estas reglas protegen a los estudiantes cuyas notas forman el registro y, a la vez, enseñan una práctica que los futuros profesionales de la informática aplicarán con cualquier conjunto de datos sobre personas.

@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Inferencia estadística con R</title>
+
+<script src="site_libs/header-attrs-2.25/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.1/jquery-3.6.1.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/font-awesome-6.4.2/css/all.min.css" rel="stylesheet" />
+<link href="site_libs/font-awesome-6.4.2/css/v4-shims.min.css" rel="stylesheet" />
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+
+
+
+
+<link rel="stylesheet" href="estilos.css" type="text/css" />
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">Inferencia estadística con R</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Inicio</a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Fundamentos
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap01.html">1. Modelos de probabilidad</a>
+    </li>
+    <li>
+      <a href="cap02.html">2. Muestreo estadístico</a>
+    </li>
+    <li>
+      <a href="cap03.html">3. Distribuciones muestrales y TLC</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Estimación
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap04.html">4. Estimación puntual</a>
+    </li>
+    <li>
+      <a href="cap05.html">5. Intervalos de confianza</a>
+    </li>
+    <li>
+      <a href="cap06.html">6. Dos poblaciones y tamaño de muestra</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Pruebas
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap07.html">7. Lógica de las pruebas de hipótesis</a>
+    </li>
+    <li>
+      <a href="cap08.html">8. Pruebas para una población</a>
+    </li>
+    <li>
+      <a href="cap09.html">9. Dos poblaciones y pruebas A/B</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Más métodos
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap10.html">10. Pruebas χ² y tablas de contingencia</a>
+    </li>
+    <li>
+      <a href="cap11.html">11. Análisis de varianza</a>
+    </li>
+    <li>
+      <a href="cap12.html">12. No paramétricos y remuestreo</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Regresión
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap13.html">13. Regresión lineal simple</a>
+    </li>
+    <li>
+      <a href="cap14.html">14. Regresión múltiple y logística</a>
+    </li>
+    <li>
+      <a href="cap15.html">15. Del análisis al informe</a>
+    </li>
+  </ul>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Recursos
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="datos.html">Datos</a>
+    </li>
+    <li>
+      <a href="funciones.html">Funciones auxiliares</a>
+    </li>
+    <li>
+      <a href="instalar.html">Instalar R y RStudio</a>
+    </li>
+    <li>
+      <a href="tablas.html">Tablas estadísticas</a>
+    </li>
+    <li>
+      <a href="formulario.html">Formulario</a>
+    </li>
+    <li>
+      <a href="glosario.html">Glosario</a>
+    </li>
+    <li>
+      <a href="guia-informes.html">Guía de informes</a>
+    </li>
+  </ul>
+</li>
+<li>
+  <a href="acerca.html">Acerca</a>
+</li>
+<li>
+  <a href="https://github.com/dcastillo024/inferencia-con-r">
+    <span class="fa fa-github"></span>
+     
+  </a>
+</li>
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Inferencia estadística con R</h1>
+<h3 class="subtitle">Conocer en parte, decidir con evidencia</h3>
+
+</div>
+
+
+<div class="lead">
+<p>Sitio de código del libro de texto del curso <strong>IS-241
+Estadística Inferencial</strong> (edición 2027). Aquí está el código R
+de los quince capítulos, con sus salidas y gráficos, los enunciados de
+los desafíos de integración y los recursos de consulta del libro.</p>
+</div>
+<blockquote>
+<p>«Ahora conozco en parte» (1 Corintios 13:12). Toda muestra es una
+visión parcial de una realidad más amplia; la inferencia estadística
+enseña a razonar desde esa parte, medir la incertidumbre y decidir con
+evidencia.</p>
+</blockquote>
+<div id="cómo-usar-este-sitio" class="section level2">
+<h2>Cómo usar este sitio</h2>
+<ol style="list-style-type: decimal">
+<li><strong>Lea el capítulo en el libro.</strong> La explicación, los
+ejemplos resueltos, los ejercicios y las preguntas de control están en
+el libro de Word que se entrega en el curso.</li>
+<li><strong>Abra la página del capítulo.</strong> Allí está todo el
+código del capítulo, en el mismo orden del texto, con sus salidas
+reales.</li>
+<li><strong>Ejecute el código en su computadora.</strong> Descargue el
+script del capítulo (<code>scripts/capNN.R</code>) y el archivo de
+funciones <a href="R/funciones.R"><code>R/funciones.R</code></a>. Si es
+la primera vez, siga la guía <a href="instalar.html">Instalar R y
+RStudio</a>.</li>
+<li><strong>Resuelva el desafío.</strong> Al final de cada página está
+el enunciado del desafío de integración en R, con su rúbrica.</li>
+</ol>
+</div>
+<div id="capítulos" class="section level2">
+<h2>Capítulos</h2>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parte</th>
+<th>Capítulo</th>
+<th>Script</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>I. Fundamentos de la inferencia</td>
+<td><a href="cap01.html">1. Del dato a la inferencia: modelos de
+probabilidad</a></td>
+<td><a href="scripts/cap01.R">cap01.R</a></td>
+</tr>
+<tr class="even">
+<td></td>
+<td><a href="cap02.html">2. Muestreo estadístico</a></td>
+<td><a href="scripts/cap02.R">cap02.R</a></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><a href="cap03.html">3. Distribuciones muestrales y teorema central
+del límite</a></td>
+<td><a href="scripts/cap03.R">cap03.R</a></td>
+</tr>
+<tr class="even">
+<td>II. Estimación</td>
+<td><a href="cap04.html">4. Estimación puntual</a></td>
+<td><a href="scripts/cap04.R">cap04.R</a></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><a href="cap05.html">5. Intervalos de confianza para una
+población</a></td>
+<td><a href="scripts/cap05.R">cap05.R</a></td>
+</tr>
+<tr class="even">
+<td></td>
+<td><a href="cap06.html">6. Dos poblaciones y tamaño de muestra</a></td>
+<td><a href="scripts/cap06.R">cap06.R</a></td>
+</tr>
+<tr class="odd">
+<td>III. Pruebas de hipótesis</td>
+<td><a href="cap07.html">7. Lógica de las pruebas de hipótesis</a></td>
+<td><a href="scripts/cap07.R">cap07.R</a></td>
+</tr>
+<tr class="even">
+<td></td>
+<td><a href="cap08.html">8. Pruebas para una población</a></td>
+<td><a href="scripts/cap08.R">cap08.R</a></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><a href="cap09.html">9. Dos poblaciones, pruebas A/B y tamaño del
+efecto</a></td>
+<td><a href="scripts/cap09.R">cap09.R</a></td>
+</tr>
+<tr class="even">
+<td>IV. Datos categóricos y varios grupos</td>
+<td><a href="cap10.html">10. Pruebas χ² y tablas de
+contingencia</a></td>
+<td><a href="scripts/cap10.R">cap10.R</a></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><a href="cap11.html">11. Análisis de varianza de un factor</a></td>
+<td><a href="scripts/cap11.R">cap11.R</a></td>
+</tr>
+<tr class="even">
+<td>V. Métodos con menos supuestos</td>
+<td><a href="cap12.html">12. Métodos no paramétricos y
+remuestreo</a></td>
+<td><a href="scripts/cap12.R">cap12.R</a></td>
+</tr>
+<tr class="odd">
+<td>VI. Modelos de regresión</td>
+<td><a href="cap13.html">13. Regresión lineal simple y
+correlación</a></td>
+<td><a href="scripts/cap13.R">cap13.R</a></td>
+</tr>
+<tr class="even">
+<td></td>
+<td><a href="cap14.html">14. Regresión múltiple y regresión
+logística</a></td>
+<td><a href="scripts/cap14.R">cap14.R</a></td>
+</tr>
+<tr class="odd">
+<td>VII. Integración</td>
+<td><a href="cap15.html">15. Del análisis al informe</a></td>
+<td><a href="scripts/cap15.R">cap15.R</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="recursos" class="section level2">
+<h2>Recursos</h2>
+<ul>
+<li><a href="datos.html">Datos del libro</a>: el registro de notas
+anonimizado, sus variables y las reglas de privacidad.</li>
+<li><a href="funciones.html">Funciones auxiliares</a>: las funciones que
+se programan en el libro, en un solo archivo.</li>
+<li><a href="tablas.html">Tablas estadísticas</a>, <a
+href="formulario.html">Formulario</a> y <a href="glosario.html">Glosario
+español-inglés</a>.</li>
+<li><a href="guia-informes.html">Guía de redacción de informes</a>, para
+los desafíos y el proyecto ABP.</li>
+</ul>
+</div>
+<div id="datos-y-privacidad" class="section level2">
+<h2>Datos y privacidad</h2>
+<p>Los ejemplos con datos reales usan un registro de notas al que se le
+quitó el identificador de cada estudiante. Ese archivo <strong>no se
+publica</strong> en este sitio: los estudiantes del curso lo obtienen en
+Moodle. Ninguna tabla ni figura del sitio muestra grupos con menos de
+cinco casos. Más detalles en <a href="datos.html">Datos</a>.</p>
+</div>
+
+<footer class="pie">Inferencia estadística con R · IS-241 Estadística Inferencial · Edición 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = true;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

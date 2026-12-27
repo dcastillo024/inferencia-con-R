@@ -1,0 +1,116 @@
+---
+title: "Formulario"
+---
+
+```{r config-sitio, include=FALSE}
+source("_setup.R")
+```
+
+
+Las fórmulas del libro, ordenadas por tipo de problema. La notación es la del texto: $n$ es el tamaño de muestra, $\bar{x}$ y $s$ la media y la desviación estándar muestrales, $\hat{p}$ la proporción muestral, $z_{\alpha/2}$ y $t_{\alpha/2,\nu}$ los valores críticos de la normal y de la t (página [Tablas](tablas.html)).
+
+## E.1 Modelos de probabilidad (capítulo 1)
+
+| Modelo | Probabilidad | Media | Varianza | R |
+| --- | --- | --- | --- | --- |
+| Binomial $(n, p)$ | $\binom{n}{k}p^k(1-p)^{n-k}$ | $np$ | $np(1-p)$ | `dbinom` |
+| Hipergeométrica $(N, K, n)$ | $\binom{K}{k}\binom{N-K}{n-k}/\binom{N}{n}$ | $nK/N$ | $n\frac{K}{N}\frac{N-K}{N}\frac{N-n}{N-1}$ | `dhyper` |
+| Poisson $(\lambda)$ | $e^{-\lambda}\lambda^k/k!$ | $\lambda$ | $\lambda$ | `dpois` |
+| Normal $(\mu, \sigma)$ | $Z = (X - \mu)/\sigma$ | $\mu$ | $\sigma^2$ | `pnorm` |
+
+## E.2 Muestreo y distribuciones muestrales (capítulos 2 y 3)
+
+- Error estándar de la media: $\text{EE}(\bar{X}) = \sigma/\sqrt{n}$; con población finita, multiplicar por $\sqrt{(N-n)/(N-1)}$.
+- Error estándar de una proporción: $\text{EE}(\hat{p}) = \sqrt{p(1-p)/n}$.
+- Teorema central del límite: $\bar{X} \approx N(\mu, \sigma/\sqrt{n})$ para $n$ suficientemente grande.
+- Estandarizada con $s$: $T = (\bar{X} - \mu)/(S/\sqrt{n}) \sim t_{n-1}$ (población normal).
+- Varianza: $(n-1)S^2/\sigma^2 \sim \chi^2_{n-1}$ (población normal).
+- Muestreo estratificado: $\bar{y}_{st} = \sum W_h \bar{y}_h$, con $W_h = N_h/N$. Afijación proporcional: $n_h = nW_h$; de Neyman: $n_h \propto N_h\sigma_h$.
+
+## E.3 Estimación puntual (capítulo 4)
+
+- Sesgo: $B(\hat\theta) = E(\hat\theta) - \theta$. Error cuadrático medio: $\text{ECM} = \text{Var}(\hat\theta) + B(\hat\theta)^2$.
+- Varianza muestral insesgada: $S^2 = \sum (x_i - \bar{x})^2/(n-1)$.
+- Máxima verosimilitud: $\hat\theta$ maximiza $\ell(\theta) = \sum \ln f(x_i; \theta)$. Binomial: $\hat{p} = x/n$; Poisson: $\hat\lambda = \bar{x}$; normal: $\hat\mu = \bar{x}$, $\hat\sigma^2 = \sum (x_i - \bar{x})^2/n$.
+
+## E.4 Intervalos de confianza (capítulos 5 y 6)
+
+| Parámetro | Intervalo | Condiciones |
+| --- | --- | --- |
+| $\mu$, σ conocida | $\bar{x} \pm z_{\alpha/2}\,\sigma/\sqrt{n}$ | Normal o $n$ grande |
+| $\mu$ | $\bar{x} \pm t_{\alpha/2,n-1}\,s/\sqrt{n}$ | Normal o $n$ moderado |
+| $p$ (Wald) | $\hat{p} \pm z_{\alpha/2}\sqrt{\hat{p}(1-\hat{p})/n}$ | $n\hat{p} \ge 10$, $n(1-\hat{p}) \ge 10$ |
+| $p$ (Wilson) | $\dfrac{\hat{p} + \frac{z^2}{2n} \pm z\sqrt{\frac{\hat{p}(1-\hat{p})}{n} + \frac{z^2}{4n^2}}}{1 + z^2/n}$ | Recomendado en general |
+| $\sigma^2$ | $\left(\dfrac{(n-1)s^2}{\chi^2_{\alpha/2,n-1}},\ \dfrac{(n-1)s^2}{\chi^2_{1-\alpha/2,n-1}}\right)$ | Población normal |
+| $\mu_1 - \mu_2$ (Welch) | $(\bar{x}_1 - \bar{x}_2) \pm t_{\alpha/2,\nu}\sqrt{s_1^2/n_1 + s_2^2/n_2}$ | Muestras independientes |
+| $\mu_d$ (pareadas) | $\bar{d} \pm t_{\alpha/2,n-1}\,s_d/\sqrt{n}$ | Diferencias aproximadamente normales |
+| $p_1 - p_2$ | $(\hat{p}_1 - \hat{p}_2) \pm z_{\alpha/2}\sqrt{\frac{\hat{p}_1(1-\hat{p}_1)}{n_1} + \frac{\hat{p}_2(1-\hat{p}_2)}{n_2}}$ | Muestras grandes |
+
+### Tamaño de muestra
+
+- Media: $n = \left(z_{\alpha/2}\,\sigma/E\right)^2$. Proporción: $n = z_{\alpha/2}^2\,p(1-p)/E^2$ (con $p = 0{,}5$ si no hay información).
+- Corrección por población finita: $n' = n/(1 + (n-1)/N)$. Ajuste por respuesta: $n/\text{tasa de respuesta}$.
+- Para pruebas con potencia $1 - \beta$ (diferencia de medias, dos grupos): $n = 2\sigma^2(z_{\alpha/2} + z_\beta)^2/\delta^2$ por grupo. En R: `power.t.test`, `power.prop.test`.
+
+## E.5 Pruebas de hipótesis (capítulos 7 a 9)
+
+| Hipótesis | Estadístico | Distribución bajo $H_0$ | R |
+| --- | --- | --- | --- |
+| $\mu = \mu_0$ (σ conocida) | $z = (\bar{x} - \mu_0)/(\sigma/\sqrt{n})$ | $N(0, 1)$ | `pnorm` |
+| $\mu = \mu_0$ | $t = (\bar{x} - \mu_0)/(s/\sqrt{n})$ | $t_{n-1}$ | `t.test(x, mu = )` |
+| $p = p_0$ | $z = (\hat{p} - p_0)/\sqrt{p_0(1-p_0)/n}$ | $N(0, 1)$ | `prop.test`, `binom.test` |
+| $\sigma^2 = \sigma_0^2$ | $\chi^2 = (n-1)s^2/\sigma_0^2$ | $\chi^2_{n-1}$ | `pchisq` |
+| $\mu_1 = \mu_2$ (Welch) | $t = (\bar{x}_1 - \bar{x}_2)/\sqrt{s_1^2/n_1 + s_2^2/n_2}$ | $t_\nu$ aprox. | `t.test(x, y)` |
+| $\mu_d = 0$ (pareadas) | $t = \bar{d}/(s_d/\sqrt{n})$ | $t_{n-1}$ | `t.test(x, y, paired = TRUE)` |
+| $p_1 = p_2$ | $z = (\hat{p}_1 - \hat{p}_2)/\sqrt{\hat{p}(1-\hat{p})(1/n_1 + 1/n_2)}$ | $N(0, 1)$ | `prop.test(c(x1, x2), c(n1, n2))` |
+| $\sigma_1^2 = \sigma_2^2$ | $F = s_1^2/s_2^2$ | $F_{n_1-1,\,n_2-1}$ | `var.test` |
+
+- Valor p: probabilidad, suponiendo $H_0$, de un resultado al menos tan extremo como el observado. Se rechaza $H_0$ si $p \le \alpha$.
+- Error tipo I: $\alpha$. Error tipo II: $\beta$. Potencia: $1 - \beta$.
+- Comparaciones múltiples: $P(\text{al menos un falso positivo}) = 1 - (1-\alpha)^m$. Bonferroni: $\alpha/m$. Holm y Benjamini-Hochberg: `p.adjust`.
+
+### Tamaño del efecto
+
+- d de Cohen: $d = (\bar{x}_1 - \bar{x}_2)/s_p$, con $s_p^2 = [(n_1-1)s_1^2 + (n_2-1)s_2^2]/(n_1 + n_2 - 2)$.
+- Diferencia de riesgos: $\hat{p}_1 - \hat{p}_2$. Riesgo relativo: $\hat{p}_1/\hat{p}_2$. Razón de odds: $\dfrac{\hat{p}_1/(1-\hat{p}_1)}{\hat{p}_2/(1-\hat{p}_2)} = \dfrac{ad}{bc}$. NNT $= 1/|\text{DR}|$.
+
+## E.6 Datos categóricos (capítulo 10)
+
+- Bondad de ajuste: $\chi^2 = \sum (O_i - E_i)^2/E_i$, $E_i = np_i$, gl $= k - 1 - m$ ($m$ parámetros estimados).
+- Independencia y homogeneidad: $E_{ij} = f_i c_j/n$, $\chi^2 = \sum\sum (O_{ij} - E_{ij})^2/E_{ij}$, gl $= (r-1)(c-1)$.
+- Condiciones: esperados $\ge 1$ y no más del 20 % menores que 5. Si no: `fisher.test` o agrupar.
+- Residuo estandarizado: $(O_{ij} - E_{ij})/\sqrt{E_{ij}(1 - f_i/n)(1 - c_j/n)}$.
+- V de Cramér: $V = \sqrt{\chi^2/(n(\min(r,c)-1))}$. IC de la razón de odds: $\exp\left(\ln OR \pm z\sqrt{1/a + 1/b + 1/c + 1/d}\right)$.
+
+## E.7 Análisis de varianza (capítulo 11)
+
+| Fuente | gl | SC | CM | F |
+| --- | --- | --- | --- | --- |
+| Entre grupos | $k - 1$ | $\sum n_i(\bar{y}_i - \bar{y})^2$ | $SC_E/(k-1)$ | $CM_E/CM_D$ |
+| Dentro | $N - k$ | $\sum\sum (y_{ij} - \bar{y}_i)^2$ | $SC_D/(N-k)$ | |
+| Total | $N - 1$ | $\sum\sum (y_{ij} - \bar{y})^2$ | | |
+
+- Tamaño del efecto: $\eta^2 = SC_E/SC_T$; $\omega^2 = (SC_E - (k-1)CM_D)/(SC_T + CM_D)$.
+- Varianzas distintas: ANOVA de Welch (`oneway.test`). Comparaciones: Tukey (`TukeyHSD`), Holm (`pairwise.t.test`).
+
+## E.8 Métodos no paramétricos y remuestreo (capítulo 12)
+
+- Signo: número de diferencias positivas $\sim \text{Binomial}(n, 0{,}5)$.
+- Rangos con signo: $V = \sum_{d_i > 0} \text{rango}(|d_i|)$; $E(V) = n(n+1)/4$, $\text{Var}(V) = n(n+1)(2n+1)/24$.
+- Mann-Whitney: $W = R_1 - n_1(n_1+1)/2$; $E(W) = n_1n_2/2$; $\text{Var}(W) = n_1n_2(n_1+n_2+1)/12$. Probabilidad de superioridad: $W/(n_1n_2)$.
+- Kruskal-Wallis: $H = \frac{12}{N(N+1)}\sum n_i(\bar{R}_i - \frac{N+1}{2})^2 \sim \chi^2_{k-1}$.
+- Spearman: correlación de Pearson de los rangos.
+- Bootstrap percentil: percentiles $\alpha/2$ y $1 - \alpha/2$ de $B$ estadísticos de remuestras con reemplazo.
+- Permutación: valor p = proporción de estadísticos con etiquetas permutadas al menos tan extremos como el observado.
+
+## E.9 Regresión (capítulos 13 y 14)
+
+- Correlación: $r = \frac{1}{n-1}\sum \frac{(x_i - \bar{x})(y_i - \bar{y})}{s_x s_y}$; prueba $t = r\sqrt{n-2}/\sqrt{1-r^2}$, $n - 2$ gl.
+- Recta: $b_1 = r\,s_y/s_x = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sum (x_i - \bar{x})^2}$; $b_0 = \bar{y} - b_1\bar{x}$.
+- Error estándar de la regresión: $s = \sqrt{\sum e_i^2/(n-p-1)}$. Pendiente: $\text{EE}(b_1) = s/\sqrt{\sum (x_i - \bar{x})^2}$; $t = b_1/\text{EE}(b_1)$.
+- $R^2 = 1 - SC_{\text{res}}/SC_T$; $R^2_{\text{aj}} = 1 - (1 - R^2)(n-1)/(n-p-1)$.
+- Media en $x_0$: $\hat{y}_0 \pm t\,s\sqrt{\frac{1}{n} + \frac{(x_0 - \bar{x})^2}{\sum (x_i - \bar{x})^2}}$. Predicción: $\hat{y}_0 \pm t\,s\sqrt{1 + \frac{1}{n} + \frac{(x_0 - \bar{x})^2}{\sum (x_i - \bar{x})^2}}$.
+- F global: $F = [SC_{\text{reg}}/p]/[SC_{\text{res}}/(n-p-1)]$. VIF: $1/(1 - R_j^2)$. AIC $= n\ln(SC_{\text{res}}/n) + 2(p+1)$.
+- Logística: $\ln\frac{p}{1-p} = \beta_0 + \beta_1x_1 + \cdots$; $p = 1/(1 + e^{-(\beta_0 + \beta_1x_1 + \cdots)})$; odds ratio $= e^{\beta_j}$.
+- Clasificación: exactitud $= (VP + VN)/n$; sensibilidad $= VP/(VP + FN)$; especificidad $= VN/(VN + FP)$; valor predictivo positivo $= VP/(VP + FP)$.
+- Validación: RECM $= \sqrt{\frac{1}{m}\sum (y_j - \hat{y}_j)^2}$ en datos de prueba.

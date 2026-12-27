@@ -1,0 +1,82 @@
+name: "inferencia-con-R"
+output_dir: "docs"
+exclude: ["data", "herramientas", "README.md", "LICENSE", "*.csv"]
+navbar:
+  title: "Inferencia estadística con R"
+  left:
+    - text: "Inicio"
+      href: index.html
+    - text: "Fundamentos"
+      menu:
+        - text: "1. Modelos de probabilidad"
+          href: cap01.html
+        - text: "2. Muestreo estadístico"
+          href: cap02.html
+        - text: "3. Distribuciones muestrales y TLC"
+          href: cap03.html
+    - text: "Estimación"
+      menu:
+        - text: "4. Estimación puntual"
+          href: cap04.html
+        - text: "5. Intervalos de confianza"
+          href: cap05.html
+        - text: "6. Dos poblaciones y tamaño de muestra"
+          href: cap06.html
+    - text: "Pruebas"
+      menu:
+        - text: "7. Lógica de las pruebas de hipótesis"
+          href: cap07.html
+        - text: "8. Pruebas para una población"
+          href: cap08.html
+        - text: "9. Dos poblaciones y pruebas A/B"
+          href: cap09.html
+    - text: "Más métodos"
+      menu:
+        - text: "10. Pruebas χ² y tablas de contingencia"
+          href: cap10.html
+        - text: "11. Análisis de varianza"
+          href: cap11.html
+        - text: "12. No paramétricos y remuestreo"
+          href: cap12.html
+    - text: "Regresión"
+      menu:
+        - text: "13. Regresión lineal simple"
+          href: cap13.html
+        - text: "14. Regresión múltiple y logística"
+          href: cap14.html
+        - text: "15. Del análisis al informe"
+          href: cap15.html
+  right:
+    - text: "Recursos"
+      menu:
+        - text: "Datos"
+          href: datos.html
+        - text: "Funciones auxiliares"
+          href: funciones.html
+        - text: "Instalar R y RStudio"
+          href: instalar.html
+        - text: "Tablas estadísticas"
+          href: tablas.html
+        - text: "Formulario"
+          href: formulario.html
+        - text: "Glosario"
+          href: glosario.html
+        - text: "Guía de informes"
+          href: guia-informes.html
+    - text: "Acerca"
+      href: acerca.html
+    - icon: fa-github
+      href: https://github.com/dcastillo024/inferencia-con-r
+output:
+  html_document:
+    theme: flatly
+    highlight: tango
+    toc: true
+    toc_float:
+      collapsed: true
+    toc_depth: 3
+    css: estilos.css
+    lang: es
+    mathjax: default
+    include:
+      after_body: _footer.html

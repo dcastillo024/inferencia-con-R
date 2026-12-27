@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Capítulo 14. Regresión múltiple y regresión logística</title>
+
+<script src="site_libs/header-attrs-2.25/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.1/jquery-3.6.1.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/font-awesome-6.4.2/css/all.min.css" rel="stylesheet" />
+<link href="site_libs/font-awesome-6.4.2/css/v4-shims.min.css" rel="stylesheet" />
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+<style type="text/css">
+  code {
+    white-space: pre;
+  }
+  .sourceCode {
+    overflow: visible;
+  }
+</style>
+<style type="text/css" data-origin="pandoc">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {  background-color: #f8f8f8; }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ef2929; } /* Alert */
+code span.an { color: #8f5902; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #204a87; } /* Attribute */
+code span.bn { color: #0000cf; } /* BaseN */
+code span.cf { color: #204a87; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4e9a06; } /* Char */
+code span.cn { color: #8f5902; } /* Constant */
+code span.co { color: #8f5902; font-style: italic; } /* Comment */
+code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #8f5902; font-weight: bold; font-style: italic; } /* Documentation */
+code span.dt { color: #204a87; } /* DataType */
+code span.dv { color: #0000cf; } /* DecVal */
+code span.er { color: #a40000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #0000cf; } /* Float */
+code span.fu { color: #204a87; font-weight: bold; } /* Function */
+code span.im { } /* Import */
+code span.in { color: #8f5902; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #204a87; font-weight: bold; } /* Keyword */
+code span.op { color: #ce5c00; font-weight: bold; } /* Operator */
+code span.ot { color: #8f5902; } /* Other */
+code span.pp { color: #8f5902; font-style: italic; } /* Preprocessor */
+code span.sc { color: #ce5c00; font-weight: bold; } /* SpecialChar */
+code span.ss { color: #4e9a06; } /* SpecialString */
+code span.st { color: #4e9a06; } /* String */
+code span.va { color: #000000; } /* Variable */
+code span.vs { color: #4e9a06; } /* VerbatimString */
+code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } /* Warning */
+
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<link rel="stylesheet" href="estilos.css" type="text/css" />
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">Inferencia estadística con R</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Inicio</a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Fundamentos
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap01.html">1. Modelos de probabilidad</a>
+    </li>
+    <li>
+      <a href="cap02.html">2. Muestreo estadístico</a>
+    </li>
+    <li>
+      <a href="cap03.html">3. Distribuciones muestrales y TLC</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Estimación
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap04.html">4. Estimación puntual</a>
+    </li>
+    <li>
+      <a href="cap05.html">5. Intervalos de confianza</a>
+    </li>
+    <li>
+      <a href="cap06.html">6. Dos poblaciones y tamaño de muestra</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Pruebas
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap07.html">7. Lógica de las pruebas de hipótesis</a>
+    </li>
+    <li>
+      <a href="cap08.html">8. Pruebas para una población</a>
+    </li>
+    <li>
+      <a href="cap09.html">9. Dos poblaciones y pruebas A/B</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Más métodos
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap10.html">10. Pruebas χ² y tablas de contingencia</a>
+    </li>
+    <li>
+      <a href="cap11.html">11. Análisis de varianza</a>
+    </li>
+    <li>
+      <a href="cap12.html">12. No paramétricos y remuestreo</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Regresión
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap13.html">13. Regresión lineal simple</a>
+    </li>
+    <li>
+      <a href="cap14.html">14. Regresión múltiple y logística</a>
+    </li>
+    <li>
+      <a href="cap15.html">15. Del análisis al informe</a>
+    </li>
+  </ul>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Recursos
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="datos.html">Datos</a>
+    </li>
+    <li>
+      <a href="funciones.html">Funciones auxiliares</a>
+    </li>
+    <li>
+      <a href="instalar.html">Instalar R y RStudio</a>
+    </li>
+    <li>
+      <a href="tablas.html">Tablas estadísticas</a>
+    </li>
+    <li>
+      <a href="formulario.html">Formulario</a>
+    </li>
+    <li>
+      <a href="glosario.html">Glosario</a>
+    </li>
+    <li>
+      <a href="guia-informes.html">Guía de informes</a>
+    </li>
+  </ul>
+</li>
+<li>
+  <a href="acerca.html">Acerca</a>
+</li>
+<li>
+  <a href="https://github.com/dcastillo024/inferencia-con-r">
+    <span class="fa fa-github"></span>
+     
+  </a>
+</li>
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Capítulo 14. Regresión múltiple y regresión
+logística</h1>
+
+</div>
+
+
+<div class="aviso">
+<p>Esta página reúne el código R del <strong>capítulo 14</strong> del
+libro, en el mismo orden del texto y con sus salidas reales. La
+explicación de cada ejemplo está en el libro. Para trabajar en su
+computadora, descargue el script <a
+href="scripts/cap14.R"><code>cap14.R</code></a> y lea antes la página <a
+href="datos.html">Datos</a>.</p>
+</div>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>reg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">.p</span>(<span class="st">&quot;data/Record_Unificado_anonimo.csv&quot;</span>), <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>reg<span class="sc">$</span>Curso <span class="ot">&lt;-</span> <span class="fu">toupper</span>(reg<span class="sc">$</span>Curso)</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>reg <span class="ot">&lt;-</span> reg[<span class="sc">!</span><span class="fu">is.na</span>(reg<span class="sc">$</span>Ano) <span class="sc">&amp;</span> reg<span class="sc">$</span>Ano <span class="sc">&lt;=</span> <span class="dv">2026</span>, ]   <span class="co"># se descarta un registro con año inválido (2099)</span></span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>fpv <span class="ot">&lt;-</span> <span class="cf">function</span>(p) <span class="fu">ifelse</span>(p <span class="sc">&lt;</span> <span class="fl">0.0001</span>, <span class="st">&quot;menor que 0,0001&quot;</span>, <span class="fu">f</span>(p, <span class="dv">4</span>))</span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a><span class="co"># Curso simulado de 200 estudiantes (datos hipotéticos)</span></span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">14</span>); n <span class="ot">&lt;-</span> <span class="dv">200</span></span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a>admision <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">rnorm</span>(n, <span class="dv">600</span>, <span class="dv">80</span>))</span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a>labs <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">pmin</span>(<span class="dv">100</span>, <span class="fu">pmax</span>(<span class="dv">20</span>, <span class="dv">70</span> <span class="sc">+</span> <span class="fl">0.12</span> <span class="sc">*</span> (admision <span class="sc">-</span> <span class="dv">600</span>) <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, <span class="dv">14</span>))))</span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a>asistencia <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">pmin</span>(<span class="dv">100</span>, <span class="fu">pmax</span>(<span class="dv">40</span>, <span class="dv">50</span> <span class="sc">+</span> <span class="fl">0.4</span> <span class="sc">*</span> labs <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, <span class="dv">9</span>))))</span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a>carrera <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">&quot;Administración&quot;</span>, <span class="st">&quot;Sistemas&quot;</span>), n, <span class="cn">TRUE</span>))</span>
+<span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a>nota <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">pmin</span>(<span class="dv">100</span>, <span class="fu">pmax</span>(<span class="dv">20</span>, <span class="dv">16</span> <span class="sc">+</span> <span class="fl">0.005</span> <span class="sc">*</span> admision <span class="sc">+</span> <span class="fl">0.40</span> <span class="sc">*</span> asistencia <span class="sc">+</span> <span class="fl">0.38</span> <span class="sc">*</span> labs <span class="sc">+</span> <span class="fu">ifelse</span>(carrera <span class="sc">==</span> <span class="st">&quot;Sistemas&quot;</span>, <span class="sc">-</span><span class="dv">3</span>, <span class="dv">0</span>) <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, <span class="dv">8</span>))))</span>
+<span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a>est <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(nota, admision, asistencia, labs, carrera, <span class="at">aprobado =</span> <span class="fu">as.integer</span>(nota <span class="sc">&gt;=</span> <span class="dv">70</span>))</span>
+<span id="cb1-14"><a href="#cb1-14" tabindex="-1"></a><span class="co"># Registro: notas con estado final de cursos IS</span></span>
+<span id="cb1-15"><a href="#cb1-15" tabindex="-1"></a>isr <span class="ot">&lt;-</span> reg[<span class="fu">grepl</span>(<span class="st">&quot;^IS&quot;</span>, reg<span class="sc">$</span>Curso) <span class="sc">&amp;</span> reg<span class="sc">$</span>Ano <span class="sc">&gt;=</span> <span class="dv">2015</span> <span class="sc">&amp;</span> reg<span class="sc">$</span>Ano <span class="sc">&lt;=</span> <span class="dv">2025</span> <span class="sc">&amp;</span> reg<span class="sc">$</span>EstadoNota <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;Aprobado&quot;</span>, <span class="st">&quot;Reprobado&quot;</span>) <span class="sc">&amp;</span> reg<span class="sc">$</span>Periodo <span class="sc">&lt;=</span> <span class="dv">3</span>, ]</span>
+<span id="cb1-16"><a href="#cb1-16" tabindex="-1"></a>isr<span class="sc">$</span>reprobo <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(isr<span class="sc">$</span>EstadoNota <span class="sc">==</span> <span class="st">&quot;Reprobado&quot;</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" tabindex="-1"></a>isr<span class="sc">$</span>anio_curso <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">substr</span>(isr<span class="sc">$</span>Curso, <span class="dv">3</span>, <span class="dv">3</span>)); isr<span class="sc">$</span>cuatrimestre <span class="ot">&lt;-</span> <span class="fu">factor</span>(isr<span class="sc">$</span>Periodo); isr<span class="sc">$</span>desde2020 <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(isr<span class="sc">$</span>Ano <span class="sc">&gt;=</span> <span class="dv">2020</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" tabindex="-1"></a>vif_manual <span class="ot">&lt;-</span> <span class="cf">function</span>(datos) <span class="fu">sapply</span>(<span class="fu">names</span>(datos), <span class="cf">function</span>(v) <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">summary</span>(<span class="fu">lm</span>(datos[[v]] <span class="sc">~</span> ., <span class="at">data =</span> datos[<span class="fu">setdiff</span>(<span class="fu">names</span>(datos), v)]))<span class="sc">$</span>r.squared))</span></code></pre></div>
+<div id="el-modelo-múltiple-y-los-coeficientes-parciales"
+class="section level2">
+<h2>14.1 El modelo múltiple y los coeficientes parciales</h2>
+<div id="qué-significa-un-coeficiente-parcial" class="section level3">
+<h3>Qué significa un coeficiente parcial</h3>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>modelo <span class="ot">&lt;-</span> <span class="fu">lm</span>(nota <span class="sc">~</span> admision <span class="sc">+</span> asistencia <span class="sc">+</span> labs, <span class="at">data =</span> est)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="fu">summary</span>(modelo)</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co">#&gt; Call:</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="co">#&gt; lm(formula = nota ~ admision + asistencia + labs, data = est)</span></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt; Residuals:</span></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co">#&gt;     Min      1Q  Median      3Q     Max </span></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co">#&gt; -25.344  -5.706  -0.351   5.877  18.997 </span></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co">#&gt; Coefficients:</span></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co">#&gt;             Estimate Std. Error t value Pr(&gt;|t|)    </span></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="co">#&gt; (Intercept) 22.63997    5.70031    3.97   0.0001 ***</span></span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a><span class="co">#&gt; admision     0.00183    0.00888    0.21   0.8371    </span></span>
+<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a><span class="co">#&gt; asistencia   0.26503    0.06177    4.29  2.8e-05 ***</span></span>
+<span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a><span class="co">#&gt; labs         0.43485    0.05175    8.40  8.8e-15 ***</span></span>
+<span id="cb2-17"><a href="#cb2-17" tabindex="-1"></a><span class="co">#&gt; ---</span></span>
+<span id="cb2-18"><a href="#cb2-18" tabindex="-1"></a><span class="co">#&gt; Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</span></span>
+<span id="cb2-19"><a href="#cb2-19" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb2-20"><a href="#cb2-20" tabindex="-1"></a><span class="co">#&gt; Residual standard error: 8.46 on 196 degrees of freedom</span></span>
+<span id="cb2-21"><a href="#cb2-21" tabindex="-1"></a><span class="co">#&gt; Multiple R-squared:  0.559,  Adjusted R-squared:  0.553 </span></span>
+<span id="cb2-22"><a href="#cb2-22" tabindex="-1"></a><span class="co">#&gt; F-statistic:   83 on 3 and 196 DF,  p-value: &lt;2e-16</span></span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">par</span>(<span class="at">cex.axis =</span> <span class="fl">0.75</span>, <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="fu">pairs</span>(est[, <span class="fu">c</span>(<span class="st">&quot;admision&quot;</span>, <span class="st">&quot;labs&quot;</span>, <span class="st">&quot;asistencia&quot;</span>, <span class="st">&quot;nota&quot;</span>)], <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">cex =</span> <span class="fl">0.4</span>, <span class="at">col =</span> <span class="fu">adjustcolor</span>(COL[<span class="st">&quot;azul&quot;</span>], <span class="fl">0.5</span>),</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>      <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;Admisión&quot;</span>, <span class="st">&quot;Laboratorios&quot;</span>, <span class="st">&quot;Asistencia&quot;</span>, <span class="st">&quot;Nota&quot;</span>))</span></code></pre></div>
+<div class="figure">
+<img src="cap14_files/figure-html/fig-14-1-1.png" alt="Figura 14.1. Relaciones entre las variables del curso simulado. El examen de admisión se asocia con la nota (abajo, primera columna), pero también con los laboratorios, que a su vez se asocian fuertemente con la asistencia y con la nota." width="100%" />
+<p class="caption">
+Figura 14.1. Relaciones entre las variables del curso simulado. El
+examen de admisión se asocia con la nota (abajo, primera columna), pero
+también con los laboratorios, que a su vez se asocian fuertemente con la
+asistencia y con la nota.
+</p>
+</div>
+</div>
+<div id="qué-hace-la-regresión-múltiple-por-dentro"
+class="section level3">
+<h3>Qué hace la regresión múltiple «por dentro»</h3>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>r_nota <span class="ot">&lt;-</span> <span class="fu">resid</span>(<span class="fu">lm</span>(nota <span class="sc">~</span> asistencia <span class="sc">+</span> labs, <span class="at">data =</span> est))</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>r_adm  <span class="ot">&lt;-</span> <span class="fu">resid</span>(<span class="fu">lm</span>(admision <span class="sc">~</span> asistencia <span class="sc">+</span> labs, <span class="at">data =</span> est))</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">lm</span>(r_nota <span class="sc">~</span> r_adm))[<span class="dv">2</span>]              <span class="co"># coincide con el coeficiente parcial</span></span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co">#&gt;     r_adm </span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt; 0.0018283</span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">lm</span>(nota <span class="sc">~</span> admision <span class="sc">+</span> asistencia <span class="sc">+</span> labs, <span class="at">data =</span> est))[<span class="st">&quot;admision&quot;</span>]</span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="co">#&gt;  admision </span></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt; 0.0018283</span></span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>r_nota <span class="ot">&lt;-</span> <span class="fu">resid</span>(<span class="fu">lm</span>(nota <span class="sc">~</span> asistencia <span class="sc">+</span> labs, <span class="at">data =</span> est)); r_adm <span class="ot">&lt;-</span> <span class="fu">resid</span>(<span class="fu">lm</span>(admision <span class="sc">~</span> asistencia <span class="sc">+</span> labs, <span class="at">data =</span> est))</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="fu">par_libro</span>()</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="fu">plot</span>(r_adm, r_nota, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="fu">adjustcolor</span>(COL[<span class="st">&quot;azul&quot;</span>], <span class="fl">0.5</span>), <span class="at">xlab =</span> <span class="st">&quot;Examen de admisión (residuos)&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Nota (residuos)&quot;</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="fu">abline</span>(<span class="fu">lm</span>(r_nota <span class="sc">~</span> r_adm), <span class="at">col =</span> COL[<span class="st">&quot;rojo&quot;</span>], <span class="at">lwd =</span> <span class="dv">2</span>); <span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">3</span>)</span></code></pre></div>
+<div class="figure">
+<img src="cap14_files/figure-html/fig-14-av-1.png" alt="Figura 14.2. Gráfico de variable añadida para el examen de admisión: residuos de la nota frente a residuos del examen, una vez descontadas la asistencia y los laboratorios. La recta casi horizontal muestra que, entre estudiantes con la misma asistencia y los mismos laboratorios, el examen apenas se relaciona con la nota." width="100%" />
+<p class="caption">
+Figura 14.2. Gráfico de variable añadida para el examen de admisión:
+residuos de la nota frente a residuos del examen, una vez descontadas la
+asistencia y los laboratorios. La recta casi horizontal muestra que,
+entre estudiantes con la misma asistencia y los mismos laboratorios, el
+examen apenas se relaciona con la nota.
+</p>
+</div>
+</div>
+</div>
+<div id="prueba-f-global-pruebas-t-y-r²-ajustado"
+class="section level2">
+<h2>14.2 Prueba F global, pruebas t y R² ajustado</h2>
+<div id="comparar-modelos-anidados" class="section level3">
+<h3>Comparar modelos anidados</h3>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>reducido <span class="ot">&lt;-</span> <span class="fu">lm</span>(nota <span class="sc">~</span> admision, <span class="at">data =</span> est)</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>completo <span class="ot">&lt;-</span> <span class="fu">lm</span>(nota <span class="sc">~</span> admision <span class="sc">+</span> asistencia <span class="sc">+</span> labs, <span class="at">data =</span> est)</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="fu">anova</span>(reducido, completo)</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co">#&gt; Analysis of Variance Table</span></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co">#&gt; Model 1: nota ~ admision</span></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="co">#&gt; Model 2: nota ~ admision + asistencia + labs</span></span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="co">#&gt;   Res.Df   RSS Df Sum of Sq   F Pr(&gt;F)    </span></span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="co">#&gt; 1    198 28457                            </span></span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="co">#&gt; 2    196 14043  2     14414 101 &lt;2e-16 ***</span></span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a><span class="co">#&gt; ---</span></span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="co">#&gt; Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</span></span></code></pre></div>
+</div>
+<div id="diagnóstico-del-modelo-múltiple" class="section level3">
+<h3>Diagnóstico del modelo múltiple</h3>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>)); <span class="fu">par_libro</span>()</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">fitted</span>(mm), <span class="fu">resid</span>(mm), <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="fu">adjustcolor</span>(COL[<span class="st">&quot;azul&quot;</span>], <span class="fl">0.5</span>), <span class="at">xlab =</span> <span class="st">&quot;Valores ajustados&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Residuos&quot;</span>); <span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="fu">plot</span>(est<span class="sc">$</span>asistencia, <span class="fu">resid</span>(mm), <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="fu">adjustcolor</span>(COL[<span class="st">&quot;azul&quot;</span>], <span class="fl">0.5</span>), <span class="at">xlab =</span> <span class="st">&quot;Asistencia (%)&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Residuos&quot;</span>); <span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span></code></pre></div>
+<div class="figure">
+<img src="cap14_files/figure-html/fig-14-diag-1.png" alt="Figura 14.3. Diagnóstico del modelo con examen, asistencia y laboratorios. Izquierda: residuos frente a valores ajustados; el borde recto en la parte superior derecha se debe a que las notas no pueden superar 100. Derecha: residuos frente a la asistencia, sin curvatura apreciable." width="100%" />
+<p class="caption">
+Figura 14.3. Diagnóstico del modelo con examen, asistencia y
+laboratorios. Izquierda: residuos frente a valores ajustados; el borde
+recto en la parte superior derecha se debe a que las notas no pueden
+superar 100. Derecha: residuos frente a la asistencia, sin curvatura
+apreciable.
+</p>
+</div>
+</div>
+</div>
+<div id="variables-indicadoras-e-interacciones" class="section level2">
+<h2>14.3 Variables indicadoras e interacciones</h2>
+<div id="variables-categóricas" class="section level3">
+<h3>Variables categóricas</h3>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>modelo_c <span class="ot">&lt;-</span> <span class="fu">lm</span>(nota <span class="sc">~</span> asistencia <span class="sc">+</span> labs <span class="sc">+</span> carrera, <span class="at">data =</span> est)</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">summary</span>(modelo_c))</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="co">#&gt;                 Estimate Std. Error t value   Pr(&gt;|t|)</span></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co">#&gt; (Intercept)     24.95932   3.811479  6.5485 4.9861e-10</span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">#&gt; asistencia       0.26517   0.060807  4.3608 2.0914e-05</span></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt; labs             0.43537   0.046272  9.4088 1.3842e-17</span></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="co">#&gt; carreraSistemas -2.55571   1.184480 -2.1577 3.2170e-02</span></span></code></pre></div>
+</div>
+<div id="interacciones" class="section level3">
+<h3>Interacciones</h3>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>modelo_i <span class="ot">&lt;-</span> <span class="fu">lm</span>(nota <span class="sc">~</span> asistencia <span class="sc">*</span> carrera <span class="sc">+</span> labs, <span class="at">data =</span> est)</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">summary</span>(modelo_i))</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a><span class="co">#&gt;                             Estimate Std. Error  t value   Pr(&gt;|t|)</span></span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="co">#&gt; (Intercept)                26.269436   5.275068  4.97992 1.3964e-06</span></span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="co">#&gt; asistencia                  0.247627   0.078019  3.17391 1.7479e-03</span></span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a><span class="co">#&gt; carreraSistemas            -5.222426   7.499412 -0.69638 4.8702e-01</span></span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a><span class="co">#&gt; labs                        0.435940   0.046403  9.39474 1.5667e-17</span></span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a><span class="co">#&gt; asistencia:carreraSistemas  0.034774   0.096560  0.36013 7.1914e-01</span></span></code></pre></div>
+</div>
+</div>
+<div id="multicolinealidad-y-vif" class="section level2">
+<h2>14.4 Multicolinealidad y VIF</h2>
+<div id="el-factor-de-inflación-de-la-varianza" class="section level3">
+<h3>El factor de inflación de la varianza</h3>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>vif_manual <span class="ot">&lt;-</span> <span class="cf">function</span>(datos) <span class="fu">sapply</span>(<span class="fu">names</span>(datos), <span class="cf">function</span>(v)</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>  <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">summary</span>(<span class="fu">lm</span>(datos[[v]] <span class="sc">~</span> ., <span class="at">data =</span> datos[<span class="fu">setdiff</span>(<span class="fu">names</span>(datos), v)]))<span class="sc">$</span>r.squared))</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a><span class="fu">vif_manual</span>(est[, <span class="fu">c</span>(<span class="st">&quot;admision&quot;</span>, <span class="st">&quot;asistencia&quot;</span>, <span class="st">&quot;labs&quot;</span>)])</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a><span class="co">#&gt;   admision asistencia       labs </span></span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a><span class="co">#&gt;     1.2872     1.6091     1.9536</span></span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a><span class="fu">vif_manual</span>(mtcars[, <span class="fu">c</span>(<span class="st">&quot;disp&quot;</span>, <span class="st">&quot;hp&quot;</span>, <span class="st">&quot;wt&quot;</span>, <span class="st">&quot;cyl&quot;</span>)])</span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a><span class="co">#&gt;    disp      hp      wt     cyl </span></span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a><span class="co">#&gt; 10.3733  3.4060  4.8480  6.7377</span></span></code></pre></div>
+</div>
+</div>
+<div id="selección-de-variables-con-criterio" class="section level2">
+<h2>14.5 Selección de variables con criterio</h2>
+<div id="selección-por-pasos" class="section level3">
+<h3>Selección por pasos</h3>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>completo <span class="ot">&lt;-</span> <span class="fu">lm</span>(nota <span class="sc">~</span> admision <span class="sc">+</span> asistencia <span class="sc">+</span> labs <span class="sc">+</span> carrera, <span class="at">data =</span> est)</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>seleccionado <span class="ot">&lt;-</span> <span class="fu">step</span>(completo, <span class="at">trace =</span> <span class="dv">0</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="fu">formula</span>(seleccionado)</span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="co">#&gt; nota ~ asistencia + labs + carrera</span></span></code></pre></div>
+</div>
+<div id="validación-cruzada" class="section level3">
+<h3>Validación cruzada</h3>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>cv_recm <span class="ot">&lt;-</span> <span class="cf">function</span>(formula, datos, <span class="at">k =</span> <span class="dv">10</span>, <span class="at">semilla =</span> <span class="dv">2026</span>) {</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>  <span class="fu">set.seed</span>(semilla)</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>  grupo <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span>k, <span class="at">length.out =</span> <span class="fu">nrow</span>(datos)))</span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>  err <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span>k, <span class="cf">function</span>(g) {</span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>    m <span class="ot">&lt;-</span> <span class="fu">lm</span>(formula, <span class="at">data =</span> datos[grupo <span class="sc">!=</span> g, ])</span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a>    y <span class="ot">&lt;-</span> datos[grupo <span class="sc">==</span> g, <span class="fu">all.vars</span>(formula)[<span class="dv">1</span>]]</span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a>    <span class="fu">mean</span>((y <span class="sc">-</span> <span class="fu">predict</span>(m, datos[grupo <span class="sc">==</span> g, ]))<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a>  })</span>
+<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a>  <span class="fu">sqrt</span>(<span class="fu">mean</span>(err))</span>
+<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a>}</span>
+<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a><span class="fu">sapply</span>(<span class="fu">list</span>(<span class="at">examen =</span> nota <span class="sc">~</span> admision, <span class="at">asis_labs =</span> nota <span class="sc">~</span> asistencia <span class="sc">+</span> labs,</span>
+<span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a>            <span class="at">tres =</span> nota <span class="sc">~</span> admision <span class="sc">+</span> asistencia <span class="sc">+</span> labs, <span class="at">con_carrera =</span> nota <span class="sc">~</span> asistencia <span class="sc">+</span> labs <span class="sc">+</span> carrera),</span>
+<span id="cb12-13"><a href="#cb12-13" tabindex="-1"></a>       cv_recm, <span class="at">datos =</span> est)</span>
+<span id="cb12-14"><a href="#cb12-14" tabindex="-1"></a><span class="co">#&gt;      examen   asis_labs        tres con_carrera </span></span>
+<span id="cb12-15"><a href="#cb12-15" tabindex="-1"></a><span class="co">#&gt;     12.1175      8.5665      8.6442      8.5074</span></span></code></pre></div>
+</div>
+</div>
+<div id="regresión-logística" class="section level2">
+<h2>14.6 Regresión logística</h2>
+<div id="interpretación-odds-ratio" class="section level3">
+<h3>Interpretación: odds ratio</h3>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>logit <span class="ot">&lt;-</span> <span class="fu">glm</span>(aprobado <span class="sc">~</span> asistencia <span class="sc">+</span> labs, <span class="at">family =</span> binomial, <span class="at">data =</span> est)</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a><span class="fu">summary</span>(logit)<span class="sc">$</span>coefficients</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a><span class="co">#&gt;              Estimate Std. Error z value   Pr(&gt;|z|)</span></span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a><span class="co">#&gt; (Intercept) -9.688755   1.525884 -6.3496 2.1587e-10</span></span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a><span class="co">#&gt; asistencia   0.051712   0.019672  2.6287 8.5716e-03</span></span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a><span class="co">#&gt; labs         0.094223   0.018116  5.2010 1.9822e-07</span></span>
+<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">cbind</span>(<span class="at">OR =</span> <span class="fu">coef</span>(logit), <span class="fu">confint.default</span>(logit)))     <span class="co"># odds ratio con IC de Wald</span></span>
+<span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a><span class="co">#&gt;                     OR      2.5 %    97.5 %</span></span>
+<span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a><span class="co">#&gt; (Intercept) 6.1977e-05 3.1145e-06 0.0012333</span></span>
+<span id="cb13-10"><a href="#cb13-10" tabindex="-1"></a><span class="co">#&gt; asistencia  1.0531e+00 1.0132e+00 1.0944693</span></span>
+<span id="cb13-11"><a href="#cb13-11" tabindex="-1"></a><span class="co">#&gt; labs        1.0988e+00 1.0605e+00 1.1385213</span></span></code></pre></div>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>xa <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">40</span>, <span class="dv">100</span>, <span class="at">by =</span> <span class="dv">1</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a><span class="fu">par_libro</span>()</span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a><span class="fu">plot</span>(<span class="cn">NA</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">40</span>, <span class="dv">100</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">xlab =</span> <span class="st">&quot;Asistencia (%)&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Probabilidad de aprobar&quot;</span>)</span>
+<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a>cols <span class="ot">&lt;-</span> <span class="fu">c</span>(COL[<span class="st">&quot;rojo&quot;</span>], COL[<span class="st">&quot;oro&quot;</span>], COL[<span class="st">&quot;azul&quot;</span>])</span>
+<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a><span class="cf">for</span> (k <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>) <span class="fu">lines</span>(xa, <span class="fu">predict</span>(lg, <span class="fu">data.frame</span>(<span class="at">asistencia =</span> xa, <span class="at">labs =</span> <span class="fu">c</span>(<span class="dv">50</span>, <span class="dv">70</span>, <span class="dv">90</span>)[k]), <span class="at">type =</span> <span class="st">&quot;response&quot;</span>), <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> cols[k])</span>
+<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">&quot;bottomright&quot;</span>, <span class="fu">c</span>(<span class="st">&quot;Laboratorios 50&quot;</span>, <span class="st">&quot;Laboratorios 70&quot;</span>, <span class="st">&quot;Laboratorios 90&quot;</span>), <span class="at">col =</span> cols, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">bty =</span> <span class="st">&quot;n&quot;</span>)</span></code></pre></div>
+<div class="figure">
+<img src="cap14_files/figure-html/fig-14-2-1.png" alt="Figura 14.4. Probabilidad estimada de aprobar según la asistencia, para tres valores de la nota de laboratorios (50, 70 y 90), con el modelo logístico del curso simulado. Las curvas en forma de S muestran que el mismo aumento de asistencia cambia mucho más la probabilidad en la zona intermedia." width="100%" />
+<p class="caption">
+Figura 14.4. Probabilidad estimada de aprobar según la asistencia, para
+tres valores de la nota de laboratorios (50, 70 y 90), con el modelo
+logístico del curso simulado. Las curvas en forma de S muestran que el
+mismo aumento de asistencia cambia mucho más la probabilidad en la zona
+intermedia.
+</p>
+</div>
+</div>
+<div id="inferencia-en-la-regresión-logística" class="section level3">
+<h3>Inferencia en la regresión logística</h3>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>m_a <span class="ot">&lt;-</span> <span class="fu">glm</span>(aprobado <span class="sc">~</span> asistencia, <span class="at">family =</span> binomial, <span class="at">data =</span> est)</span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>m_b <span class="ot">&lt;-</span> <span class="fu">glm</span>(aprobado <span class="sc">~</span> asistencia <span class="sc">+</span> labs, <span class="at">family =</span> binomial, <span class="at">data =</span> est)</span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a><span class="fu">anova</span>(m_a, m_b, <span class="at">test =</span> <span class="st">&quot;Chisq&quot;</span>)</span>
+<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a><span class="co">#&gt; Analysis of Deviance Table</span></span>
+<span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a><span class="co">#&gt; Model 1: aprobado ~ asistencia</span></span>
+<span id="cb15-7"><a href="#cb15-7" tabindex="-1"></a><span class="co">#&gt; Model 2: aprobado ~ asistencia + labs</span></span>
+<span id="cb15-8"><a href="#cb15-8" tabindex="-1"></a><span class="co">#&gt;   Resid. Df Resid. Dev Df Deviance Pr(&gt;Chi)    </span></span>
+<span id="cb15-9"><a href="#cb15-9" tabindex="-1"></a><span class="co">#&gt; 1       198        214                         </span></span>
+<span id="cb15-10"><a href="#cb15-10" tabindex="-1"></a><span class="co">#&gt; 2       197        176  1       38  7.1e-10 ***</span></span>
+<span id="cb15-11"><a href="#cb15-11" tabindex="-1"></a><span class="co">#&gt; ---</span></span>
+<span id="cb15-12"><a href="#cb15-12" tabindex="-1"></a><span class="co">#&gt; Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</span></span></code></pre></div>
+</div>
+</div>
+<div id="clasificación-y-matriz-de-confusión" class="section level2">
+<h2>14.7 Clasificación y matriz de confusión</h2>
+<div id="la-curva-roc" class="section level3">
+<h3>La curva ROC</h3>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>um <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">unique</span>(<span class="fu">c</span>(<span class="dv">0</span>, pp, <span class="dv">1</span>)), <span class="at">decreasing =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>roc <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(um, <span class="cf">function</span>(u) { pred <span class="ot">&lt;-</span> pp <span class="sc">&gt;=</span> u; <span class="fu">c</span>(<span class="at">fpr =</span> <span class="fu">mean</span>(pred[real <span class="sc">==</span> <span class="dv">0</span>]), <span class="at">tpr =</span> <span class="fu">mean</span>(pred[real <span class="sc">==</span> <span class="dv">1</span>])) }))</span>
+<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a><span class="fu">par_libro</span>(); <span class="fu">par</span>(<span class="at">pty =</span> <span class="st">&quot;s&quot;</span>)</span>
+<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a><span class="fu">plot</span>(roc[, <span class="st">&quot;fpr&quot;</span>], roc[, <span class="st">&quot;tpr&quot;</span>], <span class="at">type =</span> <span class="st">&quot;s&quot;</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> COL[<span class="st">&quot;azul&quot;</span>], <span class="at">xlab =</span> <span class="st">&quot;1 − especificidad&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Sensibilidad&quot;</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>))</span>
+<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a><span class="fu">abline</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> COL[<span class="st">&quot;gris&quot;</span>])</span>
+<span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a><span class="fu">points</span>(<span class="dv">1</span> <span class="sc">-</span> <span class="fu">c</span>(k50[<span class="dv">3</span>], k30[<span class="dv">3</span>]), <span class="fu">c</span>(k50[<span class="dv">2</span>], k30[<span class="dv">2</span>]), <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> COL[<span class="st">&quot;rojo&quot;</span>], <span class="at">cex =</span> <span class="fl">1.2</span>)</span></code></pre></div>
+<div class="figure">
+<img src="cap14_files/figure-html/fig-14-roc-1.png" alt="Figura 14.5. Curva ROC del modelo de reprobación (asistencia y laboratorios) evaluado con los 60 estudiantes de prueba. Los puntos marcan los umbrales 0,5 y 0,3 del ejemplo anterior; la diagonal corresponde a un clasificador al azar." width="100%" />
+<p class="caption">
+Figura 14.5. Curva ROC del modelo de reprobación (asistencia y
+laboratorios) evaluado con los 60 estudiantes de prueba. Los puntos
+marcan los umbrales 0,5 y 0,3 del ejemplo anterior; la diagonal
+corresponde a un clasificador al azar.
+</p>
+</div>
+</div>
+</div>
+<div id="desafío-de-integración-en-r" class="section level2">
+<h2>Desafío de integración en R</h2>
+<p><strong>El modelo final del proyecto ABP.</strong> Este desafío
+prepara el modelo que se presentará en el proyecto de aprendizaje basado
+en problemas del curso.</p>
+<p><strong>Parte A. Pregunta y tipo de modelo.</strong> Formule una
+pregunta sobre el registro anonimizado (u otro conjunto aprobado por el
+profesor) que requiera varias variables explicativas. Decida si la
+respuesta es numérica (regresión lineal múltiple) o binaria (regresión
+logística) y si el propósito es estimar efectos o predecir.</p>
+<p><strong>Parte B. Variables.</strong> Justifique cada variable con un
+argumento teórico o práctico. Indique la categoría de referencia de las
+variables categóricas y si considera alguna interacción. Revise la
+multicolinealidad con el VIF.</p>
+<p><strong>Parte C. Ajuste e interpretación.</strong> Ajuste el modelo,
+interprete los coeficientes (o los odds ratio) con sus intervalos y
+presente algunas predicciones para casos típicos.</p>
+<p><strong>Parte D. Diagnóstico y validación.</strong> Para un modelo
+lineal, revise los residuos y los puntos influyentes. Para uno
+logístico, construya la matriz de confusión con datos de prueba y
+discuta el umbral. En ambos casos, compare el modelo con una alternativa
+más sencilla usando datos que no se usaron para ajustarlo.</p>
+<p><strong>Parte E. Informe y ética.</strong> Redacte una página con los
+resultados, en lenguaje no causal, con las limitaciones y una reflexión
+sobre los posibles usos y abusos del modelo. Ninguna tabla ni figura
+puede mostrar grupos con menos de 5 casos.</p>
+<p><strong>Entregable.</strong> Un archivo R Markdown que se ejecute sin
+errores y genere el informe.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Criterio</th>
+<th>Peso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pregunta, propósito y justificación de las variables</td>
+<td>20 %</td>
+</tr>
+<tr class="even">
+<td>Ajuste e interpretación correcta de los coeficientes</td>
+<td>25 %</td>
+</tr>
+<tr class="odd">
+<td>Diagnóstico, multicolinealidad y validación</td>
+<td>25 %</td>
+</tr>
+<tr class="even">
+<td>Informe con limitaciones y reflexión ética</td>
+<td>20 %</td>
+</tr>
+<tr class="odd">
+<td>Reproducibilidad y claridad del código</td>
+<td>10 %</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<footer class="pie">Inferencia estadística con R · IS-241 Estadística Inferencial · Edición 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = true;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

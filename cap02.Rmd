@@ -1,0 +1,264 @@
+---
+title: "Capítulo 2. Muestreo estadístico"
+---
+
+```{r config-sitio, include=FALSE}
+source("_setup.R")
+knitr::opts_chunk$set(dpi = 144, out.width = "100%")
+```
+
+::: {.aviso}
+Esta página reúne el código R del **capítulo 2** del libro, en el mismo orden del texto y con sus salidas reales.
+La explicación de cada ejemplo está en el libro. Para trabajar en su computadora, descargue el script
+[`cap02.R`](scripts/cap02.R) y lea antes la página [Datos](datos.html).
+:::
+
+```{r cap02-setup, results='hide'}
+set.seed(2026)
+reg <- read.csv(.p("data/Record_Unificado_anonimo.csv"), encoding = "UTF-8")
+reg$Curso <- toupper(reg$Curso)
+carreras <- c("TEO", "EDUC", "ADMN", "ENFE", "PSIC", "ING")
+pob <- subset(reg, Ano >= 2015 & EstadoNota %in% c("Aprobado", "Reprobado") & Nota > 0 & Codigo_carrera %in% carreras)
+pob$Carrera <- factor(pob$Codigo_carrera, levels = carreras)
+pob$Seccion <- paste(pob$Curso, pob$Ano, pob$Periodo, pob$Grupo)
+N <- nrow(pob); mu <- mean(pob$Nota); sigma <- sd(pob$Nota)
+```
+
+## 2.2 Muestreo aleatorio simple
+
+```{r mas}
+set.seed(2026)
+idx <- sample(nrow(pob), size = 400)          # MAS sin reposición
+muestra <- pob[idx, ]
+mean(muestra$Nota)                            # estimación de μ
+mean(pob$Nota)                                # valor verdadero (solo lo conocemos aquí)
+```
+
+```{r mas-sim, include=FALSE}
+set.seed(2026)
+medias_mas <- replicate(2000, mean(sample(pob$Nota, 400)))
+ee_mas <- sd(medias_mas)
+```
+
+```{r fig-2-1, fig.cap="Figura 2.1. Distribución de 2000 medias muestrales obtenidas con MAS de tamaño 400. La línea vertical marca la media verdadera de la población.", fig.height=3.6}
+set.seed(2026)
+medias <- replicate(2000, mean(sample(pob$Nota, 400)))
+par_libro()
+hist(medias, breaks = 40, col = COL["azul"], border = "white", main = "",
+     xlab = "Media muestral", ylab = "Frecuencia")
+abline(v = mean(pob$Nota), lwd = 2.5, col = COL["oro"])
+sd(medias)
+```
+
+## 2.3 Muestreo sistemático
+
+```{r sistematico}
+sistematico <- function(N, n) {
+  k <- floor(N / n)
+  inicio <- sample(1:k, 1)
+  seq(inicio, by = k, length.out = n)
+}
+set.seed(2026)
+idx <- sistematico(nrow(pob), 400)
+head(idx)
+mean(pob$Nota[idx])
+```
+
+### Cuando el orden ayuda: listas ordenadas por una variable relacionada
+
+```{r sist-ordenado}
+set.seed(2026)
+orden_nota <- sort(pob$Nota)                       # lista ordenada por la propia nota (caso extremo)
+orden_azar <- sample(pob$Nota)                     # lista en orden aleatorio
+k <- floor(nrow(pob) / 400)
+sist <- function(v) { i <- sample(1:k, 1); mean(v[seq(i, by = k, length.out = 400)]) }
+c(sistematico_ordenada = sd(replicate(2000, sist(orden_nota))),
+  sistematico_azar     = sd(replicate(2000, sist(orden_azar))),
+  MAS                  = sd(replicate(2000, mean(sample(pob$Nota, 400)))))
+```
+
+```{r fig-2-2, fig.cap="Figura 2.2. Estimaciones de la temperatura media de Nottingham con 20 meses: muestreo sistemático con k = 12 (los 12 arranques posibles) frente a 2000 muestras aleatorias simples. La línea marca el valor verdadero.", fig.height=3.6}
+temp <- as.numeric(nottem)
+sist <- sapply(1:12, function(i) mean(temp[seq(i, by = 12, length.out = 20)]))
+set.seed(2026)
+mas  <- replicate(2000, mean(sample(temp, 20)))
+par_libro()
+boxplot(list(Sistemático = sist, MAS = mas), col = c(COL["rojo"], COL["azul"]),
+        horizontal = TRUE, ylab = "", xlab = "Estimación de la temperatura media (°F)")
+abline(v = mean(temp), lwd = 2, col = COL["oro"])
+round(range(sist), 1)
+```
+
+## 2.4 Muestreo estratificado
+
+### Afijación: cómo repartir la muestra
+
+```{r afijacion}
+est <- aggregate(Nota ~ Carrera, data = pob, FUN = function(x) c(N = length(x), media = mean(x), S = sd(x)))
+est <- data.frame(Carrera = est$Carrera, est$Nota)
+n <- 400
+est$W         <- est$N / sum(est$N)
+est$n_prop    <- round(n * est$W)
+est$n_neyman  <- round(n * est$N * est$S / sum(est$N * est$S))
+est$media <- round(est$media, 2); est$S <- round(est$S, 2); est$W <- round(est$W, 3)
+est
+```
+
+```{r afij-calc, include=FALSE}
+e2 <- aggregate(Nota ~ Carrera, data = pob, FUN = function(x) c(N = length(x), S = sd(x), m = mean(x)))
+e2 <- data.frame(Carrera = e2$Carrera, e2$Nota)
+ing <- e2[e2$Carrera == "ING", ]
+np_ing <- round(400 * ing$N / sum(e2$N)); nn_ing <- round(400 * ing$N * ing$S / sum(e2$N * e2$S))
+```
+
+### ¿Cuánto se gana? Una comparación por simulación
+
+```{r estrat-sim, include=FALSE}
+mas_est <- function() mean(sample(pob$Nota, 400))
+strat_est <- function(nh) {
+  m <- sapply(seq_along(carreras), function(h) mean(sample(pob$Nota[pob$Carrera == carreras[h]], nh[h])))
+  sum(e2$N / sum(e2$N) * m)
+}
+nprop <- round(400 * e2$N / sum(e2$N)); nney <- round(400 * e2$N * e2$S / sum(e2$N * e2$S))
+set.seed(2026)
+r_mas  <- replicate(2000, mas_est())
+r_prop <- replicate(2000, strat_est(nprop))
+r_ney  <- replicate(2000, strat_est(nney))
+ee <- c(MAS = sd(r_mas), Proporcional = sd(r_prop), Neyman = sd(r_ney))
+```
+
+```{r fig-2-3, fig.cap="Figura 2.3. Distribución de 2000 estimaciones de la nota media con n = 400 bajo tres diseños. Los tres están centrados en el valor verdadero (línea) y tienen una dispersión muy parecida.", fig.height=3.6}
+par_libro()
+boxplot(list(MAS = r_mas, Proporcional = r_prop, Neyman = r_ney),
+        col = c(COL["gris"], COL["azul"], COL["verde"]), ylab = "Estimación de la nota media")
+abline(h = mean(pob$Nota), lwd = 2, col = COL["oro"])
+round(ee, 4)
+```
+
+```{r iris-strat, include=FALSE}
+set.seed(2026)
+ir_mas <- replicate(2000, mean(sample(iris$Sepal.Length, 30)))
+ir_est <- replicate(2000, mean(sapply(split(iris$Sepal.Length, iris$Species), function(v) mean(sample(v, 10)))))
+r2_iris <- summary(lm(Sepal.Length ~ Species, data = iris))$r.squared
+```
+
+### Estimar una proporción con muestreo estratificado
+
+```{r prop-estrat}
+set.seed(2026)
+nh <- round(400 * table(pob$Carrera) / nrow(pob))           # afijación proporcional
+ph <- sapply(names(nh), function(h) mean(sample(pob$Nota[pob$Carrera == h], nh[h]) < 70))
+W  <- as.numeric(table(pob$Carrera) / nrow(pob))
+p_st  <- sum(W * ph)
+ee_st <- sqrt(sum(W^2 * ph * (1 - ph) / nh))
+round(c(estimacion = p_st, error_est = ee_st, verdadera = mean(pob$Nota < 70)), 4)
+```
+
+```{r prop-estrat-calc, include=FALSE}
+set.seed(2026)
+nh_ <- round(400 * table(pob$Carrera) / nrow(pob))
+ph_ <- sapply(names(nh_), function(h) mean(sample(pob$Nota[pob$Carrera == h], nh_[h]) < 70))
+W_ <- as.numeric(table(pob$Carrera) / nrow(pob)); pst_ <- sum(W_ * ph_); ee_ <- sqrt(sum(W_^2 * ph_ * (1 - ph_) / nh_))
+```
+
+### Ponderación: cuando la muestra no es proporcional
+
+```{r ponderacion, include=FALSE}
+set.seed(2026)
+nh_sobre <- c(TEO = 70, EDUC = 70, ADMN = 60, ENFE = 50, PSIC = 50, ING = 100)
+Nh <- table(pob$Carrera)[carreras]
+ms <- do.call(rbind, lapply(carreras, function(h) data.frame(Carrera = h, Nota = sample(pob$Nota[pob$Carrera == h], nh_sobre[h]))))
+ms$w <- as.numeric(Nh[ms$Carrera] / nh_sobre[ms$Carrera])
+m_sin <- mean(ms$Nota); m_con <- weighted.mean(ms$Nota, ms$w)
+```
+
+```{r ponderacion-r}
+pesos <- table(pob$Carrera)[ms$Carrera] / table(ms$Carrera)[ms$Carrera]
+c(sin_pesos = mean(ms$Nota), con_pesos = weighted.mean(ms$Nota, as.numeric(pesos)), verdadera = mean(pob$Nota))
+```
+
+## 2.5 Muestreo por conglomerados y en varias etapas
+
+```{r fig-2-5, fig.cap="Figura 2.4. Notas de 15 secciones elegidas al azar entre las de al menos 15 estudiantes. Cada sección tiende a concentrarse en su propio rango; esa semejanza interna reduce la información de un muestreo por conglomerados.", fig.height=3.6}
+set.seed(7)
+grandes <- names(which(table(pob$Seccion) >= 15))
+sel <- sample(grandes, 15)
+d <- droplevels(subset(pob, Seccion %in% sel))
+orden <- names(sort(tapply(d$Nota, d$Seccion, median)))
+par_libro()
+boxplot(Nota ~ factor(Seccion, levels = orden), data = d, col = COL["azul"], names = 1:15,
+        xlab = "Sección (ordenadas por mediana)", ylab = "Nota")
+```
+
+```{r cong-sim, include=FALSE}
+secs <- split(pob$Nota, pob$Seccion)
+tam_sec <- sapply(secs, length)
+m_sec <- round(400 / mean(tam_sec))
+set.seed(2026)
+r_cong <- replicate(2000, { s <- sample(length(secs), m_sec); mean(unlist(secs[s])) })
+n_cong <- m_sec * mean(tam_sec)
+deff <- var(r_cong) / (sigma^2 / n_cong)
+```
+
+```{r cong-r}
+secciones <- split(pob$Nota, pob$Seccion)     # cada sección es un conglomerado
+length(secciones); mean(lengths(secciones))   # número y tamaño medio
+set.seed(2026)
+elegidas <- sample(length(secciones), 47)     # 47 secciones ≈ 400 notas
+x <- unlist(secciones[elegidas])
+c(n = length(x), media = mean(x))
+```
+
+## 2.6 Muestreo no probabilístico y sesgo de selección
+
+```{r voluntarios, include=FALSE}
+prob_resp <- plogis(-6 + 0.07 * pob$Nota)    # mejores notas, más probable responder
+set.seed(2026)
+vol <- function(n_obj) { r <- rbinom(N, 1, prob_resp) == 1; mean(sample(pob$Nota[r], n_obj)) }
+r_vol <- sapply(c(100, 400, 1600, 6400), function(k) replicate(300, vol(k)))
+```
+
+```{r fig-2-4, fig.cap="Figura 2.5. Estimaciones de la nota media en 300 encuestas de voluntarios de cada tamaño. Al crecer n, la dispersión disminuye, pero el sesgo permanece: todas las cajas quedan por encima del valor verdadero (línea).", fig.height=3.6}
+par_libro()
+boxplot(r_vol, names = c(100, 400, 1600, 6400), col = COL["rojo"],
+        xlab = "Tamaño de la encuesta de voluntarios", ylab = "Estimación de la nota media",
+        ylim = range(c(r_vol, mu)))
+abline(h = mu, lwd = 2.5, col = COL["oro"])
+```
+
+```{r cuotas, fig.cap="Figura 2.6. Estimaciones de la nota media con 300 encuestas de 400 respuestas: muestreo por cuotas de carrera entre voluntarios frente a un muestreo estratificado aleatorio. Las cuotas corrigen la composición por carrera, pero no el sesgo dentro de cada carrera.", fig.height=3.4}
+set.seed(2026)
+cuota <- round(400 * table(pob$Carrera) / nrow(pob))
+p_resp <- plogis(-6 + 0.07 * pob$Nota)
+por_cuotas <- replicate(300, {
+  resp <- rbinom(nrow(pob), 1, p_resp) == 1
+  mean(unlist(lapply(names(cuota), function(h) sample(pob$Nota[resp & pob$Carrera == h], cuota[h]))))
+})
+estratif <- replicate(300, mean(unlist(lapply(names(cuota), function(h) sample(pob$Nota[pob$Carrera == h], cuota[h])))))
+par_libro()
+boxplot(list(Cuotas = por_cuotas, Estratificado = estratif), col = c(COL["rojo"], COL["azul"]),
+        horizontal = TRUE, xlab = "Estimación de la nota media", ylim = range(c(por_cuotas, estratif, mean(pob$Nota))))
+abline(v = mean(pob$Nota), lwd = 2.5, col = COL["oro"])
+```
+
+## Desafío de integración en R
+
+**¿Qué diseño conviene?** Usted debe recomendar un diseño de muestreo para estimar la magnitud media de los sismos de una región, con un presupuesto de 100 observaciones. Usará `quakes` como población conocida para comparar diseños por simulación.
+
+**Parte A. Diseños.** Programe cuatro funciones que devuelvan una estimación de la magnitud media con $n = 100$: (1) MAS; (2) sistemático, con la población ordenada por profundidad; (3) estratificado por profundidad (tres estratos) con afijación proporcional; (4) estratificado con afijación de Neyman.
+
+**Parte B. Comparación.** Con `set.seed(2026)`, repita cada diseño 2000 veces. Para cada uno calcule el sesgo (media de las estimaciones menos la media verdadera), el error estándar y la raíz del error cuadrático medio. Presente los resultados en una tabla y en un gráfico de cajas como el de la figura 2.3.
+
+**Parte C. Aplicación al registro.** Repita la comparación MAS frente a estratificado proporcional con la población de notas de este capítulo (estratos: carrera), pero esta vez para estimar la **proporción de notas inferiores a 70**. Compare la ganancia de la estratificación con la obtenida en `quakes`.
+
+**Parte D. Recomendación.** Redacte un párrafo de 150 a 200 palabras con su recomendación, justificada con los resultados, que explique cuándo conviene estratificar y cuándo no se gana mucho.
+
+**Entregable.** Un archivo R Markdown que se ejecute sin errores, con el informe en HTML o Word.
+
+| Criterio | Peso |
+| --- | --- |
+| Funciones de muestreo correctas y reproducibles | 30 % |
+| Tabla de sesgo, error estándar y RECM correcta, con gráfico claro | 25 % |
+| Aplicación al registro correcta, sin grupos de menos de 5 casos | 20 % |
+| Recomendación fundamentada en los resultados | 25 % |
+

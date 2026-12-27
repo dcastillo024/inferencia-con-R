@@ -1,0 +1,225 @@
+---
+title: "Capítulo 8. Pruebas para una población"
+---
+
+```{r config-sitio, include=FALSE}
+source("_setup.R")
+knitr::opts_chunk$set(dpi = 144, out.width = "100%")
+```
+
+::: {.aviso}
+Esta página reúne el código R del **capítulo 8** del libro, en el mismo orden del texto y con sus salidas reales.
+La explicación de cada ejemplo está en el libro. Para trabajar en su computadora, descargue el script
+[`cap08.R`](scripts/cap08.R) y lea antes la página [Datos](datos.html).
+:::
+
+```{r cap08-setup, results='hide'}
+set.seed(2026)
+reg <- read.csv(.p("data/Record_Unificado_anonimo.csv"), encoding = "UTF-8")
+reg$Curso <- toupper(reg$Curso)
+reg <- reg[!is.na(reg$Ano) & reg$Ano <= 2026, ]   # se descarta un registro con año inválido (2099)
+is241 <- reg[reg$Curso == "IS241" & !is.na(reg$Nota) & reg$Nota > 0, ]
+isrec <- reg[grepl("^IS", reg$Curso) & !is.na(reg$Nota) & reg$Nota > 0 & reg$Ano >= 2024, ]
+```
+
+```{r ej-8-1, include=FALSE}
+z81 <- (497.6 - 500) / (6 / sqrt(30)); p81 <- 2 * pnorm(-abs(z81))
+ic81 <- 497.6 + c(-1, 1) * 1.96 * 6 / sqrt(30)
+```
+
+```{r zt-calc, include=FALSE}
+nz <- c(5, 10, 30, 100); stat <- 2.1
+zt <- data.frame(n = nz, p_z = 2 * pnorm(-stat), p_t = 2 * pt(-stat, nz - 1))
+```
+
+## 8.2 Prueba t para la media
+
+### El estadístico y su distribución
+
+```{r ej-8-2-calc, include=FALSE}
+tt82 <- t.test(is241$Nota, mu = 75)
+```
+
+```{r ej-8-2}
+is241 <- reg[reg$Curso == "IS241" & !is.na(reg$Nota) & reg$Nota > 0, ]
+t.test(is241$Nota, mu = 75)
+```
+
+### La prueba t paso a paso con una muestra pequeña
+
+```{r ej-8-pp-calc, include=FALSE}
+comp <- c(41.2, 38.7, 44.9, 40.1, 39.5, 43.8, 42.6, 40.9)
+tt_c <- t.test(comp, mu = 45, alternative = "less")
+```
+
+```{r ej-8-pp}
+comp <- c(41.2, 38.7, 44.9, 40.1, 39.5, 43.8, 42.6, 40.9)
+t.test(comp, mu = 45, alternative = "less")
+```
+
+### Supuestos y robustez
+
+```{r fig-8-1, fig.cap="Figura 8.1. Notas del curso IS241. Izquierda: histograma; la distribución tiene una cola hacia las notas bajas. Derecha: gráfico de cuantiles normales; los puntos se apartan de la recta en el extremo inferior. Con más de cien observaciones, esta asimetría moderada no invalida la prueba t.", fig.height=3.3}
+par(mfrow = c(1, 2)); par_libro()
+hist(is241$Nota, breaks = 12, col = COL["azul"], border = "white", main = "Histograma", xlab = "Nota", ylab = "Frecuencia")
+qqnorm(is241$Nota, pch = 16, cex = 0.6, col = COL["azul"], main = "Cuantiles normales", xlab = "Cuantiles teóricos", ylab = "Cuantiles muestrales")
+qqline(is241$Nota, col = COL["rojo"], lwd = 2)
+```
+
+```{r rob-calc, include=FALSE}
+set.seed(2026)
+rob <- sapply(c(10, 30, 100), function(n) c(
+  normal = mean(replicate(4000, t.test(rnorm(n), mu = 0)$p.value < 0.05)),
+  exponencial = mean(replicate(4000, t.test(rexp(n), mu = 1)$p.value < 0.05))))
+```
+
+### Valores críticos de t y de z
+
+```{r fig-t-norm, fig.cap="Figura 8.2. Densidad normal estándar (línea gruesa) y densidades t con 2, 5 y 20 grados de libertad. Con pocos grados de libertad, la t tiene más probabilidad en las colas; con 20 ya es casi indistinguible de la normal.", fig.height=3.2}
+par_libro()
+curve(dnorm(x), -4.5, 4.5, lwd = 3, col = COL["azul"], xlab = "Valor", ylab = "Densidad")
+for (k in c(2, 5, 20)) curve(dt(x, k), add = TRUE, lwd = 1.5, lty = match(k, c(2, 5, 20)) + 1, col = COL["oro"])
+legend("topright", c("Normal", "t, 2 gl", "t, 5 gl", "t, 20 gl"), lwd = c(3, 1.5, 1.5, 1.5), lty = c(1, 2, 3, 4),
+       col = c(COL["azul"], rep(COL["oro"], 3)), bty = "n")
+```
+
+```{r tab-tcrit}
+gl <- c(4, 9, 19, 29, 59, 119, Inf)
+crit <- data.frame(gl = gl, t_0.975 = round(qt(0.975, gl), 3), t_0.95 = round(qt(0.95, gl), 3))
+crit
+```
+
+## 8.3 Prueba para una proporción
+
+### Prueba binomial exacta
+
+```{r ej-8-3-calc, include=FALSE}
+z83 <- (14 / 600 - 0.01) / sqrt(0.01 * 0.99 / 600); pz83 <- 1 - pnorm(z83)
+b83 <- binom.test(14, 600, p = 0.01, alternative = "greater")
+pb83 <- 1 - pbinom(13, 600, 0.01)
+```
+
+```{r ej-8-3}
+binom.test(14, 600, p = 0.01, alternative = "greater")
+```
+
+```{r fig-8-2, fig.cap="Figura 8.3. Distribución del número de fallas en 600 discos si la tasa real fuera del 1 % (H₀). Las barras rojas forman el valor p: la probabilidad de 14 o más fallas. El valor observado está muy lejos de lo que H₀ predice (unas 6 fallas).", fig.height=3.3}
+k <- 0:20; pk <- dbinom(k, 600, 0.01)
+par_libro()
+barplot(pk, names.arg = k, col = ifelse(k >= 14, COL["rojo"], COL["gris"]), border = NA,
+        xlab = "Número de discos que fallan", ylab = "Probabilidad bajo H₀")
+```
+
+```{r cc-calc, include=FALSE}
+r241 <- reg[reg$Curso == "IS241" & !is.na(reg$Nota), ]
+x0 <- sum(r241$Nota == 0); n0 <- nrow(r241)
+pc1 <- prop.test(x0, n0, p = 0.08)$p.value; pc0 <- prop.test(x0, n0, p = 0.08, correct = FALSE)$p.value
+pb0 <- binom.test(x0, n0, p = 0.08)$p.value
+```
+
+```{r ej-8-reg-calc, include=FALSE}
+x90 <- sum(isrec$Nota >= 90); n90 <- nrow(isrec)
+pt90 <- prop.test(x90, n90, p = 0.4); bt90 <- binom.test(x90, n90, p = 0.4)
+```
+
+### ¿Cuántos discos hacían falta?
+
+```{r fig-8-pot, fig.cap="Figura 8.4. Potencia de la prueba binomial exacta unilateral (α = 0,05) para detectar una tasa de fallas del 2 % cuando H₀ afirma el 1 %, según el número de discos observados. El serrucho se debe a que el número de fallas es discreto.", fig.height=3.3}
+pot_bin <- function(n, p0 = 0.01, p1 = 0.02, a = 0.05) {
+  c <- qbinom(1 - a, n, p0) + 1          # menor c con P(X >= c | p0) <= a
+  1 - pbinom(c - 1, n, p1)
+}
+nn <- seq(100, 2000, by = 10); pw <- sapply(nn, pot_bin)
+par_libro()
+plot(nn, pw, type = "l", lwd = 2, col = COL["azul"], ylim = c(0, 1), xlab = "Número de discos", ylab = "Potencia")
+abline(h = 0.8, lty = 2); abline(v = 600, lty = 3, col = COL["gris"])
+```
+
+```{r pot-bin-calc, include=FALSE}
+pot_bin <- function(n, p0 = 0.01, p1 = 0.02, a = 0.05) { c <- qbinom(1 - a, n, p0) + 1; 1 - pbinom(c - 1, n, p1) }
+nn <- seq(100, 3000, by = 10); pw <- sapply(nn, pot_bin); n80 <- nn[which(pw >= 0.8)[1]]
+```
+
+## 8.4 Prueba para la varianza
+
+```{r ej-8-4-calc, include=FALSE}
+n84 <- 25; s84 <- 8.1; sig0 <- 6
+x84 <- (n84 - 1) * s84^2 / sig0^2; p84 <- 1 - pchisq(x84, n84 - 1)
+ic84 <- sqrt((n84 - 1) * s84^2 / qchisq(c(0.975, 0.025), n84 - 1))
+```
+
+```{r ej-8-4}
+n <- 25; s <- 8.1; sigma0 <- 6
+chi2 <- (n - 1) * s^2 / sigma0^2
+c(estadistico = chi2, valor_p = 1 - pchisq(chi2, df = n - 1))
+```
+
+```{r chi-rob, include=FALSE}
+set.seed(2026)
+chi_t <- function(gen, s2, n = 40) mean(replicate(4000, { x <- gen(n); st <- (n - 1) * var(x) / s2; st > qchisq(0.975, n - 1) | st < qchisq(0.025, n - 1) }))
+cr_norm <- chi_t(rnorm, 1); cr_t5 <- chi_t(function(n) rt(n, 5), 5 / 3)
+```
+
+```{r var-reg-calc, include=FALSE}
+s241 <- sd(is241$Nota); n241 <- nrow(is241)
+x241 <- (n241 - 1) * s241^2 / 12^2; p241 <- 1 - pchisq(x241, n241 - 1)
+set.seed(2026); bs <- replicate(4000, sd(sample(is241$Nota, replace = TRUE)))
+```
+
+## 8.5 Pruebas unilaterales y bilaterales
+
+```{r fig-8-3, fig.cap="Figura 8.5. Potencia de una prueba z (n = 25, σ = 1, α = 0,05) según el efecto real. La prueba unilateral derecha (dorado) es más potente que la bilateral (azul) cuando el efecto es positivo, pero su potencia es prácticamente nula cuando el efecto es negativo.", fig.height=3.3}
+d <- seq(-0.8, 0.8, by = 0.01); se <- 1 / 5
+bil <- pnorm(-1.96 - d / se) + 1 - pnorm(1.96 - d / se)
+uni <- 1 - pnorm(1.645 - d / se)
+par_libro()
+plot(d, bil, type = "l", lwd = 2, col = COL["azul"], ylim = c(0, 1), xlab = "Efecto real (μ − μ₀)", ylab = "Potencia")
+lines(d, uni, lwd = 2, col = COL["oro"]); abline(h = 0.05, lty = 3)
+legend("top", c("Bilateral", "Unilateral derecha"), col = c(COL["azul"], COL["oro"]), lwd = 2, bty = "n")
+```
+
+```{r ej-8-5, include=FALSE}
+tt85 <- t.test(isrec$Nota, mu = 80, alternative = "greater")
+```
+
+## 8.8 Un análisis completo y reproducible
+
+```{r informe-fn}
+informe_media <- function(x, mu0, alternativa = "two.sided", etiqueta = "la media", unidad = "") {
+  x <- x[!is.na(x)]
+  tt <- t.test(x, mu = mu0, alternative = alternativa)
+  rel <- c(two.sided = "es distinta de", greater = "es mayor que", less = "es menor que")[alternativa]
+  ev <- if (tt$p.value < 0.05) "Hay evidencia de que" else "No hay evidencia suficiente de que"
+  li <- if (is.finite(tt$conf.int[1])) f(tt$conf.int[1], 1) else "-∞"
+  ls <- if (is.finite(tt$conf.int[2])) f(tt$conf.int[2], 1) else "∞"
+  paste0(ev, " ", etiqueta, " ", rel, " ", f(mu0, 1), unidad, ". ",
+         "Estimación: ", f(mean(x), 1), unidad, " (n = ", length(x), "); ",
+         "IC 95 %: [", li, "; ", ls, "]; t = ", f(tt$statistic, 2), ", gl = ", tt$parameter,
+         ", valor p = ", ifelse(tt$p.value < 0.0001, "< 0,0001", f(tt$p.value, 4)), ".")
+}
+informe_media(is241$Nota, 75, etiqueta = "la nota media de IS241")
+informe_media(isrec$Nota, 80, "greater", etiqueta = "la nota media de los cursos IS desde 2024")
+informe_media(comp, 45, "less", etiqueta = "el tiempo medio de compilación", unidad = " s")
+```
+
+## Desafío de integración en R
+
+**Verificar una afirmación institucional.** Con frecuencia, los documentos institucionales incluyen afirmaciones como «la mayoría de nuestros estudiantes aprueba en primera matrícula», «la nota media de la carrera supera 80» o «la reprobación en los cursos de programación es inferior al 15 %». Su tarea es verificar una de esas afirmaciones con los datos del registro.
+
+**Parte A. La afirmación.** Elija una afirmación (puede formularla usted o tomar una de las anteriores) que se refiera a una media o a una proporción de una población definida con claridad (curso o grupo de cursos, período, tipo de nota). Escriba $H_0$ y $H_1$, justifique si la prueba es unilateral o bilateral y fije α **antes** de calcular nada.
+
+**Parte B. Exploración y supuestos.** Filtre los datos, describa la muestra (tamaño, media o proporción, desviación estándar), grafique la distribución y comente los supuestos de la prueba elegida: independencia, forma de la distribución, condiciones para la aproximación normal.
+
+**Parte C. La prueba.** Realice la prueba adecuada con `t.test`, `prop.test` o `binom.test`. Informe el estadístico, el valor p y el intervalo de confianza. Si se trata de una proporción, compare la prueba exacta y la aproximada.
+
+**Parte D. Informe.** Redacte un informe de media página dirigido a la dirección académica, con los cuatro elementos de una buena conclusión (sección 8.6). Incluya una figura. No incluya ningún grupo con menos de 5 notas.
+
+**Entregable.** Un archivo R Markdown que se ejecute sin errores y genere el informe en Word o HTML.
+
+| Criterio | Peso |
+| --- | --- |
+| Hipótesis, nivel y tipo de prueba justificados antes del análisis | 20 % |
+| Exploración de los datos y revisión de supuestos | 20 % |
+| Prueba correcta e interpretación del estadístico, valor p e intervalo | 30 % |
+| Informe claro, en contexto, con limitaciones | 30 % |
+

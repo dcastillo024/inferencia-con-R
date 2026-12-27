@@ -1,0 +1,130 @@
+---
+title: "R y RStudio para inferencia"
+---
+
+```{r config-sitio, include=FALSE}
+source("_setup.R")
+```
+
+
+Esta página reúne lo necesario para reproducir todos los análisis del libro: la instalación del software, la organización de un proyecto, los fundamentos de R Markdown, la lectura del registro de notas y una guía de las funciones que se usan en cada capítulo.
+
+## A.1 Instalación
+
+1\. **R.** Descargue la versión más reciente para su sistema operativo desde el sitio oficial de R (CRAN, *cran.r-project.org*) e instálela con las opciones predeterminadas.
+
+2\. **RStudio.** Descargue RStudio Desktop (gratuito) desde el sitio de Posit e instálelo después de R. RStudio es un entorno de trabajo que facilita escribir código, ver gráficos y compilar documentos.
+
+3\. **Paquetes.** Casi todo el libro usa solo R base (los paquetes `stats`, `graphics` y `datasets`, que vienen instalados). Para compilar documentos se necesitan `rmarkdown` y `knitr`:
+
+```{r apA-inst, eval=FALSE}
+install.packages(c("rmarkdown", "knitr"))
+```
+
+Algunos paquetes opcionales se mencionan en el texto como alternativas: `boot` (intervalos bootstrap más refinados, capítulo 12), `car` (función `vif` y prueba de Levene, capítulos 11 y 14) y `multcomp` (método de Dunnett, capítulo 11). El libro no depende de ellos: todo lo que se calcula en el texto se puede reproducir con R base.
+
+## A.2 Proyectos y organización
+
+En RStudio, cree un **proyecto** para cada trabajo (*File → New Project*). El proyecto fija la carpeta de trabajo, de modo que las rutas de los archivos son relativas a ella y el análisis funciona en cualquier computadora. Una estructura recomendada es:
+
+```
+mi_proyecto/
+├── mi_proyecto.Rproj
+├── datos/
+│   └── Record_Unificado_anonimo.csv
+├── informe.Rmd
+└── salidas/
+```
+
+Reglas básicas: los datos originales no se modifican nunca a mano; toda transformación se hace con código; los resultados se generan, no se copian.
+
+## A.3 R Markdown en cinco minutos
+
+Un archivo R Markdown (`.Rmd`) combina tres elementos:
+
+- Un **encabezado YAML** entre líneas de tres guiones, con el título y el formato de salida:
+
+```
+---
+title: "Reprobación en los cursos de primer año"
+author: "Nombre del estudiante"
+output: word_document
+---
+```
+
+- **Texto** con formato Markdown: `# Título`, `## Subtítulo`, `**negrita**`, `*cursiva*`, listas con guiones y ecuaciones entre signos de dólar (`$\bar{x}$`).
+
+- **Bloques de código** (*chunks*) que comienzan con tres comillas invertidas y `{r}`, y terminan con tres comillas invertidas. Sus opciones controlan qué se muestra: `echo = FALSE` oculta el código, `include = FALSE` oculta todo (código y resultado), `fig.cap = "..."` añade un título a la figura.
+
+Además, el **código en línea** (una `r` seguida de una expresión, entre comillas invertidas) inserta un resultado en medio del texto. Todas las cifras de este libro se generaron así.
+
+El documento se compila con el botón *Knit* de RStudio o con `rmarkdown::render("informe.Rmd")`. Al compilar, R ejecuta todo el código desde cero, en una sesión limpia: si el documento compila, el análisis es reproducible.
+
+## A.4 Leer el registro de notas
+
+```{r apA-leer, eval=FALSE}
+reg <- read.csv("datos/Record_Unificado_anonimo.csv", encoding = "UTF-8")
+reg$Curso <- toupper(reg$Curso)                          # normaliza los códigos de curso
+reg <- reg[!is.na(reg$Ano) & reg$Ano <= 2026, ]          # descarta un registro con año inválido
+reg$carrera <- sub("[0-9]+$", "", reg$Codigo_carrera)    # unifica códigos como TEO y TEOL01
+str(reg)
+```
+
+Los filtros más usados en el libro son:
+
+```{r apA-filtros, eval=FALSE}
+notas  <- subset(reg, !is.na(Nota) & Nota > 0)                         # notas válidas (sin ceros)
+finales <- subset(reg, EstadoNota %in% c("Aprobado", "Reprobado"))      # estado final definido
+is_cursos <- subset(reg, grepl("^IS", Curso))                           # cursos de Ingeniería en Sistemas
+recientes <- subset(reg, Ano >= 2015 & Ano <= 2025)                     # período 2015-2025
+```
+
+La página [Datos](datos.html) describe las variables y las reglas de privacidad.
+
+## A.5 Funciones auxiliares del libro
+
+Para presentar los números con coma decimal en el texto, el libro usa tres funciones sencillas que el lector puede copiar en sus informes:
+
+```{r apA-aux, eval=FALSE}
+f  <- function(x, d = 2) formatC(round(x, d), format = "f", digits = d, decimal.mark = ",", big.mark = " ")
+pc <- function(x, d = 1) paste0(f(100 * x, d), " %")                 # porcentaje
+ic <- function(a, b, d = 2) paste0("(", f(a, d), "; ", f(b, d), ")")  # intervalo
+f(3.14159)          # "3,14"
+pc(0.1554)          # "15,5 %"
+ic(70.9, 75.8, 1)   # "(70,9; 75,8)"
+```
+
+## A.6 Funciones de R por capítulo
+
+| Capítulo | Tarea | Funciones principales |
+| --- | --- | --- |
+| 1 | Modelos de probabilidad | `dbinom`, `pbinom`, `dhyper`, `dmultinom`, `dpois`, `ppois`, `pnorm`, `qnorm` |
+| 2 | Muestreo | `sample`, `set.seed`, `split`, `tapply` |
+| 3 | Distribuciones muestrales | `replicate`, `pt`, `qt`, `pchisq`, `qchisq`, `pf`, `qf` |
+| 4 | Estimación puntual | `mean`, `var`, `optim`, `optimize`, `dbeta`, `dpois` |
+| 5 | Intervalos de confianza | `t.test`, `prop.test`, `binom.test`, `qchisq` |
+| 6 | Dos poblaciones y tamaño de muestra | `t.test`, `prop.test`, `power.t.test`, `power.prop.test` |
+| 7 | Lógica de las pruebas | `binom.test`, `power.t.test`, `p.adjust` |
+| 8 | Pruebas para una población | `t.test`, `prop.test`, `binom.test`, `qqnorm`, `pchisq` |
+| 9 | Dos poblaciones y A/B | `t.test(..., paired = TRUE)`, `prop.test`, `var.test`, `power.prop.test` |
+| 10 | Tablas de contingencia | `table`, `prop.table`, `chisq.test`, `fisher.test` |
+| 11 | ANOVA | `aov`, `oneway.test`, `TukeyHSD`, `pairwise.t.test`, `interaction.plot` |
+| 12 | No paramétricos y remuestreo | `wilcox.test`, `kruskal.test`, `cor.test(..., method = "spearman")`, `sample`, `quantile` |
+| 13 | Regresión simple | `lm`, `summary`, `confint`, `predict`, `plot`, `cooks.distance` |
+| 14 | Regresión múltiple y logística | `lm`, `anova`, `step`, `glm(..., family = binomial)`, `exp(coef(...))` |
+| 15 | Informe | `rmarkdown::render`, `sessionInfo` |
+
+*Tabla A.1. Funciones de R más usadas en cada capítulo.*
+
+## A.7 Errores frecuentes al empezar
+
+| Mensaje o síntoma | Causa probable | Solución |
+| --- | --- | --- |
+| `cannot open file '...': No such file or directory` | La ruta del archivo no es correcta o la carpeta de trabajo no es la del proyecto | Abrir el proyecto (`.Rproj`) y usar rutas relativas |
+| Caracteres extraños en lugar de tildes | El archivo se leyó con una codificación distinta | `read.csv(..., encoding = "UTF-8")` o `fileEncoding = "UTF-8"` |
+| `object '...' not found` al compilar, pero funciona en la consola | El objeto existía en la sesión, pero no se crea en el documento | Crear todos los objetos dentro del `.Rmd`; compilar en sesión limpia |
+| Resultados distintos en cada compilación | Hay simulaciones sin semilla | `set.seed(...)` antes de cada simulación |
+| `Chi-squared approximation may be incorrect` | Frecuencias esperadas menores que 5 | Agrupar categorías o usar `fisher.test` (capítulo 10) |
+| Un factor aparece como número en `lm` o `aov` | La variable de grupo es numérica | Convertirla con `factor()` |
+
+*Tabla A.2. Problemas frecuentes y sus soluciones.*

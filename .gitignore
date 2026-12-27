@@ -1,0 +1,12 @@
+# Datos reales: no se publican (se distribuyen por Moodle)
+data/*.csv
+data/*.xlsx
+# Archivos temporales de R
+.Rhistory
+.RData
+.Rproj.user/
+/*_cache/
+/*_files/
+*.html
+!docs/**/*.html
+!_footer.html

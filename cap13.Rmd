@@ -1,0 +1,224 @@
+---
+title: "Capítulo 13. Regresión lineal simple y correlación"
+---
+
+```{r config-sitio, include=FALSE}
+source("_setup.R")
+knitr::opts_chunk$set(dpi = 144, out.width = "100%")
+```
+
+::: {.aviso}
+Esta página reúne el código R del **capítulo 13** del libro, en el mismo orden del texto y con sus salidas reales.
+La explicación de cada ejemplo está en el libro. Para trabajar en su computadora, descargue el script
+[`cap13.R`](scripts/cap13.R) y lea antes la página [Datos](datos.html).
+:::
+
+```{r cap13-setup, results='hide'}
+set.seed(2026)
+reg <- read.csv(.p("data/Record_Unificado_anonimo.csv"), encoding = "UTF-8")
+reg$Curso <- toupper(reg$Curso)
+reg <- reg[!is.na(reg$Ano) & reg$Ano <= 2026, ]   # se descarta un registro con año inválido (2099)
+reg$carrera <- sub("[0-9]+$", "", reg$Codigo_carrera)
+fpv <- function(p) ifelse(p < 0.0001, "menor que 0,0001", f(p, 4))
+# Curso simulado: asistencia y nota final de 40 estudiantes (datos hipotéticos)
+set.seed(13)
+asis <- round(pmin(100, pmax(40, rnorm(40, 82, 12))))
+nota <- round(pmin(100, pmax(20, 18 + 0.72 * asis + rnorm(40, 0, 8))))
+curso <- data.frame(asistencia = asis, nota = nota)
+# Notas medias por curso en dos períodos (registro)
+d <- reg[!is.na(reg$Nota) & reg$Nota > 0 & reg$Ano >= 2010 & reg$Ano <= 2025, ]
+d$per <- ifelse(d$Ano < 2020, "antes", "despues")
+ag <- aggregate(Nota ~ Curso + per, data = d, FUN = function(x) c(m = mean(x), n = length(x)))
+ag <- do.call(data.frame, ag)
+cw <- reshape(ag, idvar = "Curso", timevar = "per", direction = "wide")
+cw <- cw[complete.cases(cw) & cw$Nota.n.antes >= 15 & cw$Nota.n.despues >= 15, ]
+names(cw) <- c("Curso", "media_antes", "n_antes", "media_despues", "n_despues")
+```
+
+## 13.1 Diagrama de dispersión y correlación de Pearson
+
+### Mirar antes de calcular
+
+```{r fig-13-1, fig.cap="Figura 13.1. Nota final y porcentaje de asistencia de 40 estudiantes de un curso (datos simulados). La relación es positiva y aproximadamente lineal, con bastante dispersión: la asistencia no determina la nota, pero se asocia con ella.", fig.height=3.5}
+par_libro()
+plot(curso$asistencia, curso$nota, pch = 16, col = adjustcolor(COL["azul"], 0.7), xlab = "Asistencia (%)", ylab = "Nota final")
+```
+
+```{r cor-curso-calc, include=FALSE}
+ct <- cor.test(curso$asistencia, curso$nota)
+```
+
+## 13.2 El modelo lineal y los mínimos cuadrados
+
+### Mínimos cuadrados
+
+```{r ej-13-1-calc, include=FALSE}
+m1 <- lm(nota ~ asistencia, data = curso); b <- coef(m1); sm1 <- summary(m1)
+```
+
+```{r ej-13-1}
+modelo <- lm(nota ~ asistencia, data = curso)
+coef(modelo)
+```
+
+```{r fig-13-2, fig.cap="Figura 13.2. Recta de mínimos cuadrados para la nota según la asistencia. Los segmentos verticales son los residuos: la recta es la que hace mínima la suma de sus cuadrados. La cruz marca el punto de medias, por el que siempre pasa la recta.", fig.height=3.5}
+par_libro()
+plot(curso$asistencia, curso$nota, pch = 16, col = adjustcolor(COL["azul"], 0.7), xlab = "Asistencia (%)", ylab = "Nota final")
+segments(curso$asistencia, curso$nota, curso$asistencia, fitted(m1), col = COL["gris"])
+abline(m1, col = COL["rojo"], lwd = 2)
+points(mean(curso$asistencia), mean(curso$nota), pch = 3, cex = 2, lwd = 3, col = COL["oro"])
+```
+
+### La regresión hacia la media
+
+```{r ej-13-2-calc, include=FALSE}
+m_reg <- lm(media_despues ~ media_antes, data = cw); br <- coef(m_reg); sr <- summary(m_reg)
+cr <- cor(cw$media_antes, cw$media_despues)
+```
+
+```{r fig-13-3, fig.cap="Figura 13.3. Nota media de cada curso del registro en 2010-2019 y en 2020-2025 (registro anonimizado; cursos con al menos 15 notas en cada período). La recta de regresión (roja) es menos inclinada que la diagonal (gris, discontinua): regresión hacia la media.", fig.height=3.6}
+par_libro()
+plot(cw$media_antes, cw$media_despues, pch = 16, col = adjustcolor(COL["azul"], 0.7), xlab = "Nota media 2010-2019", ylab = "Nota media 2020-2025",
+     xlim = range(cw[, c(2, 4)]), ylim = range(cw[, c(2, 4)]))
+abline(0, 1, lty = 2, col = COL["gris"]); abline(m_reg, col = COL["rojo"], lwd = 2)
+```
+
+## 13.3 Inferencia sobre la pendiente
+
+### Prueba t e intervalo de confianza
+
+```{r summ-curso}
+summary(modelo)
+confint(modelo)
+```
+
+```{r summ-calc, include=FALSE}
+cf <- coef(sm1); ci1 <- confint(m1)
+```
+
+### La pendiente varía de muestra en muestra
+
+```{r fig-13-sim, fig.cap="Figura 13.4. Rectas de mínimos cuadrados de 30 muestras simuladas de 40 estudiantes cada una, generadas con el mismo modelo (recta gruesa). Las rectas se cruzan cerca del centro de los datos y se separan en los extremos: la incertidumbre de la pendiente se nota sobre todo lejos de la media de x.", fig.height=3.4}
+set.seed(7)
+par_libro()
+plot(NA, xlim = c(45, 100), ylim = c(40, 100), xlab = "Asistencia (%)", ylab = "Nota final")
+pend <- replicate(30, { a <- pmin(100, pmax(40, rnorm(40, 82, 12))); y <- 18 + 0.72 * a + rnorm(40, 0, 8)
+  m <- lm(y ~ a); abline(m, col = adjustcolor(COL["azul"], 0.35)); coef(m)[2] })
+abline(18, 0.72, lwd = 3, col = COL["rojo"])
+```
+
+```{r sim-pend-calc, include=FALSE}
+set.seed(7)
+pend <- replicate(2000, { a <- pmin(100, pmax(40, rnorm(40, 82, 12))); y <- 18 + 0.72 * a + rnorm(40, 0, 8); coef(lm(y ~ a))[2] })
+```
+
+```{r r2-rango-calc, include=FALSE}
+r2_res <- summary(lm(nota ~ asistencia, data = subset(curso, asistencia >= 80)))$r.squared
+```
+
+## 13.5 Intervalos de confianza para la media y de predicción
+
+```{r pred}
+nuevo <- data.frame(asistencia = 90)
+predict(modelo, nuevo, interval = "confidence")    # media de los estudiantes con 90 %
+predict(modelo, nuevo, interval = "prediction")    # un estudiante con 90 %
+```
+
+```{r pred-calc, include=FALSE}
+pc90 <- predict(m1, data.frame(asistencia = 90), interval = "confidence")
+pp90 <- predict(m1, data.frame(asistencia = 90), interval = "prediction")
+```
+
+```{r fig-13-4, fig.cap="Figura 13.5. Recta ajustada con la banda de confianza del 95 % para la media (azul) y la banda de predicción del 95 % para observaciones individuales (dorado). La banda de predicción es mucho más ancha y contiene a la gran mayoría de los puntos.", fig.height=3.6}
+xs <- data.frame(asistencia = seq(min(curso$asistencia), max(curso$asistencia), length.out = 100))
+bc <- predict(m1, xs, interval = "confidence"); bp <- predict(m1, xs, interval = "prediction")
+par_libro()
+plot(curso$asistencia, curso$nota, pch = 16, col = adjustcolor(COL["gris"], 0.8), xlab = "Asistencia (%)", ylab = "Nota final", ylim = range(bp))
+polygon(c(xs$asistencia, rev(xs$asistencia)), c(bp[, 2], rev(bp[, 3])), col = adjustcolor(COL["oro"], 0.25), border = NA)
+polygon(c(xs$asistencia, rev(xs$asistencia)), c(bc[, 2], rev(bc[, 3])), col = adjustcolor(COL["azul"], 0.35), border = NA)
+lines(xs$asistencia, bc[, 1], col = COL["rojo"], lwd = 2)
+```
+
+## 13.6 Análisis de residuos y valores influyentes
+
+### Los supuestos y cómo revisarlos
+
+```{r fig-13-5, fig.cap="Figura 13.6. Diagnóstico del modelo de la nota según la asistencia. Izquierda: residuos frente a valores ajustados, sin patrón visible. Derecha: cuantiles normales de los residuos, aproximadamente sobre la recta. Los supuestos parecen razonables.", fig.height=3.3}
+par(mfrow = c(1, 2)); par_libro()
+plot(fitted(m1), resid(m1), pch = 16, col = adjustcolor(COL["azul"], 0.7), xlab = "Valores ajustados", ylab = "Residuos"); abline(h = 0, lty = 2)
+qqnorm(resid(m1), pch = 16, col = adjustcolor(COL["azul"], 0.7), main = "", xlab = "Cuantiles teóricos", ylab = "Residuos"); qqline(resid(m1), col = COL["rojo"], lwd = 2)
+```
+
+### El cuarteto de Anscombe
+
+```{r fig-13-6, fig.cap="Figura 13.7. El cuarteto de Anscombe: cuatro conjuntos con la misma recta de regresión (y = 3 + 0,5x), el mismo R² (0,67) y la misma correlación (0,82). Solo el primero se ajusta bien a un modelo lineal; el segundo es una curva; en el tercero, un atípico desvía la recta; en el cuarto, un solo punto crea toda la relación.", fig.height=4.2}
+par(mfrow = c(2, 2), mar = c(3.8, 3.8, 1.5, 1)); par(cex.axis = 0.8, las = 1)
+for (k in 1:4) {
+  x <- anscombe[[paste0("x", k)]]; y <- anscombe[[paste0("y", k)]]
+  plot(x, y, pch = 16, col = COL["azul"], xlim = c(3, 20), ylim = c(3, 13), main = paste("Conjunto", k), cex.main = 0.9, xlab = "x", ylab = "y")
+  abline(lm(y ~ x), col = COL["rojo"], lwd = 2)
+}
+```
+
+### Valores atípicos, apalancamiento e influencia
+
+```{r infl}
+m3 <- lm(y3 ~ x3, data = anscombe); m4 <- lm(y4 ~ x4, data = anscombe)
+round(cooks.distance(m3), 2)          # conjunto 3: un punto con distancia de Cook enorme
+round(hatvalues(m4), 2)               # conjunto 4: un punto con apalancamiento máximo (1)
+```
+
+```{r infl-calc, include=FALSE}
+m3 <- lm(y3 ~ x3, data = anscombe); m3s <- lm(y3 ~ x3, data = anscombe[-which.max(cooks.distance(m3)), ])
+```
+
+### Transformaciones
+
+```{r ej-13-3-calc, include=FALSE}
+set.seed(31)
+tam <- round(10^seq(2, 5, length.out = 30))
+tiempo <- round(0.004 * tam * log2(tam) * exp(rnorm(30, 0, 0.15)), 1)
+ml <- lm(tiempo ~ tam); mll <- lm(log(tiempo) ~ log(tam))
+```
+
+```{r fig-13-7, fig.cap="Figura 13.8. Tiempo de ejecución según el tamaño de la entrada. Izquierda: residuos del modelo lineal en la escala original, con una curvatura clara. Derecha: los datos en escala log-log, donde la relación es lineal.", fig.height=3.3}
+par(mfrow = c(1, 2)); par_libro()
+plot(fitted(ml), resid(ml), pch = 16, col = COL["azul"], xlab = "Ajustados (lineal)", ylab = "Residuos"); abline(h = 0, lty = 2)
+plot(log10(tam), log10(tiempo), pch = 16, col = COL["azul"], xlab = "log10(tamaño)", ylab = "log10(tiempo)"); abline(lm(log10(tiempo) ~ log10(tam)), col = COL["rojo"], lwd = 2)
+```
+
+```{r valid-calc, include=FALSE}
+set.seed(2026)
+idx <- sample(nrow(cw), round(0.7 * nrow(cw)))
+ent <- cw[idx, ]; pru <- cw[-idx, ]
+mv <- lm(media_despues ~ media_antes, data = ent)
+recm_ent <- sqrt(mean(resid(mv)^2)); recm_pru <- sqrt(mean((pru$media_despues - predict(mv, pru))^2))
+recm_ing <- sqrt(mean((pru$media_despues - pru$media_antes)^2))
+```
+
+## Desafío de integración en R
+
+**Un modelo simple del registro, validado con otro período.** El objetivo es ajustar, diagnosticar y validar un modelo de regresión lineal simple con datos agregados del registro anonimizado.
+
+**Parte A. Planteamiento.** Defina unidades de análisis agregadas (por ejemplo, cursos o combinaciones de curso y año) y dos variables numéricas: una explicativa y una respuesta. Algunas opciones: la nota media de cada curso en un período y en el siguiente; la tasa de reprobación de cada curso y su nota media; la nota media de un curso y su número de estudiantes. Formule la pregunta y justifique cuál es la variable explicativa. Todas las unidades deben tener al menos 15 notas.
+
+**Parte B. Exploración.** Grafique el diagrama de dispersión, calcule la correlación de Pearson y la de Spearman, y comente la forma de la relación.
+
+**Parte C. Ajuste e inferencia.** Ajuste el modelo, interprete la pendiente con su intervalo, el $R^2$ y el error estándar. Calcule un intervalo de confianza y uno de predicción para un valor relevante de $x$.
+
+**Parte D. Diagnóstico.** Revise los gráficos de residuos y la distancia de Cook. Si encuentra problemas, pruebe una transformación o analice el efecto de los puntos influyentes.
+
+**Parte E. Validación.** Ajuste el modelo con los datos de un período (por ejemplo, hasta 2019) y evalúe sus predicciones con los de otro período (desde 2020). Compare la RECM de entrenamiento y la de prueba, y compárela con una regla ingenua.
+
+**Parte F. Informe.** En media página, responda la pregunta con lenguaje no causal, indique cuánto se equivoca el modelo y sus limitaciones.
+
+**Entregable.** Un archivo R Markdown que se ejecute sin errores y genere el informe.
+
+| Criterio | Peso |
+| --- | --- |
+| Planteamiento y construcción de los datos agregados | 15 % |
+| Exploración e interpretación del ajuste | 25 % |
+| Diagnóstico de residuos e influencia | 20 % |
+| Validación con otro período | 25 % |
+| Informe con lenguaje no causal y limitaciones | 15 % |
+

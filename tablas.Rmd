@@ -1,0 +1,92 @@
+---
+title: "Tablas estadísticas"
+---
+
+```{r config-sitio, include=FALSE}
+source("_setup.R")
+```
+
+```{r apC-setup, include=FALSE}
+if (!exists(".p")) source(if (file.exists("_setup.R")) "_setup.R" else "../_setup.R")
+fx <- function(x, d) formatC(x, format = "f", digits = d, decimal.mark = ",")
+```
+
+
+Las tablas de esta página se generaron con R. Con R disponible, conviene usar directamente la función que se indica en cada caso: es más exacta y funciona con cualquier valor.
+
+## C.1 Distribución normal estándar
+
+La tabla da $P(Z \le z)$ para $z \ge 0$. La fila indica el entero y el primer decimal de $z$; la columna, el segundo decimal. Para valores negativos, $P(Z \le -z) = 1 - P(Z \le z)$. En R: `pnorm(z)`; el cuantil, `qnorm(p)`.
+
+```{r apC-normal, echo=FALSE}
+z <- seq(0, 3.4, by = 0.1); cols <- seq(0, 0.09, by = 0.01)
+tabz <- t(sapply(z, function(a) fx(pnorm(a + cols), 4)))
+tabz <- data.frame(z = fx(z, 1), tabz); names(tabz) <- c("z", fx(cols, 2))
+knitr::kable(tabz, align = "c", caption = "Tabla C.1. Función de distribución de la normal estándar, P(Z ≤ z).")
+```
+
+Valores críticos más usados: $z_{0{,}05} = 1{,}645$; $z_{0{,}025} = 1{,}960$; $z_{0{,}01} = 2{,}326$; $z_{0{,}005} = 2{,}576$.
+
+## C.2 Distribución t de Student
+
+La tabla da el valor $t_{\alpha,\nu}$ que deja un área $\alpha$ a su derecha en una distribución t con $\nu$ grados de libertad. Para un intervalo de confianza del 95 % o una prueba bilateral con $\alpha = 0{,}05$, se usa la columna 0,025. En R: `qt(1 - alfa, gl)`; la probabilidad, `pt(t, gl)`.
+
+```{r apC-t, echo=FALSE}
+gl <- c(1:30, 40, 50, 60, 80, 100, 120, Inf); al <- c(0.10, 0.05, 0.025, 0.01, 0.005, 0.001)
+tabt <- t(sapply(gl, function(v) fx(qt(1 - al, v), 3)))
+tabt <- data.frame(gl = ifelse(is.finite(gl), as.character(gl), "∞"), tabt); names(tabt) <- c("gl", fx(al, 3))
+knitr::kable(tabt, align = "c", caption = "Tabla C.2. Valores críticos de la distribución t (área α a la derecha).")
+```
+
+## C.3 Distribución χ²
+
+La tabla da el valor $\chi^2_{\alpha,\nu}$ que deja un área $\alpha$ a su derecha. Para los intervalos de la varianza (capítulo 5) se necesitan las dos colas; para las pruebas de bondad de ajuste e independencia (capítulo 10), solo la derecha. En R: `qchisq(1 - alfa, gl)`; la probabilidad de la cola derecha, `pchisq(x, gl, lower.tail = FALSE)`.
+
+```{r apC-chi, echo=FALSE}
+gl <- c(1:30, 40, 50, 60, 80, 100); al <- c(0.995, 0.99, 0.975, 0.95, 0.90, 0.10, 0.05, 0.025, 0.01, 0.005)
+tabc <- t(sapply(gl, function(v) fx(qchisq(1 - al, v), 2)))
+tabc <- data.frame(gl = gl, tabc); names(tabc) <- c("gl", fx(al, 3))
+knitr::kable(tabc, align = "c", caption = "Tabla C.3. Valores críticos de la distribución χ² (área α a la derecha).")
+```
+
+## C.4 Distribución F
+
+La tabla da el valor $F_{0{,}05;\,\nu_1,\nu_2}$ que deja un área de 0,05 a su derecha, con $\nu_1$ grados de libertad en el numerador (columnas) y $\nu_2$ en el denominador (filas). Se usa en el ANOVA (capítulo 11), en la prueba global de la regresión (capítulo 14) y en la comparación de varianzas (capítulo 9). Para la cola izquierda: $F_{1-\alpha;\,\nu_1,\nu_2} = 1/F_{\alpha;\,\nu_2,\nu_1}$. En R: `qf(0.95, gl1, gl2)`; la probabilidad, `pf(F, gl1, gl2, lower.tail = FALSE)`.
+
+```{r apC-f, echo=FALSE}
+g1 <- c(1:10, 12, 15, 20); g2 <- c(1:20, 25, 30, 40, 60, 120, Inf)
+tabf <- t(sapply(g2, function(v) fx(qf(0.95, g1, v), 2)))
+tabf <- data.frame(gl2 = ifelse(is.finite(g2), as.character(g2), "∞"), tabf); names(tabf) <- c("ν₂ \\ ν₁", g1)
+knitr::kable(tabf, align = "c", caption = "Tabla C.4. Valores críticos de la distribución F para α = 0,05.")
+```
+
+## C.5 Prueba de rangos con signo de Wilcoxon
+
+Para la prueba de rangos con signo con $n$ diferencias no nulas, la tabla da el mayor valor $V$ tal que $P(V \le v) \le \alpha$ bajo $H_0$. Se rechaza $H_0$ (prueba bilateral) si el menor de $V$ y $n(n+1)/2 - V$ es menor o igual que el valor de la columna correspondiente a $\alpha/2$. Un guion indica que con ese $n$ no es posible alcanzar el nivel. En R: `qsignrank(alfa, n)` y, para la prueba completa, `wilcox.test`.
+
+```{r apC-wil, echo=FALSE}
+nn <- 5:30; al <- c(0.05, 0.025, 0.01, 0.005)
+crit <- function(a, n) { v <- qsignrank(a, n); if (psignrank(v, n) > a) v <- v - 1; if (v < 0) "–" else as.character(v) }
+tabw <- t(sapply(nn, function(n) sapply(al, crit, n = n)))
+tabw <- data.frame(n = nn, tabw); names(tabw) <- c("n", paste0("α = ", fx(al, 3)))
+knitr::kable(tabw, align = "c", caption = "Tabla C.5. Valores críticos inferiores de la prueba de rangos con signo de Wilcoxon (cola izquierda).")
+```
+
+Para $n > 30$ se usa la aproximación normal: $Z = (V - n(n+1)/4)/\sqrt{n(n+1)(2n+1)/24}$.
+
+## C.6 Equivalencias en R y en Excel
+
+| Cálculo | R | Excel |
+| --- | --- | --- |
+| $P(Z \le z)$ | `pnorm(z)` | `DISTR.NORM.ESTAND.N(z; VERDADERO)` |
+| $z$ tal que $P(Z \le z) = p$ | `qnorm(p)` | `INV.NORM.ESTAND(p)` |
+| $P(T \le t)$, $\nu$ gl | `pt(t, nu)` | `DISTR.T.N(t; nu; VERDADERO)` |
+| $t$ con área $\alpha$ a la derecha | `qt(1 - alfa, nu)` | `INV.T(1 - alfa; nu)` |
+| $P(\chi^2 \ge x)$ | `pchisq(x, nu, lower.tail = FALSE)` | `DISTR.CHICUAD.CD(x; nu)` |
+| $\chi^2$ con área $\alpha$ a la derecha | `qchisq(1 - alfa, nu)` | `INV.CHICUAD.CD(alfa; nu)` |
+| $P(F \ge x)$ | `pf(x, nu1, nu2, lower.tail = FALSE)` | `DISTR.F.CD(x; nu1; nu2)` |
+| $F$ con área $\alpha$ a la derecha | `qf(1 - alfa, nu1, nu2)` | `INV.F.CD(alfa; nu1; nu2)` |
+| $P(X = k)$ binomial | `dbinom(k, n, p)` | `DISTR.BINOM.N(k; n; p; FALSO)` |
+| $P(X = k)$ Poisson | `dpois(k, lambda)` | `POISSON.DIST(k; lambda; FALSO)` |
+
+*Tabla C.6. Funciones de R y de Excel (versión en español) para las distribuciones más usadas. Los libros de Excel del curso (Excel Demos) usan estas funciones.*

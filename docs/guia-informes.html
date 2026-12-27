@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Guía de redacción de informes</title>
+
+<script src="site_libs/header-attrs-2.25/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.1/jquery-3.6.1.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/font-awesome-6.4.2/css/all.min.css" rel="stylesheet" />
+<link href="site_libs/font-awesome-6.4.2/css/v4-shims.min.css" rel="stylesheet" />
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+
+
+
+
+<link rel="stylesheet" href="estilos.css" type="text/css" />
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">Inferencia estadística con R</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Inicio</a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Fundamentos
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap01.html">1. Modelos de probabilidad</a>
+    </li>
+    <li>
+      <a href="cap02.html">2. Muestreo estadístico</a>
+    </li>
+    <li>
+      <a href="cap03.html">3. Distribuciones muestrales y TLC</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Estimación
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap04.html">4. Estimación puntual</a>
+    </li>
+    <li>
+      <a href="cap05.html">5. Intervalos de confianza</a>
+    </li>
+    <li>
+      <a href="cap06.html">6. Dos poblaciones y tamaño de muestra</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Pruebas
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap07.html">7. Lógica de las pruebas de hipótesis</a>
+    </li>
+    <li>
+      <a href="cap08.html">8. Pruebas para una población</a>
+    </li>
+    <li>
+      <a href="cap09.html">9. Dos poblaciones y pruebas A/B</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Más métodos
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap10.html">10. Pruebas χ² y tablas de contingencia</a>
+    </li>
+    <li>
+      <a href="cap11.html">11. Análisis de varianza</a>
+    </li>
+    <li>
+      <a href="cap12.html">12. No paramétricos y remuestreo</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Regresión
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap13.html">13. Regresión lineal simple</a>
+    </li>
+    <li>
+      <a href="cap14.html">14. Regresión múltiple y logística</a>
+    </li>
+    <li>
+      <a href="cap15.html">15. Del análisis al informe</a>
+    </li>
+  </ul>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Recursos
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="datos.html">Datos</a>
+    </li>
+    <li>
+      <a href="funciones.html">Funciones auxiliares</a>
+    </li>
+    <li>
+      <a href="instalar.html">Instalar R y RStudio</a>
+    </li>
+    <li>
+      <a href="tablas.html">Tablas estadísticas</a>
+    </li>
+    <li>
+      <a href="formulario.html">Formulario</a>
+    </li>
+    <li>
+      <a href="glosario.html">Glosario</a>
+    </li>
+    <li>
+      <a href="guia-informes.html">Guía de informes</a>
+    </li>
+  </ul>
+</li>
+<li>
+  <a href="acerca.html">Acerca</a>
+</li>
+<li>
+  <a href="https://github.com/dcastillo024/inferencia-con-r">
+    <span class="fa fa-github"></span>
+     
+  </a>
+</li>
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Guía de redacción de informes</h1>
+
+</div>
+
+
+<p>Esta página resume, en forma de plantilla y lista de verificación,
+las recomendaciones del <a href="cap15.html">capítulo 15</a>. Está
+pensado para usarse al escribir los informes de los desafíos, de los
+laboratorios y del proyecto ABP.</p>
+<div id="g.1-plantilla-de-informe" class="section level2">
+<h2>G.1 Plantilla de informe</h2>
+<pre><code>---
+title: &quot;Título que enuncie la pregunta o el hallazgo&quot;
+author: &quot;Nombre&quot;
+date: &quot;Fecha&quot;
+output: word_document
+---
+
+## Resumen
+(5 a 8 líneas) Pregunta. Datos y método en una frase. Resultado principal
+con su intervalo. Conclusión y su principal limitación.
+
+## 1. Introducción
+Contexto. Por qué importa la pregunta. Objetivo concreto.
+
+## 2. Datos
+Origen. Población y período. Filtros y exclusiones, con su justificación.
+Tamaño final. Variables usadas. Reglas de privacidad aplicadas.
+
+## 3. Métodos
+Método principal y por qué. Método de comprobación. Supuestos y cómo se
+revisaron. Nivel de significancia. Qué se consideraría relevante en la práctica.
+
+## 4. Resultados
+Descripción (tabla y gráfico). Estimaciones con intervalos. Pruebas.
+Tamaños del efecto. Diagnóstico de supuestos.
+
+## 5. Discusión
+Interpretación en contexto. Limitaciones. Explicaciones alternativas.
+Recomendaciones y preguntas pendientes.
+
+## Anexo
+Código adicional, tablas detalladas, sessionInfo().</code></pre>
+</div>
+<div id="g.2-conclusiones-bien-y-mal-redactadas" class="section level2">
+<h2>G.2 Conclusiones bien y mal redactadas</h2>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mal redactada</th>
+<th>Por qué</th>
+<th>Mejor redactada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>«Se rechaza <span class="math inline">\(H_0\)</span> (<span
+class="math inline">\(p &lt; 0{,}05\)</span>).»</td>
+<td>No dice qué se concluye ni cuánto</td>
+<td>«La reprobación en primer año es 6 puntos porcentuales mayor que en
+años superiores (IC 95 %: 4 a 8).»</td>
+</tr>
+<tr class="even">
+<td>«No hay diferencia entre las secciones.»</td>
+<td>Confunde «no se encontró evidencia» con «son iguales»</td>
+<td>«No se encontró evidencia de diferencia; los datos son compatibles
+con diferencias de hasta 5 puntos en cualquier sentido.»</td>
+</tr>
+<tr class="odd">
+<td>«La asistencia aumenta la nota en 0,7 puntos.»</td>
+<td>Lenguaje causal con datos observacionales</td>
+<td>«Los estudiantes con un punto porcentual más de asistencia tienen,
+en promedio, 0,7 puntos más de nota.»</td>
+</tr>
+<tr class="even">
+<td>«El resultado es muy significativo, así que el efecto es
+importante.»</td>
+<td>Confunde significancia con importancia</td>
+<td>«La diferencia es estadísticamente clara pero pequeña: 0,3 puntos
+sobre 100.»</td>
+</tr>
+<tr class="odd">
+<td>«El modelo explica el 82 % de la deserción.»</td>
+<td>Ignora el sobreajuste y la validación</td>
+<td>«En los datos de ajuste, <span class="math inline">\(R^2 =
+0{,}82\)</span>; con datos de otro cuatrimestre, el error de
+clasificación fue del 40 %.»</td>
+</tr>
+<tr class="even">
+<td>«El 100 % de los estudiantes de esa sección se retiró.»</td>
+<td>Expone a un grupo pequeño</td>
+<td>«Se omiten los grupos con menos de 5 estudiantes.»</td>
+</tr>
+<tr class="odd">
+<td>«Se eliminaron los valores atípicos.»</td>
+<td>No dice cuáles, por qué ni con qué efecto</td>
+<td>«Se excluyeron dos mediciones afectadas por una copia de seguridad
+simultánea; con ellas, la conclusión de la prueba del signo no
+cambia.»</td>
+</tr>
+</tbody>
+</table>
+<p><em>Tabla G.1. Ejemplos de conclusiones y cómo mejorarlas.</em></p>
+</div>
+<div id="g.3-lista-de-verificación-antes-de-entregar"
+class="section level2">
+<h2>G.3 Lista de verificación antes de entregar</h2>
+<p><strong>Pregunta y datos</strong></p>
+<p>☐ La pregunta está formulada con claridad y se responde en el
+resumen.</p>
+<p>☐ La población, el período y los filtros están descritos y
+justificados.</p>
+<p>☐ Se indica cuántas observaciones se usaron y cuántas se
+excluyeron.</p>
+<p><strong>Métodos</strong></p>
+<p>☐ El método es adecuado a la pregunta y al tipo de datos (tabla
+15.1).</p>
+<p>☐ Los supuestos se revisaron con gráficos y se informa el resultado
+de la revisión.</p>
+<p>☐ Se usó un método alternativo como comprobación y se informa si
+coincide.</p>
+<p>☐ El análisis se decidió antes de ver los resultados, o se declara
+como exploratorio.</p>
+<p>☐ Si se hicieron muchas pruebas, se corrigió por comparaciones
+múltiples.</p>
+<p><strong>Resultados</strong></p>
+<p>☐ Cada resultado principal incluye estimación, intervalo, valor p y
+tamaño del efecto.</p>
+<p>☐ Los gráficos muestran la incertidumbre y no exageran las
+diferencias.</p>
+<p>☐ Las tablas tienen título, unidades y fuente, y no muestran salidas
+de R sin editar.</p>
+<p><strong>Discusión</strong></p>
+<p>☐ El lenguaje distingue asociación de causalidad.</p>
+<p>☐ Se distingue la significancia estadística de la importancia
+práctica.</p>
+<p>☐ Se discuten las limitaciones y las explicaciones alternativas.</p>
+<p><strong>Ética y reproducibilidad</strong></p>
+<p>☐ Solo se usaron datos anonimizados; ninguna tabla ni figura tiene
+grupos con menos de 5 casos.</p>
+<p>☐ Ninguna celda suprimida puede deducirse de los totales.</p>
+<p>☐ El documento compila desde cero, con semillas fijas, y todas las
+cifras del texto se generan con código.</p>
+<p>☐ Se incluye <code>sessionInfo()</code> al final.</p>
+</div>
+<div id="g.4-vocabulario-recomendado" class="section level2">
+<h2>G.4 Vocabulario recomendado</h2>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Para expresar</th>
+<th>Use</th>
+<th>Evite</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Evidencia contra <span class="math inline">\(H_0\)</span></td>
+<td>«Los datos aportan evidencia de que…»</td>
+<td>«Se demostró que…»</td>
+</tr>
+<tr class="even">
+<td>Ausencia de evidencia</td>
+<td>«No se encontró evidencia suficiente de…»</td>
+<td>«Se comprobó que no hay…»</td>
+</tr>
+<tr class="odd">
+<td>Asociación</td>
+<td>«Se asocia con», «tiende a ser mayor en»</td>
+<td>«Causa», «provoca», «aumenta»</td>
+</tr>
+<tr class="even">
+<td>Incertidumbre</td>
+<td>«Entre 4 y 8 puntos (IC 95 %)»</td>
+<td>«Aproximadamente 6 puntos» sin intervalo</td>
+</tr>
+<tr class="odd">
+<td>Importancia</td>
+<td>«Relevante en la práctica», «de magnitud pequeña»</td>
+<td>«Significativo» para decir «importante»</td>
+</tr>
+<tr class="even">
+<td>Generalización</td>
+<td>«En los cursos y años analizados»</td>
+<td>«En todas las universidades»</td>
+</tr>
+</tbody>
+</table>
+<p><em>Tabla G.2. Vocabulario para comunicar resultados estadísticos con
+precisión.</em></p>
+</div>
+
+<footer class="pie">Inferencia estadística con R · IS-241 Estadística Inferencial · Edición 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = true;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Capítulo 3. Distribuciones muestrales y teorema central del límite</title>
+
+<script src="site_libs/header-attrs-2.25/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.1/jquery-3.6.1.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/font-awesome-6.4.2/css/all.min.css" rel="stylesheet" />
+<link href="site_libs/font-awesome-6.4.2/css/v4-shims.min.css" rel="stylesheet" />
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+<style type="text/css">
+  code {
+    white-space: pre;
+  }
+  .sourceCode {
+    overflow: visible;
+  }
+</style>
+<style type="text/css" data-origin="pandoc">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {  background-color: #f8f8f8; }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ef2929; } /* Alert */
+code span.an { color: #8f5902; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #204a87; } /* Attribute */
+code span.bn { color: #0000cf; } /* BaseN */
+code span.cf { color: #204a87; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4e9a06; } /* Char */
+code span.cn { color: #8f5902; } /* Constant */
+code span.co { color: #8f5902; font-style: italic; } /* Comment */
+code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #8f5902; font-weight: bold; font-style: italic; } /* Documentation */
+code span.dt { color: #204a87; } /* DataType */
+code span.dv { color: #0000cf; } /* DecVal */
+code span.er { color: #a40000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #0000cf; } /* Float */
+code span.fu { color: #204a87; font-weight: bold; } /* Function */
+code span.im { } /* Import */
+code span.in { color: #8f5902; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #204a87; font-weight: bold; } /* Keyword */
+code span.op { color: #ce5c00; font-weight: bold; } /* Operator */
+code span.ot { color: #8f5902; } /* Other */
+code span.pp { color: #8f5902; font-style: italic; } /* Preprocessor */
+code span.sc { color: #ce5c00; font-weight: bold; } /* SpecialChar */
+code span.ss { color: #4e9a06; } /* SpecialString */
+code span.st { color: #4e9a06; } /* String */
+code span.va { color: #000000; } /* Variable */
+code span.vs { color: #4e9a06; } /* VerbatimString */
+code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } /* Warning */
+
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<link rel="stylesheet" href="estilos.css" type="text/css" />
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">Inferencia estadística con R</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Inicio</a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Fundamentos
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap01.html">1. Modelos de probabilidad</a>
+    </li>
+    <li>
+      <a href="cap02.html">2. Muestreo estadístico</a>
+    </li>
+    <li>
+      <a href="cap03.html">3. Distribuciones muestrales y TLC</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Estimación
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap04.html">4. Estimación puntual</a>
+    </li>
+    <li>
+      <a href="cap05.html">5. Intervalos de confianza</a>
+    </li>
+    <li>
+      <a href="cap06.html">6. Dos poblaciones y tamaño de muestra</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Pruebas
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap07.html">7. Lógica de las pruebas de hipótesis</a>
+    </li>
+    <li>
+      <a href="cap08.html">8. Pruebas para una población</a>
+    </li>
+    <li>
+      <a href="cap09.html">9. Dos poblaciones y pruebas A/B</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Más métodos
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap10.html">10. Pruebas χ² y tablas de contingencia</a>
+    </li>
+    <li>
+      <a href="cap11.html">11. Análisis de varianza</a>
+    </li>
+    <li>
+      <a href="cap12.html">12. No paramétricos y remuestreo</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Regresión
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap13.html">13. Regresión lineal simple</a>
+    </li>
+    <li>
+      <a href="cap14.html">14. Regresión múltiple y logística</a>
+    </li>
+    <li>
+      <a href="cap15.html">15. Del análisis al informe</a>
+    </li>
+  </ul>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Recursos
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="datos.html">Datos</a>
+    </li>
+    <li>
+      <a href="funciones.html">Funciones auxiliares</a>
+    </li>
+    <li>
+      <a href="instalar.html">Instalar R y RStudio</a>
+    </li>
+    <li>
+      <a href="tablas.html">Tablas estadísticas</a>
+    </li>
+    <li>
+      <a href="formulario.html">Formulario</a>
+    </li>
+    <li>
+      <a href="glosario.html">Glosario</a>
+    </li>
+    <li>
+      <a href="guia-informes.html">Guía de informes</a>
+    </li>
+  </ul>
+</li>
+<li>
+  <a href="acerca.html">Acerca</a>
+</li>
+<li>
+  <a href="https://github.com/dcastillo024/inferencia-con-r">
+    <span class="fa fa-github"></span>
+     
+  </a>
+</li>
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Capítulo 3. Distribuciones muestrales y
+teorema central del límite</h1>
+
+</div>
+
+
+<div class="aviso">
+<p>Esta página reúne el código R del <strong>capítulo 3</strong> del
+libro, en el mismo orden del texto y con sus salidas reales. La
+explicación de cada ejemplo está en el libro. Para trabajar en su
+computadora, descargue el script <a
+href="scripts/cap03.R"><code>cap03.R</code></a> y lea antes la página <a
+href="datos.html">Datos</a>.</p>
+</div>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>reg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">.p</span>(<span class="st">&quot;data/Record_Unificado_anonimo.csv&quot;</span>), <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>reg<span class="sc">$</span>Curso <span class="ot">&lt;-</span> <span class="fu">toupper</span>(reg<span class="sc">$</span>Curso)</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>carreras <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;TEO&quot;</span>, <span class="st">&quot;EDUC&quot;</span>, <span class="st">&quot;ADMN&quot;</span>, <span class="st">&quot;ENFE&quot;</span>, <span class="st">&quot;PSIC&quot;</span>, <span class="st">&quot;ING&quot;</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>pob <span class="ot">&lt;-</span> <span class="fu">subset</span>(reg, Ano <span class="sc">&gt;=</span> <span class="dv">2015</span> <span class="sc">&amp;</span> EstadoNota <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;Aprobado&quot;</span>, <span class="st">&quot;Reprobado&quot;</span>) <span class="sc">&amp;</span> Nota <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> Codigo_carrera <span class="sc">%in%</span> carreras)</span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>notas <span class="ot">&lt;-</span> pob<span class="sc">$</span>Nota</span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a>N <span class="ot">&lt;-</span> <span class="fu">length</span>(notas); mu <span class="ot">&lt;-</span> <span class="fu">mean</span>(notas); sigma <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((notas <span class="sc">-</span> mu)<span class="sc">^</span><span class="dv">2</span>))</span></code></pre></div>
+<div id="el-estadístico-como-variable-aleatoria" class="section level2">
+<h2>3.1 El estadístico como variable aleatoria</h2>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="fu">replicate</span>(<span class="dv">3</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(notas, <span class="dv">25</span>)))</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt; [1] 86.549 84.332 84.940</span></span></code></pre></div>
+<div id="cada-estadístico-tiene-su-propia-distribución-muestral"
+class="section level3">
+<h3>Cada estadístico tiene su propia distribución muestral</h3>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>medias   <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">5000</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(notas, <span class="dv">25</span>)))</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>medianas <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">5000</span>, <span class="fu">median</span>(<span class="fu">sample</span>(notas, <span class="dv">25</span>)))</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>)); <span class="fu">par_libro</span>()</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="fu">hist</span>(medias, <span class="at">breaks =</span> <span class="dv">40</span>, <span class="at">col =</span> COL[<span class="st">&quot;azul&quot;</span>], <span class="at">border =</span> <span class="st">&quot;white&quot;</span>, <span class="at">main =</span> <span class="st">&quot;Media&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;&quot;</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">78</span>, <span class="dv">96</span>))</span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> <span class="fu">mean</span>(notas), <span class="at">col =</span> COL[<span class="st">&quot;oro&quot;</span>], <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="fu">hist</span>(medianas, <span class="at">breaks =</span> <span class="dv">40</span>, <span class="at">col =</span> COL[<span class="st">&quot;verde&quot;</span>], <span class="at">border =</span> <span class="st">&quot;white&quot;</span>, <span class="at">main =</span> <span class="st">&quot;Mediana&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;&quot;</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">78</span>, <span class="dv">96</span>))</span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> <span class="fu">median</span>(notas), <span class="at">col =</span> COL[<span class="st">&quot;oro&quot;</span>], <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div>
+<div class="figure">
+<img src="cap03_files/figure-html/fig-med-1.png" alt="Figura 3.1. Distribución de 5000 medias y 5000 medianas de muestras de 25 notas. Ambas son estimadores del centro de la población, pero se centran en valores distintos (μ y la mediana poblacional, líneas) y tienen distinta dispersión." width="100%" />
+<p class="caption">
+Figura 3.1. Distribución de 5000 medias y 5000 medianas de muestras de
+25 notas. Ambas son estimadores del centro de la población, pero se
+centran en valores distintos (μ y la mediana poblacional, líneas) y
+tienen distinta dispersión.
+</p>
+</div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">ee_media =</span> <span class="fu">sd</span>(medias), <span class="at">ee_mediana =</span> <span class="fu">sd</span>(medianas)), <span class="dv">3</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="co">#&gt;   ee_media ee_mediana </span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="co">#&gt;      2.662      2.579</span></span></code></pre></div>
+</div>
+</div>
+<div id="distribución-muestral-de-la-media-y-error-estándar"
+class="section level2">
+<h2>3.2 Distribución muestral de la media y error estándar</h2>
+<div id="media-y-varianza-de-barx" class="section level3">
+<h3>Media y varianza de <span
+class="math inline">\(\bar{X}\)</span></h3>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>)); <span class="fu">par_libro</span>()</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="cf">for</span> (n <span class="cf">in</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">16</span>, <span class="dv">64</span>)) {</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">5000</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(notas, n)))</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>  <span class="fu">hist</span>(m, <span class="at">breaks =</span> <span class="dv">40</span>, <span class="at">col =</span> COL[<span class="st">&quot;azul&quot;</span>], <span class="at">border =</span> <span class="st">&quot;white&quot;</span>, <span class="at">main =</span> <span class="fu">paste</span>(<span class="st">&quot;n =&quot;</span>, n),</span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>       <span class="at">xlab =</span> <span class="st">&quot;Media muestral&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;&quot;</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">65</span>, <span class="dv">100</span>))</span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>  <span class="fu">abline</span>(<span class="at">v =</span> <span class="fu">mean</span>(notas), <span class="at">col =</span> COL[<span class="st">&quot;oro&quot;</span>], <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a>}</span></code></pre></div>
+<div class="figure">
+<img src="cap03_files/figure-html/fig-3-1-1.png" alt="Figura 3.2. Distribución de 5000 medias muestrales para n = 4, 16 y 64, extraídas de la población de notas. Todas se centran en μ (línea), y su dispersión se reduce a la mitad cada vez que n se cuadruplica." width="100%" />
+<p class="caption">
+Figura 3.2. Distribución de 5000 medias muestrales para n = 4, 16 y 64,
+extraídas de la población de notas. Todas se centran en μ (línea), y su
+dispersión se reduce a la mitad cada vez que n se cuadruplica.
+</p>
+</div>
+</div>
+</div>
+<div id="la-ley-de-los-grandes-números" class="section level2">
+<h2>3.3 La ley de los grandes números</h2>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="fu">par_libro</span>()</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="fu">plot</span>(<span class="cn">NA</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2000</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">5</span>), <span class="at">log =</span> <span class="st">&quot;x&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;Número de lanzamientos (escala logarítmica)&quot;</span>,</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">&quot;Media acumulada&quot;</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>cols <span class="ot">&lt;-</span> <span class="fu">c</span>(COL[<span class="st">&quot;azul&quot;</span>], COL[<span class="st">&quot;rojo&quot;</span>], COL[<span class="st">&quot;verde&quot;</span>], COL[<span class="st">&quot;oro&quot;</span>])</span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="cf">for</span> (j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>) <span class="fu">lines</span>(<span class="fu">cumsum</span>(<span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="dv">2000</span>, <span class="cn">TRUE</span>)) <span class="sc">/</span> (<span class="dv">1</span><span class="sc">:</span><span class="dv">2000</span>), <span class="at">col =</span> cols[j], <span class="at">lwd =</span> <span class="fl">1.5</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="fl">3.5</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div>
+<div class="figure">
+<img src="cap03_files/figure-html/fig-3-2-1.png" alt="Figura 3.3. Media acumulada en cuatro secuencias de lanzamientos de un dado. Al principio las medias oscilan mucho; a medida que crece el número de lanzamientos, todas se acercan al valor esperado 3,5 (línea discontinua)." width="100%" />
+<p class="caption">
+Figura 3.3. Media acumulada en cuatro secuencias de lanzamientos de un
+dado. Al principio las medias oscilan mucho; a medida que crece el
+número de lanzamientos, todas se acercan al valor esperado 3,5 (línea
+discontinua).
+</p>
+</div>
+</div>
+<div id="el-teorema-central-del-límite" class="section level2">
+<h2>3.4 El teorema central del límite</h2>
+<div id="el-tlc-en-acción" class="section level3">
+<h3>El TLC en acción</h3>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="fl">3.8</span>, <span class="fl">3.5</span>, <span class="dv">2</span>, <span class="fl">0.8</span>), <span class="at">cex.axis =</span> <span class="fl">0.85</span>, <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="cf">for</span> (pobl <span class="cf">in</span> <span class="fu">list</span>(rivers, notas)) {</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>  <span class="fu">hist</span>(pobl, <span class="at">breaks =</span> <span class="dv">30</span>, <span class="at">col =</span> COL[<span class="st">&quot;gris&quot;</span>], <span class="at">border =</span> <span class="st">&quot;white&quot;</span>, <span class="at">main =</span> <span class="st">&quot;Población&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;&quot;</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>  s_p <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((pobl <span class="sc">-</span> <span class="fu">mean</span>(pobl))<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a>  <span class="cf">for</span> (n <span class="cf">in</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">30</span>)) {</span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a>    m <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">5000</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(pobl, n, <span class="at">replace =</span> <span class="cn">TRUE</span>)))</span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a>    <span class="fu">hist</span>(m, <span class="at">breaks =</span> <span class="dv">40</span>, <span class="at">freq =</span> <span class="cn">FALSE</span>, <span class="at">col =</span> COL[<span class="st">&quot;azul&quot;</span>], <span class="at">border =</span> <span class="st">&quot;white&quot;</span>, <span class="at">main =</span> <span class="fu">paste</span>(<span class="st">&quot;Medias, n =&quot;</span>, n), <span class="at">xlab =</span> <span class="st">&quot;&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;&quot;</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a>    <span class="fu">curve</span>(<span class="fu">dnorm</span>(x, <span class="fu">mean</span>(pobl), s_p <span class="sc">/</span> <span class="fu">sqrt</span>(n)), <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">col =</span> COL[<span class="st">&quot;oro&quot;</span>], <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a>  }</span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a>}</span></code></pre></div>
+<div class="figure">
+<img src="cap03_files/figure-html/fig-3-3-1.png" alt="Figura 3.4. El teorema central del límite con dos poblaciones asimétricas. Fila superior: longitudes de 141 ríos de Norteamérica (`rivers`), muy asimétricas a la derecha. Fila inferior: notas del registro, asimétricas a la izquierda. Columnas: la población y las distribuciones de 5000 medias con n = 5 y n = 30. La curva es la normal predicha por el TLC." width="100%" />
+<p class="caption">
+Figura 3.4. El teorema central del límite con dos poblaciones
+asimétricas. Fila superior: longitudes de 141 ríos de Norteamérica
+(<code>rivers</code>), muy asimétricas a la derecha. Fila inferior:
+notas del registro, asimétricas a la izquierda. Columnas: la población y
+las distribuciones de 5000 medias con n = 5 y n = 30. La curva es la
+normal predicha por el TLC.
+</p>
+</div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>suma_dados <span class="ot">&lt;-</span> <span class="cf">function</span>(k) { p <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">/</span><span class="dv">6</span>, <span class="dv">6</span>); d <span class="ot">&lt;-</span> p</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>  <span class="cf">if</span> (k <span class="sc">&gt;</span> <span class="dv">1</span>) <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">2</span><span class="sc">:</span>k) d <span class="ot">&lt;-</span> <span class="fu">convolve</span>(d, <span class="fu">rev</span>(p), <span class="at">type =</span> <span class="st">&quot;open&quot;</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>  <span class="fu">setNames</span>(d, k<span class="sc">:</span>(<span class="dv">6</span> <span class="sc">*</span> k)) }</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">4</span>)); <span class="fu">par_libro</span>()</span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>)) <span class="fu">barplot</span>(<span class="fu">suma_dados</span>(k), <span class="at">col =</span> COL[<span class="st">&quot;azul&quot;</span>], <span class="at">border =</span> <span class="cn">NA</span>, <span class="at">main =</span> <span class="fu">paste</span>(k, <span class="cf">if</span> (k <span class="sc">==</span> <span class="dv">1</span>) <span class="st">&quot;dado&quot;</span> <span class="cf">else</span> <span class="st">&quot;dados&quot;</span>), <span class="at">ylab =</span> <span class="st">&quot;&quot;</span>, <span class="at">cex.names =</span> <span class="fl">0.7</span>)</span></code></pre></div>
+<div class="figure">
+<img src="cap03_files/figure-html/fig-dados-1.png" alt="Figura 3.5. Distribución exacta de la suma de 1, 2, 3 y 5 dados. Una distribución plana se transforma, al sumar, en una campana." width="100%" />
+<p class="caption">
+Figura 3.5. Distribución exacta de la suma de 1, 2, 3 y 5 dados. Una
+distribución plana se transforma, al sumar, en una campana.
+</p>
+</div>
+</div>
+<div id="diagnosticar-la-normalidad-de-las-medias"
+class="section level3">
+<h3>Diagnosticar la normalidad de las medias</h3>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>)); <span class="fu">par_libro</span>()</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a><span class="cf">for</span> (n <span class="cf">in</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">30</span>)) {</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">2000</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(rivers, n, <span class="at">replace =</span> <span class="cn">TRUE</span>)))</span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>  <span class="fu">qqnorm</span>(m, <span class="at">main =</span> <span class="fu">paste</span>(<span class="st">&quot;n =&quot;</span>, n), <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">cex =</span> <span class="fl">0.4</span>, <span class="at">col =</span> COL[<span class="st">&quot;azul&quot;</span>], <span class="at">xlab =</span> <span class="st">&quot;Cuantiles teóricos&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Cuantiles de las medias&quot;</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>  <span class="fu">qqline</span>(m, <span class="at">col =</span> COL[<span class="st">&quot;rojo&quot;</span>], <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a>}</span></code></pre></div>
+<div class="figure">
+<img src="cap03_files/figure-html/fig-qq-medias-1.png" alt="Figura 3.6. Gráficos cuantil-cuantil de 2000 medias de `rivers` con n = 5 y n = 30. Con n = 5 los puntos se curvan en la cola derecha (asimetría); con n = 30 siguen casi perfectamente la recta." width="100%" />
+<p class="caption">
+Figura 3.6. Gráficos cuantil-cuantil de 2000 medias de
+<code>rivers</code> con n = 5 y n = 30. Con n = 5 los puntos se curvan
+en la cola derecha (asimetría); con n = 30 siguen casi perfectamente la
+recta.
+</p>
+</div>
+</div>
+<div id="un-límite-del-teorema" class="section level3">
+<h3>Un límite del teorema</h3>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a><span class="fu">sapply</span>(<span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">1000</span>, <span class="dv">100000</span>), <span class="cf">function</span>(n) <span class="fu">mean</span>(<span class="fu">rcauchy</span>(n)))   <span class="co"># no se estabiliza</span></span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a><span class="co">#&gt; [1] -0.47609  0.10743 -1.13883</span></span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a><span class="fu">sapply</span>(<span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">1000</span>, <span class="dv">100000</span>), <span class="cf">function</span>(n) <span class="fu">mean</span>(<span class="fu">rnorm</span>(n)))     <span class="co"># sí se estabiliza</span></span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a><span class="co">#&gt; [1] -0.079118 -0.042796  0.003510</span></span></code></pre></div>
+</div>
+</div>
+<div id="distribución-muestral-de-la-proporción" class="section level2">
+<h2>3.5 Distribución muestral de la proporción</h2>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">mean</span>(notas <span class="sc">&lt;</span> <span class="dv">70</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>)); <span class="fu">par_libro</span>()</span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="cf">for</span> (n <span class="cf">in</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">200</span>)) {</span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a>  ph <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">5000</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(notas, n) <span class="sc">&lt;</span> <span class="dv">70</span>))</span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a>  st <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> n</span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a>  <span class="fu">hist</span>(ph, <span class="at">breaks =</span> <span class="fu">seq</span>(<span class="sc">-</span>st <span class="sc">/</span> <span class="dv">2</span>, <span class="dv">1</span> <span class="sc">+</span> st <span class="sc">/</span> <span class="dv">2</span>, <span class="at">by =</span> st), <span class="at">freq =</span> <span class="cn">FALSE</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.6</span>),</span>
+<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a>       <span class="at">col =</span> COL[<span class="st">&quot;azul&quot;</span>], <span class="at">border =</span> <span class="st">&quot;white&quot;</span>, <span class="at">main =</span> <span class="fu">paste</span>(<span class="st">&quot;n =&quot;</span>, n), <span class="at">xlab =</span> <span class="st">&quot;Proporción muestral&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;&quot;</span>)</span>
+<span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a>  <span class="fu">curve</span>(<span class="fu">dnorm</span>(x, p, <span class="fu">sqrt</span>(p <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p) <span class="sc">/</span> n)), <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">col =</span> COL[<span class="st">&quot;oro&quot;</span>], <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb11-10"><a href="#cb11-10" tabindex="-1"></a>}</span></code></pre></div>
+<div class="figure">
+<img src="cap03_files/figure-html/fig-3-4-1.png" alt="Figura 3.7. Distribución de 5000 proporciones muestrales de notas inferiores a 70, con n = 20 (izquierda) y n = 200 (derecha). Con n = 20 la distribución es discreta y asimétrica; con n = 200 se parece a la normal predicha (curva)." width="100%" />
+<p class="caption">
+Figura 3.7. Distribución de 5000 proporciones muestrales de notas
+inferiores a 70, con n = 20 (izquierda) y n = 200 (derecha). Con n = 20
+la distribución es discreta y asimétrica; con n = 200 se parece a la
+normal predicha (curva).
+</p>
+</div>
+<div id="la-corrección-por-continuidad" class="section level3">
+<h3>La corrección por continuidad</h3>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">150</span>; p <span class="ot">&lt;-</span> <span class="fl">0.155</span>; m <span class="ot">&lt;-</span> n <span class="sc">*</span> p; s <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(n <span class="sc">*</span> p <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p))</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a><span class="fu">c</span>(<span class="at">exacta =</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">pbinom</span>(<span class="dv">29</span>, n, p),</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>  <span class="at">normal_sin_corr =</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="dv">30</span>, m, s),</span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>  <span class="at">normal_con_corr =</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="fl">29.5</span>, m, s))</span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a><span class="co">#&gt;          exacta normal_sin_corr normal_con_corr </span></span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a><span class="co">#&gt;        0.082501        0.063895        0.079260</span></span></code></pre></div>
+</div>
+</div>
+<div id="las-distribuciones-t-χ²-y-f-como-distribuciones-muestrales"
+class="section level2">
+<h2>3.7 Las distribuciones t, χ² y F como distribuciones muestrales</h2>
+<div id="la-distribución-f-el-cociente-de-varianzas"
+class="section level3">
+<h3>La distribución F: el cociente de varianzas</h3>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">8</span>; B <span class="ot">&lt;-</span> <span class="dv">10000</span></span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a>chi <span class="ot">&lt;-</span> <span class="fu">replicate</span>(B, { x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n, <span class="dv">50</span>, <span class="dv">10</span>); (n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">var</span>(x) <span class="sc">/</span> <span class="dv">100</span> })</span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a>tt  <span class="ot">&lt;-</span> <span class="fu">replicate</span>(B, { x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n, <span class="dv">50</span>, <span class="dv">10</span>); (<span class="fu">mean</span>(x) <span class="sc">-</span> <span class="dv">50</span>) <span class="sc">/</span> (<span class="fu">sd</span>(x) <span class="sc">/</span> <span class="fu">sqrt</span>(n)) })</span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a>ff  <span class="ot">&lt;-</span> <span class="fu">replicate</span>(B, <span class="fu">var</span>(<span class="fu">rnorm</span>(<span class="dv">8</span>, <span class="dv">50</span>, <span class="dv">10</span>)) <span class="sc">/</span> <span class="fu">var</span>(<span class="fu">rnorm</span>(<span class="dv">12</span>, <span class="dv">50</span>, <span class="dv">10</span>)))</span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>)); <span class="fu">par_libro</span>()</span>
+<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a><span class="fu">hist</span>(chi, <span class="at">breaks =</span> <span class="dv">50</span>, <span class="at">freq =</span> <span class="cn">FALSE</span>, <span class="at">col =</span> COL[<span class="st">&quot;azul&quot;</span>], <span class="at">border =</span> <span class="st">&quot;white&quot;</span>, <span class="at">main =</span> <span class="st">&quot;(n−1)S²/σ²&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;&quot;</span>)</span>
+<span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a><span class="fu">curve</span>(<span class="fu">dchisq</span>(x, <span class="dv">7</span>), <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">col =</span> COL[<span class="st">&quot;oro&quot;</span>], <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a><span class="fu">hist</span>(tt[<span class="fu">abs</span>(tt) <span class="sc">&lt;</span> <span class="dv">6</span>], <span class="at">breaks =</span> <span class="dv">50</span>, <span class="at">freq =</span> <span class="cn">FALSE</span>, <span class="at">col =</span> COL[<span class="st">&quot;azul&quot;</span>], <span class="at">border =</span> <span class="st">&quot;white&quot;</span>, <span class="at">main =</span> <span class="st">&quot;(X̄−μ)/(S/√n)&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;&quot;</span>)</span>
+<span id="cb13-10"><a href="#cb13-10" tabindex="-1"></a><span class="fu">curve</span>(<span class="fu">dt</span>(x, <span class="dv">7</span>), <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">col =</span> COL[<span class="st">&quot;oro&quot;</span>], <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb13-11"><a href="#cb13-11" tabindex="-1"></a><span class="fu">hist</span>(ff[ff <span class="sc">&lt;</span> <span class="dv">6</span>], <span class="at">breaks =</span> <span class="dv">50</span>, <span class="at">freq =</span> <span class="cn">FALSE</span>, <span class="at">col =</span> COL[<span class="st">&quot;azul&quot;</span>], <span class="at">border =</span> <span class="st">&quot;white&quot;</span>, <span class="at">main =</span> <span class="st">&quot;S₁²/S₂²&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;&quot;</span>)</span>
+<span id="cb13-12"><a href="#cb13-12" tabindex="-1"></a><span class="fu">curve</span>(<span class="fu">df</span>(x, <span class="dv">7</span>, <span class="dv">11</span>), <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">col =</span> COL[<span class="st">&quot;oro&quot;</span>], <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div>
+<div class="figure">
+<img src="cap03_files/figure-html/fig-3-5-1.png" alt="Figura 3.8. Las tres distribuciones como distribuciones muestrales. Se generaron 10 000 muestras de una normal (n = 8; en la F, dos muestras de 8 y 12) y se calculó en cada una el estadístico indicado. Los histogramas coinciden con las densidades teóricas (curvas)." width="100%" />
+<p class="caption">
+Figura 3.8. Las tres distribuciones como distribuciones muestrales. Se
+generaron 10 000 muestras de una normal (n = 8; en la F, dos muestras de
+8 y 12) y se calculó en cada una el estadístico indicado. Los
+histogramas coinciden con las densidades teóricas (curvas).
+</p>
+</div>
+</div>
+</div>
+<div id="desafío-de-integración-en-r" class="section level2">
+<h2>Desafío de integración en R</h2>
+<p><strong>Poner a prueba el teorema central del límite con datos
+reales.</strong> En este desafío usted tratará el registro anonimizado
+como población y comprobará empíricamente qué tan rápido se cumple el
+TLC para variables con distinta forma.</p>
+<p><strong>Parte A. Tres poblaciones.</strong> Del registro (notas con
+estado «Aprobado» o «Reprobado»), construya tres variables
+poblacionales: (1) la nota final de las notas mayores que cero; (2) una
+variable 0/1 que indique reprobación; (3) el número de cursos
+registrados por sección (curso, año, periodo y grupo). Describa la forma
+de cada una con un histograma y su asimetría.</p>
+<p><strong>Parte B. Simulación.</strong> Para cada variable y para <span
+class="math inline">\(n \in \{5, 15, 30, 60, 120\}\)</span>, extraiga
+5000 muestras con reposición y calcule la media. Para cada combinación
+calcule: (a) la desviación estándar de las medias frente a <span
+class="math inline">\(\sigma/\sqrt{n}\)</span>; (b) la proporción de
+medias fuera de <span class="math inline">\(\mu \pm
+1{,}96\,\sigma/\sqrt{n}\)</span>, que debería ser cercana al 5 % si la
+aproximación normal es buena.</p>
+<p><strong>Parte C. Visualización.</strong> Presente los resultados en
+una tabla y en un gráfico que muestre, para cada variable, cómo se
+acerca al 5 % la proporción de medias «extremas» al crecer <span
+class="math inline">\(n\)</span>.</p>
+<p><strong>Parte D. Conclusión.</strong> En 150 a 200 palabras,
+responda: ¿para cuál de las tres variables se cumple más rápido el TLC y
+por qué? ¿Qué tamaño de muestra recomendaría en cada caso para usar con
+confianza los métodos basados en la normal? No incluya tablas ni
+gráficos con grupos de menos de 5 casos.</p>
+<p><strong>Entregable.</strong> Un archivo R Markdown que se ejecute sin
+errores, con el informe en HTML o Word.</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Criterio</th>
+<th>Peso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Construcción correcta y documentada de las tres poblaciones</td>
+<td>20 %</td>
+</tr>
+<tr class="even">
+<td>Simulación correcta y reproducible, con los dos indicadores</td>
+<td>30 %</td>
+</tr>
+<tr class="odd">
+<td>Tabla y gráfico claros</td>
+<td>20 %</td>
+</tr>
+<tr class="even">
+<td>Conclusión fundamentada que relacione forma de la población y tamaño
+de muestra</td>
+<td>30 %</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<footer class="pie">Inferencia estadística con R · IS-241 Estadística Inferencial · Edición 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = true;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

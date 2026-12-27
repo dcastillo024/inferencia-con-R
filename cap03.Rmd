@@ -1,0 +1,224 @@
+---
+title: "Capítulo 3. Distribuciones muestrales y teorema central del límite"
+---
+
+```{r config-sitio, include=FALSE}
+source("_setup.R")
+knitr::opts_chunk$set(dpi = 144, out.width = "100%")
+```
+
+::: {.aviso}
+Esta página reúne el código R del **capítulo 3** del libro, en el mismo orden del texto y con sus salidas reales.
+La explicación de cada ejemplo está en el libro. Para trabajar en su computadora, descargue el script
+[`cap03.R`](scripts/cap03.R) y lea antes la página [Datos](datos.html).
+:::
+
+```{r cap03-setup, results='hide'}
+set.seed(2026)
+reg <- read.csv(.p("data/Record_Unificado_anonimo.csv"), encoding = "UTF-8")
+reg$Curso <- toupper(reg$Curso)
+carreras <- c("TEO", "EDUC", "ADMN", "ENFE", "PSIC", "ING")
+pob <- subset(reg, Ano >= 2015 & EstadoNota %in% c("Aprobado", "Reprobado") & Nota > 0 & Codigo_carrera %in% carreras)
+notas <- pob$Nota
+N <- length(notas); mu <- mean(notas); sigma <- sqrt(mean((notas - mu)^2))
+```
+
+## 3.1 El estadístico como variable aleatoria
+
+```{r tres-muestras}
+set.seed(2026)
+replicate(3, mean(sample(notas, 25)))
+```
+
+### Cada estadístico tiene su propia distribución muestral
+
+```{r fig-med, fig.cap="Figura 3.1. Distribución de 5000 medias y 5000 medianas de muestras de 25 notas. Ambas son estimadores del centro de la población, pero se centran en valores distintos (μ y la mediana poblacional, líneas) y tienen distinta dispersión.", fig.height=3.3}
+set.seed(2026)
+medias   <- replicate(5000, mean(sample(notas, 25)))
+medianas <- replicate(5000, median(sample(notas, 25)))
+par(mfrow = c(1, 2)); par_libro()
+hist(medias, breaks = 40, col = COL["azul"], border = "white", main = "Media", xlab = "", ylab = "", xlim = c(78, 96))
+abline(v = mean(notas), col = COL["oro"], lwd = 2)
+hist(medianas, breaks = 40, col = COL["verde"], border = "white", main = "Mediana", xlab = "", ylab = "", xlim = c(78, 96))
+abline(v = median(notas), col = COL["oro"], lwd = 2)
+round(c(ee_media = sd(medias), ee_mediana = sd(medianas)), 3)
+```
+
+```{r med-calc, include=FALSE}
+set.seed(2026)
+m1 <- replicate(5000, mean(sample(notas, 25))); m2 <- replicate(5000, median(sample(notas, 25)))
+```
+
+## 3.2 Distribución muestral de la media y error estándar
+
+### Media y varianza de $\bar{X}$
+
+```{r ee-sim, include=FALSE}
+set.seed(2026)
+ns <- c(4, 16, 64)
+sims <- lapply(ns, function(n) replicate(5000, mean(sample(notas, n))))
+ee_sim <- sapply(sims, sd); ee_teo <- sigma / sqrt(ns)
+```
+
+```{r fig-3-1, fig.cap="Figura 3.2. Distribución de 5000 medias muestrales para n = 4, 16 y 64, extraídas de la población de notas. Todas se centran en μ (línea), y su dispersión se reduce a la mitad cada vez que n se cuadruplica.", fig.height=3.4}
+set.seed(2026)
+par(mfrow = c(1, 3)); par_libro()
+for (n in c(4, 16, 64)) {
+  m <- replicate(5000, mean(sample(notas, n)))
+  hist(m, breaks = 40, col = COL["azul"], border = "white", main = paste("n =", n),
+       xlab = "Media muestral", ylab = "", xlim = c(65, 100))
+  abline(v = mean(notas), col = COL["oro"], lwd = 2)
+}
+```
+
+## 3.3 La ley de los grandes números
+
+```{r fig-3-2, fig.cap="Figura 3.3. Media acumulada en cuatro secuencias de lanzamientos de un dado. Al principio las medias oscilan mucho; a medida que crece el número de lanzamientos, todas se acercan al valor esperado 3,5 (línea discontinua).", fig.height=3.6}
+set.seed(2026)
+par_libro()
+plot(NA, xlim = c(1, 2000), ylim = c(2, 5), log = "x", xlab = "Número de lanzamientos (escala logarítmica)",
+     ylab = "Media acumulada")
+cols <- c(COL["azul"], COL["rojo"], COL["verde"], COL["oro"])
+for (j in 1:4) lines(cumsum(sample(1:6, 2000, TRUE)) / (1:2000), col = cols[j], lwd = 1.5)
+abline(h = 3.5, lty = 2, lwd = 2)
+```
+
+## 3.4 El teorema central del límite
+
+### El TLC en acción
+
+```{r fig-3-3, fig.cap="Figura 3.4. El teorema central del límite con dos poblaciones asimétricas. Fila superior: longitudes de 141 ríos de Norteamérica (`rivers`), muy asimétricas a la derecha. Fila inferior: notas del registro, asimétricas a la izquierda. Columnas: la población y las distribuciones de 5000 medias con n = 5 y n = 30. La curva es la normal predicha por el TLC.", fig.height=5.2}
+set.seed(2026)
+par(mfrow = c(2, 3), mar = c(3.8, 3.5, 2, 0.8), cex.axis = 0.85, las = 1)
+for (pobl in list(rivers, notas)) {
+  hist(pobl, breaks = 30, col = COL["gris"], border = "white", main = "Población", xlab = "", ylab = "")
+  s_p <- sqrt(mean((pobl - mean(pobl))^2))
+  for (n in c(5, 30)) {
+    m <- replicate(5000, mean(sample(pobl, n, replace = TRUE)))
+    hist(m, breaks = 40, freq = FALSE, col = COL["azul"], border = "white", main = paste("Medias, n =", n), xlab = "", ylab = "")
+    curve(dnorm(x, mean(pobl), s_p / sqrt(n)), add = TRUE, col = COL["oro"], lwd = 2)
+  }
+}
+```
+
+```{r fig-dados, fig.cap="Figura 3.5. Distribución exacta de la suma de 1, 2, 3 y 5 dados. Una distribución plana se transforma, al sumar, en una campana.", fig.height=3}
+suma_dados <- function(k) { p <- rep(1/6, 6); d <- p
+  if (k > 1) for (i in 2:k) d <- convolve(d, rev(p), type = "open")
+  setNames(d, k:(6 * k)) }
+par(mfrow = c(1, 4)); par_libro()
+for (k in c(1, 2, 3, 5)) barplot(suma_dados(k), col = COL["azul"], border = NA, main = paste(k, if (k == 1) "dado" else "dados"), ylab = "", cex.names = 0.7)
+```
+
+### Diagnosticar la normalidad de las medias
+
+```{r fig-qq-medias, fig.cap="Figura 3.6. Gráficos cuantil-cuantil de 2000 medias de `rivers` con n = 5 y n = 30. Con n = 5 los puntos se curvan en la cola derecha (asimetría); con n = 30 siguen casi perfectamente la recta.", fig.height=3.3}
+set.seed(2026)
+par(mfrow = c(1, 2)); par_libro()
+for (n in c(5, 30)) {
+  m <- replicate(2000, mean(sample(rivers, n, replace = TRUE)))
+  qqnorm(m, main = paste("n =", n), pch = 16, cex = 0.4, col = COL["azul"], xlab = "Cuantiles teóricos", ylab = "Cuantiles de las medias")
+  qqline(m, col = COL["rojo"], lwd = 2)
+}
+```
+
+```{r ej-suma-tlc, include=FALSE}
+mu_t <- 400 * 2.5; sd_t <- 4 * sqrt(400); p_1100 <- 1 - pnorm(1100, mu_t, sd_t); q999 <- qnorm(0.999, mu_t, sd_t)
+```
+
+### Un límite del teorema
+
+```{r cauchy}
+set.seed(2026)
+sapply(c(10, 1000, 100000), function(n) mean(rcauchy(n)))   # no se estabiliza
+sapply(c(10, 1000, 100000), function(n) mean(rnorm(n)))     # sí se estabiliza
+```
+
+```{r ej-3-2, include=FALSE}
+ee32 <- 40 / sqrt(36); z32 <- (215 - 200) / ee32; p32 <- 1 - pnorm(z32)
+```
+
+## 3.5 Distribución muestral de la proporción
+
+```{r prop-calc, include=FALSE}
+p70 <- mean(notas < 70)
+set.seed(2026)
+ph20 <- replicate(5000, mean(sample(notas, 20) < 70))
+ph200 <- replicate(5000, mean(sample(notas, 200) < 70))
+```
+
+```{r fig-3-4, fig.cap="Figura 3.7. Distribución de 5000 proporciones muestrales de notas inferiores a 70, con n = 20 (izquierda) y n = 200 (derecha). Con n = 20 la distribución es discreta y asimétrica; con n = 200 se parece a la normal predicha (curva).", fig.height=3.3}
+p <- mean(notas < 70)
+set.seed(2026)
+par(mfrow = c(1, 2)); par_libro()
+for (n in c(20, 200)) {
+  ph <- replicate(5000, mean(sample(notas, n) < 70))
+  st <- 1 / n
+  hist(ph, breaks = seq(-st / 2, 1 + st / 2, by = st), freq = FALSE, xlim = c(0, 0.6),
+       col = COL["azul"], border = "white", main = paste("n =", n), xlab = "Proporción muestral", ylab = "")
+  curve(dnorm(x, p, sqrt(p * (1 - p) / n)), add = TRUE, col = COL["oro"], lwd = 2)
+}
+```
+
+```{r ej-3-3, include=FALSE}
+ee33 <- sqrt(0.155 * 0.845 / 150); p33 <- 1 - pnorm((0.20 - 0.155) / ee33)
+p33b <- 1 - pbinom(29, 150, 0.155)
+```
+
+### La corrección por continuidad
+
+```{r continuidad}
+n <- 150; p <- 0.155; m <- n * p; s <- sqrt(n * p * (1 - p))
+c(exacta = 1 - pbinom(29, n, p),
+  normal_sin_corr = 1 - pnorm(30, m, s),
+  normal_con_corr = 1 - pnorm(29.5, m, s))
+```
+
+```{r fpc, include=FALSE}
+Nr <- length(rivers); sr <- sqrt(mean((rivers - mean(rivers))^2))
+set.seed(2026)
+fpc_res <- t(sapply(c(10, 50, 100), function(n) {
+  sim <- sd(replicate(5000, mean(sample(rivers, n))))
+  c(n = n, frac = n / Nr, sin = sr / sqrt(n), con = sr / sqrt(n) * sqrt((Nr - n) / (Nr - 1)), sim = sim)
+}))
+```
+
+## 3.7 Las distribuciones t, χ² y F como distribuciones muestrales
+
+### La distribución F: el cociente de varianzas
+
+```{r fig-3-5, fig.cap="Figura 3.8. Las tres distribuciones como distribuciones muestrales. Se generaron 10 000 muestras de una normal (n = 8; en la F, dos muestras de 8 y 12) y se calculó en cada una el estadístico indicado. Los histogramas coinciden con las densidades teóricas (curvas).", fig.height=3.4}
+set.seed(2026)
+n <- 8; B <- 10000
+chi <- replicate(B, { x <- rnorm(n, 50, 10); (n - 1) * var(x) / 100 })
+tt  <- replicate(B, { x <- rnorm(n, 50, 10); (mean(x) - 50) / (sd(x) / sqrt(n)) })
+ff  <- replicate(B, var(rnorm(8, 50, 10)) / var(rnorm(12, 50, 10)))
+par(mfrow = c(1, 3)); par_libro()
+hist(chi, breaks = 50, freq = FALSE, col = COL["azul"], border = "white", main = "(n−1)S²/σ²", xlab = "", ylab = "")
+curve(dchisq(x, 7), add = TRUE, col = COL["oro"], lwd = 2)
+hist(tt[abs(tt) < 6], breaks = 50, freq = FALSE, col = COL["azul"], border = "white", main = "(X̄−μ)/(S/√n)", xlab = "", ylab = "")
+curve(dt(x, 7), add = TRUE, col = COL["oro"], lwd = 2)
+hist(ff[ff < 6], breaks = 50, freq = FALSE, col = COL["azul"], border = "white", main = "S₁²/S₂²", xlab = "", ylab = "")
+curve(df(x, 7, 11), add = TRUE, col = COL["oro"], lwd = 2)
+```
+
+## Desafío de integración en R
+
+**Poner a prueba el teorema central del límite con datos reales.** En este desafío usted tratará el registro anonimizado como población y comprobará empíricamente qué tan rápido se cumple el TLC para variables con distinta forma.
+
+**Parte A. Tres poblaciones.** Del registro (notas con estado «Aprobado» o «Reprobado»), construya tres variables poblacionales: (1) la nota final de las notas mayores que cero; (2) una variable 0/1 que indique reprobación; (3) el número de cursos registrados por sección (curso, año, periodo y grupo). Describa la forma de cada una con un histograma y su asimetría.
+
+**Parte B. Simulación.** Para cada variable y para $n \in \{5, 15, 30, 60, 120\}$, extraiga 5000 muestras con reposición y calcule la media. Para cada combinación calcule: (a) la desviación estándar de las medias frente a $\sigma/\sqrt{n}$; (b) la proporción de medias fuera de $\mu \pm 1{,}96\,\sigma/\sqrt{n}$, que debería ser cercana al 5 % si la aproximación normal es buena.
+
+**Parte C. Visualización.** Presente los resultados en una tabla y en un gráfico que muestre, para cada variable, cómo se acerca al 5 % la proporción de medias «extremas» al crecer $n$.
+
+**Parte D. Conclusión.** En 150 a 200 palabras, responda: ¿para cuál de las tres variables se cumple más rápido el TLC y por qué? ¿Qué tamaño de muestra recomendaría en cada caso para usar con confianza los métodos basados en la normal? No incluya tablas ni gráficos con grupos de menos de 5 casos.
+
+**Entregable.** Un archivo R Markdown que se ejecute sin errores, con el informe en HTML o Word.
+
+| Criterio | Peso |
+| --- | --- |
+| Construcción correcta y documentada de las tres poblaciones | 20 % |
+| Simulación correcta y reproducible, con los dos indicadores | 30 % |
+| Tabla y gráfico claros | 20 % |
+| Conclusión fundamentada que relacione forma de la población y tamaño de muestra | 30 % |
+

@@ -1,0 +1,52 @@
+---
+title: "Inferencia estadística con R"
+subtitle: "Conocer en parte, decidir con evidencia"
+---
+
+```{r config-sitio, include=FALSE}
+source("_setup.R")
+```
+
+::: {.lead}
+Sitio de código del libro de texto del curso **IS-241 Estadística Inferencial** (edición 2027). Aquí está el código R de los quince capítulos, con sus salidas y gráficos, los enunciados de los desafíos de integración y los recursos de consulta del libro.
+:::
+
+> «Ahora conozco en parte» (1 Corintios 13:12). Toda muestra es una visión parcial de una realidad más amplia; la inferencia estadística enseña a razonar desde esa parte, medir la incertidumbre y decidir con evidencia.
+
+## Cómo usar este sitio
+
+1. **Lea el capítulo en el libro.** La explicación, los ejemplos resueltos, los ejercicios y las preguntas de control están en el libro de Word que se entrega en el curso.
+2. **Abra la página del capítulo.** Allí está todo el código del capítulo, en el mismo orden del texto, con sus salidas reales.
+3. **Ejecute el código en su computadora.** Descargue el script del capítulo (`scripts/capNN.R`) y el archivo de funciones [`R/funciones.R`](R/funciones.R). Si es la primera vez, siga la guía [Instalar R y RStudio](instalar.html).
+4. **Resuelva el desafío.** Al final de cada página está el enunciado del desafío de integración en R, con su rúbrica.
+
+## Capítulos
+
+| Parte | Capítulo | Script |
+| --- | --- | --- |
+| I. Fundamentos de la inferencia | [1. Del dato a la inferencia: modelos de probabilidad](cap01.html) | [cap01.R](scripts/cap01.R) |
+| | [2. Muestreo estadístico](cap02.html) | [cap02.R](scripts/cap02.R) |
+| | [3. Distribuciones muestrales y teorema central del límite](cap03.html) | [cap03.R](scripts/cap03.R) |
+| II. Estimación | [4. Estimación puntual](cap04.html) | [cap04.R](scripts/cap04.R) |
+| | [5. Intervalos de confianza para una población](cap05.html) | [cap05.R](scripts/cap05.R) |
+| | [6. Dos poblaciones y tamaño de muestra](cap06.html) | [cap06.R](scripts/cap06.R) |
+| III. Pruebas de hipótesis | [7. Lógica de las pruebas de hipótesis](cap07.html) | [cap07.R](scripts/cap07.R) |
+| | [8. Pruebas para una población](cap08.html) | [cap08.R](scripts/cap08.R) |
+| | [9. Dos poblaciones, pruebas A/B y tamaño del efecto](cap09.html) | [cap09.R](scripts/cap09.R) |
+| IV. Datos categóricos y varios grupos | [10. Pruebas χ² y tablas de contingencia](cap10.html) | [cap10.R](scripts/cap10.R) |
+| | [11. Análisis de varianza de un factor](cap11.html) | [cap11.R](scripts/cap11.R) |
+| V. Métodos con menos supuestos | [12. Métodos no paramétricos y remuestreo](cap12.html) | [cap12.R](scripts/cap12.R) |
+| VI. Modelos de regresión | [13. Regresión lineal simple y correlación](cap13.html) | [cap13.R](scripts/cap13.R) |
+| | [14. Regresión múltiple y regresión logística](cap14.html) | [cap14.R](scripts/cap14.R) |
+| VII. Integración | [15. Del análisis al informe](cap15.html) | [cap15.R](scripts/cap15.R) |
+
+## Recursos
+
+- [Datos del libro](datos.html): el registro de notas anonimizado, sus variables y las reglas de privacidad.
+- [Funciones auxiliares](funciones.html): las funciones que se programan en el libro, en un solo archivo.
+- [Tablas estadísticas](tablas.html), [Formulario](formulario.html) y [Glosario español-inglés](glosario.html).
+- [Guía de redacción de informes](guia-informes.html), para los desafíos y el proyecto ABP.
+
+## Datos y privacidad
+
+Los ejemplos con datos reales usan un registro de notas al que se le quitó el identificador de cada estudiante. Ese archivo **no se publica** en este sitio: los estudiantes del curso lo obtienen en Moodle. Ninguna tabla ni figura del sitio muestra grupos con menos de cinco casos. Más detalles en [Datos](datos.html).

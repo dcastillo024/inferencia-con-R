@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Capítulo 8. Pruebas para una población</title>
+
+<script src="site_libs/header-attrs-2.25/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.1/jquery-3.6.1.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/font-awesome-6.4.2/css/all.min.css" rel="stylesheet" />
+<link href="site_libs/font-awesome-6.4.2/css/v4-shims.min.css" rel="stylesheet" />
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+<style type="text/css">
+  code {
+    white-space: pre;
+  }
+  .sourceCode {
+    overflow: visible;
+  }
+</style>
+<style type="text/css" data-origin="pandoc">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {  background-color: #f8f8f8; }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ef2929; } /* Alert */
+code span.an { color: #8f5902; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #204a87; } /* Attribute */
+code span.bn { color: #0000cf; } /* BaseN */
+code span.cf { color: #204a87; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4e9a06; } /* Char */
+code span.cn { color: #8f5902; } /* Constant */
+code span.co { color: #8f5902; font-style: italic; } /* Comment */
+code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #8f5902; font-weight: bold; font-style: italic; } /* Documentation */
+code span.dt { color: #204a87; } /* DataType */
+code span.dv { color: #0000cf; } /* DecVal */
+code span.er { color: #a40000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #0000cf; } /* Float */
+code span.fu { color: #204a87; font-weight: bold; } /* Function */
+code span.im { } /* Import */
+code span.in { color: #8f5902; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #204a87; font-weight: bold; } /* Keyword */
+code span.op { color: #ce5c00; font-weight: bold; } /* Operator */
+code span.ot { color: #8f5902; } /* Other */
+code span.pp { color: #8f5902; font-style: italic; } /* Preprocessor */
+code span.sc { color: #ce5c00; font-weight: bold; } /* SpecialChar */
+code span.ss { color: #4e9a06; } /* SpecialString */
+code span.st { color: #4e9a06; } /* String */
+code span.va { color: #000000; } /* Variable */
+code span.vs { color: #4e9a06; } /* VerbatimString */
+code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } /* Warning */
+
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<link rel="stylesheet" href="estilos.css" type="text/css" />
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">Inferencia estadística con R</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Inicio</a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Fundamentos
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap01.html">1. Modelos de probabilidad</a>
+    </li>
+    <li>
+      <a href="cap02.html">2. Muestreo estadístico</a>
+    </li>
+    <li>
+      <a href="cap03.html">3. Distribuciones muestrales y TLC</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Estimación
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap04.html">4. Estimación puntual</a>
+    </li>
+    <li>
+      <a href="cap05.html">5. Intervalos de confianza</a>
+    </li>
+    <li>
+      <a href="cap06.html">6. Dos poblaciones y tamaño de muestra</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Pruebas
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap07.html">7. Lógica de las pruebas de hipótesis</a>
+    </li>
+    <li>
+      <a href="cap08.html">8. Pruebas para una población</a>
+    </li>
+    <li>
+      <a href="cap09.html">9. Dos poblaciones y pruebas A/B</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Más métodos
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap10.html">10. Pruebas χ² y tablas de contingencia</a>
+    </li>
+    <li>
+      <a href="cap11.html">11. Análisis de varianza</a>
+    </li>
+    <li>
+      <a href="cap12.html">12. No paramétricos y remuestreo</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Regresión
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap13.html">13. Regresión lineal simple</a>
+    </li>
+    <li>
+      <a href="cap14.html">14. Regresión múltiple y logística</a>
+    </li>
+    <li>
+      <a href="cap15.html">15. Del análisis al informe</a>
+    </li>
+  </ul>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Recursos
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="datos.html">Datos</a>
+    </li>
+    <li>
+      <a href="funciones.html">Funciones auxiliares</a>
+    </li>
+    <li>
+      <a href="instalar.html">Instalar R y RStudio</a>
+    </li>
+    <li>
+      <a href="tablas.html">Tablas estadísticas</a>
+    </li>
+    <li>
+      <a href="formulario.html">Formulario</a>
+    </li>
+    <li>
+      <a href="glosario.html">Glosario</a>
+    </li>
+    <li>
+      <a href="guia-informes.html">Guía de informes</a>
+    </li>
+  </ul>
+</li>
+<li>
+  <a href="acerca.html">Acerca</a>
+</li>
+<li>
+  <a href="https://github.com/dcastillo024/inferencia-con-r">
+    <span class="fa fa-github"></span>
+     
+  </a>
+</li>
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Capítulo 8. Pruebas para una población</h1>
+
+</div>
+
+
+<div class="aviso">
+<p>Esta página reúne el código R del <strong>capítulo 8</strong> del
+libro, en el mismo orden del texto y con sus salidas reales. La
+explicación de cada ejemplo está en el libro. Para trabajar en su
+computadora, descargue el script <a
+href="scripts/cap08.R"><code>cap08.R</code></a> y lea antes la página <a
+href="datos.html">Datos</a>.</p>
+</div>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>reg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">.p</span>(<span class="st">&quot;data/Record_Unificado_anonimo.csv&quot;</span>), <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>reg<span class="sc">$</span>Curso <span class="ot">&lt;-</span> <span class="fu">toupper</span>(reg<span class="sc">$</span>Curso)</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>reg <span class="ot">&lt;-</span> reg[<span class="sc">!</span><span class="fu">is.na</span>(reg<span class="sc">$</span>Ano) <span class="sc">&amp;</span> reg<span class="sc">$</span>Ano <span class="sc">&lt;=</span> <span class="dv">2026</span>, ]   <span class="co"># se descarta un registro con año inválido (2099)</span></span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>is241 <span class="ot">&lt;-</span> reg[reg<span class="sc">$</span>Curso <span class="sc">==</span> <span class="st">&quot;IS241&quot;</span> <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(reg<span class="sc">$</span>Nota) <span class="sc">&amp;</span> reg<span class="sc">$</span>Nota <span class="sc">&gt;</span> <span class="dv">0</span>, ]</span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>isrec <span class="ot">&lt;-</span> reg[<span class="fu">grepl</span>(<span class="st">&quot;^IS&quot;</span>, reg<span class="sc">$</span>Curso) <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(reg<span class="sc">$</span>Nota) <span class="sc">&amp;</span> reg<span class="sc">$</span>Nota <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> reg<span class="sc">$</span>Ano <span class="sc">&gt;=</span> <span class="dv">2024</span>, ]</span></code></pre></div>
+<div id="prueba-t-para-la-media" class="section level2">
+<h2>8.2 Prueba t para la media</h2>
+<div id="el-estadístico-y-su-distribución" class="section level3">
+<h3>El estadístico y su distribución</h3>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>is241 <span class="ot">&lt;-</span> reg[reg<span class="sc">$</span>Curso <span class="sc">==</span> <span class="st">&quot;IS241&quot;</span> <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(reg<span class="sc">$</span>Nota) <span class="sc">&amp;</span> reg<span class="sc">$</span>Nota <span class="sc">&gt;</span> <span class="dv">0</span>, ]</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="fu">t.test</span>(is241<span class="sc">$</span>Nota, <span class="at">mu =</span> <span class="dv">75</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co">#&gt;  One Sample t-test</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co">#&gt; data:  is241$Nota</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt; t = -1.32, df = 148, p-value = 0.19</span></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co">#&gt; alternative hypothesis: true mean is not equal to 75</span></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co">#&gt; 95 percent confidence interval:</span></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co">#&gt;  70.885 75.813</span></span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co">#&gt; sample estimates:</span></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co">#&gt; mean of x </span></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="co">#&gt;    73.349</span></span></code></pre></div>
+</div>
+<div id="la-prueba-t-paso-a-paso-con-una-muestra-pequeña"
+class="section level3">
+<h3>La prueba t paso a paso con una muestra pequeña</h3>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>comp <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">41.2</span>, <span class="fl">38.7</span>, <span class="fl">44.9</span>, <span class="fl">40.1</span>, <span class="fl">39.5</span>, <span class="fl">43.8</span>, <span class="fl">42.6</span>, <span class="fl">40.9</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="fu">t.test</span>(comp, <span class="at">mu =</span> <span class="dv">45</span>, <span class="at">alternative =</span> <span class="st">&quot;less&quot;</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">#&gt;  One Sample t-test</span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt; data:  comp</span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt; t = -4.66, df = 7, p-value = 0.0012</span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt; alternative hypothesis: true mean is less than 45</span></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="co">#&gt; 95 percent confidence interval:</span></span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a><span class="co">#&gt;    -Inf 42.901</span></span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="co">#&gt; sample estimates:</span></span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a><span class="co">#&gt; mean of x </span></span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a><span class="co">#&gt;    41.462</span></span></code></pre></div>
+</div>
+<div id="supuestos-y-robustez" class="section level3">
+<h3>Supuestos y robustez</h3>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>)); <span class="fu">par_libro</span>()</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="fu">hist</span>(is241<span class="sc">$</span>Nota, <span class="at">breaks =</span> <span class="dv">12</span>, <span class="at">col =</span> COL[<span class="st">&quot;azul&quot;</span>], <span class="at">border =</span> <span class="st">&quot;white&quot;</span>, <span class="at">main =</span> <span class="st">&quot;Histograma&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;Nota&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Frecuencia&quot;</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="fu">qqnorm</span>(is241<span class="sc">$</span>Nota, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">cex =</span> <span class="fl">0.6</span>, <span class="at">col =</span> COL[<span class="st">&quot;azul&quot;</span>], <span class="at">main =</span> <span class="st">&quot;Cuantiles normales&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;Cuantiles teóricos&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Cuantiles muestrales&quot;</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="fu">qqline</span>(is241<span class="sc">$</span>Nota, <span class="at">col =</span> COL[<span class="st">&quot;rojo&quot;</span>], <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div>
+<div class="figure">
+<img src="cap08_files/figure-html/fig-8-1-1.png" alt="Figura 8.1. Notas del curso IS241. Izquierda: histograma; la distribución tiene una cola hacia las notas bajas. Derecha: gráfico de cuantiles normales; los puntos se apartan de la recta en el extremo inferior. Con más de cien observaciones, esta asimetría moderada no invalida la prueba t." width="100%" />
+<p class="caption">
+Figura 8.1. Notas del curso IS241. Izquierda: histograma; la
+distribución tiene una cola hacia las notas bajas. Derecha: gráfico de
+cuantiles normales; los puntos se apartan de la recta en el extremo
+inferior. Con más de cien observaciones, esta asimetría moderada no
+invalida la prueba t.
+</p>
+</div>
+</div>
+<div id="valores-críticos-de-t-y-de-z" class="section level3">
+<h3>Valores críticos de t y de z</h3>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">par_libro</span>()</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="fu">curve</span>(<span class="fu">dnorm</span>(x), <span class="sc">-</span><span class="fl">4.5</span>, <span class="fl">4.5</span>, <span class="at">lwd =</span> <span class="dv">3</span>, <span class="at">col =</span> COL[<span class="st">&quot;azul&quot;</span>], <span class="at">xlab =</span> <span class="st">&quot;Valor&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Densidad&quot;</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">20</span>)) <span class="fu">curve</span>(<span class="fu">dt</span>(x, k), <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">lwd =</span> <span class="fl">1.5</span>, <span class="at">lty =</span> <span class="fu">match</span>(k, <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">20</span>)) <span class="sc">+</span> <span class="dv">1</span>, <span class="at">col =</span> COL[<span class="st">&quot;oro&quot;</span>])</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">&quot;topright&quot;</span>, <span class="fu">c</span>(<span class="st">&quot;Normal&quot;</span>, <span class="st">&quot;t, 2 gl&quot;</span>, <span class="st">&quot;t, 5 gl&quot;</span>, <span class="st">&quot;t, 20 gl&quot;</span>), <span class="at">lwd =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="fl">1.5</span>, <span class="fl">1.5</span>, <span class="fl">1.5</span>), <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>),</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>       <span class="at">col =</span> <span class="fu">c</span>(COL[<span class="st">&quot;azul&quot;</span>], <span class="fu">rep</span>(COL[<span class="st">&quot;oro&quot;</span>], <span class="dv">3</span>)), <span class="at">bty =</span> <span class="st">&quot;n&quot;</span>)</span></code></pre></div>
+<div class="figure">
+<img src="cap08_files/figure-html/fig-t-norm-1.png" alt="Figura 8.2. Densidad normal estándar (línea gruesa) y densidades t con 2, 5 y 20 grados de libertad. Con pocos grados de libertad, la t tiene más probabilidad en las colas; con 20 ya es casi indistinguible de la normal." width="100%" />
+<p class="caption">
+Figura 8.2. Densidad normal estándar (línea gruesa) y densidades t con
+2, 5 y 20 grados de libertad. Con pocos grados de libertad, la t tiene
+más probabilidad en las colas; con 20 ya es casi indistinguible de la
+normal.
+</p>
+</div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>gl <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">9</span>, <span class="dv">19</span>, <span class="dv">29</span>, <span class="dv">59</span>, <span class="dv">119</span>, <span class="cn">Inf</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>crit <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">gl =</span> gl, <span class="at">t_0.975 =</span> <span class="fu">round</span>(<span class="fu">qt</span>(<span class="fl">0.975</span>, gl), <span class="dv">3</span>), <span class="at">t_0.95 =</span> <span class="fu">round</span>(<span class="fu">qt</span>(<span class="fl">0.95</span>, gl), <span class="dv">3</span>))</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>crit</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co">#&gt;    gl t_0.975 t_0.95</span></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">#&gt; 1   4   2.776  2.132</span></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co">#&gt; 2   9   2.262  1.833</span></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="co">#&gt; 3  19   2.093  1.729</span></span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="co">#&gt; 4  29   2.045  1.699</span></span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="co">#&gt; 5  59   2.001  1.671</span></span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="co">#&gt; 6 119   1.980  1.658</span></span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a><span class="co">#&gt; 7 Inf   1.960  1.645</span></span></code></pre></div>
+</div>
+</div>
+<div id="prueba-para-una-proporción" class="section level2">
+<h2>8.3 Prueba para una proporción</h2>
+<div id="prueba-binomial-exacta" class="section level3">
+<h3>Prueba binomial exacta</h3>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">binom.test</span>(<span class="dv">14</span>, <span class="dv">600</span>, <span class="at">p =</span> <span class="fl">0.01</span>, <span class="at">alternative =</span> <span class="st">&quot;greater&quot;</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="co">#&gt;  Exact binomial test</span></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">#&gt; data:  14 and 600</span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt; number of successes = 14, number of trials = 600, p-value = 0.0034</span></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt; alternative hypothesis: true probability of success is greater than 0.01</span></span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co">#&gt; 95 percent confidence interval:</span></span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="co">#&gt;  0.01416 1.00000</span></span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="co">#&gt; sample estimates:</span></span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="co">#&gt; probability of success </span></span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="co">#&gt;               0.023333</span></span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>k <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">20</span>; pk <span class="ot">&lt;-</span> <span class="fu">dbinom</span>(k, <span class="dv">600</span>, <span class="fl">0.01</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="fu">par_libro</span>()</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="fu">barplot</span>(pk, <span class="at">names.arg =</span> k, <span class="at">col =</span> <span class="fu">ifelse</span>(k <span class="sc">&gt;=</span> <span class="dv">14</span>, COL[<span class="st">&quot;rojo&quot;</span>], COL[<span class="st">&quot;gris&quot;</span>]), <span class="at">border =</span> <span class="cn">NA</span>,</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">&quot;Número de discos que fallan&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Probabilidad bajo H₀&quot;</span>)</span></code></pre></div>
+<div class="figure">
+<img src="cap08_files/figure-html/fig-8-2-1.png" alt="Figura 8.3. Distribución del número de fallas en 600 discos si la tasa real fuera del 1 % (H₀). Las barras rojas forman el valor p: la probabilidad de 14 o más fallas. El valor observado está muy lejos de lo que H₀ predice (unas 6 fallas)." width="100%" />
+<p class="caption">
+Figura 8.3. Distribución del número de fallas en 600 discos si la tasa
+real fuera del 1 % (H₀). Las barras rojas forman el valor p: la
+probabilidad de 14 o más fallas. El valor observado está muy lejos de lo
+que H₀ predice (unas 6 fallas).
+</p>
+</div>
+</div>
+<div id="cuántos-discos-hacían-falta" class="section level3">
+<h3>¿Cuántos discos hacían falta?</h3>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>pot_bin <span class="ot">&lt;-</span> <span class="cf">function</span>(n, <span class="at">p0 =</span> <span class="fl">0.01</span>, <span class="at">p1 =</span> <span class="fl">0.02</span>, <span class="at">a =</span> <span class="fl">0.05</span>) {</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>  c <span class="ot">&lt;-</span> <span class="fu">qbinom</span>(<span class="dv">1</span> <span class="sc">-</span> a, n, p0) <span class="sc">+</span> <span class="dv">1</span>          <span class="co"># menor c con P(X &gt;= c | p0) &lt;= a</span></span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>  <span class="dv">1</span> <span class="sc">-</span> <span class="fu">pbinom</span>(c <span class="sc">-</span> <span class="dv">1</span>, n, p1)</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>}</span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>nn <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">100</span>, <span class="dv">2000</span>, <span class="at">by =</span> <span class="dv">10</span>); pw <span class="ot">&lt;-</span> <span class="fu">sapply</span>(nn, pot_bin)</span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a><span class="fu">par_libro</span>()</span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a><span class="fu">plot</span>(nn, pw, <span class="at">type =</span> <span class="st">&quot;l&quot;</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> COL[<span class="st">&quot;azul&quot;</span>], <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">xlab =</span> <span class="st">&quot;Número de discos&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Potencia&quot;</span>)</span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="fl">0.8</span>, <span class="at">lty =</span> <span class="dv">2</span>); <span class="fu">abline</span>(<span class="at">v =</span> <span class="dv">600</span>, <span class="at">lty =</span> <span class="dv">3</span>, <span class="at">col =</span> COL[<span class="st">&quot;gris&quot;</span>])</span></code></pre></div>
+<div class="figure">
+<img src="cap08_files/figure-html/fig-8-pot-1.png" alt="Figura 8.4. Potencia de la prueba binomial exacta unilateral (α = 0,05) para detectar una tasa de fallas del 2 % cuando H₀ afirma el 1 %, según el número de discos observados. El serrucho se debe a que el número de fallas es discreto." width="100%" />
+<p class="caption">
+Figura 8.4. Potencia de la prueba binomial exacta unilateral (α = 0,05)
+para detectar una tasa de fallas del 2 % cuando H₀ afirma el 1 %, según
+el número de discos observados. El serrucho se debe a que el número de
+fallas es discreto.
+</p>
+</div>
+</div>
+</div>
+<div id="prueba-para-la-varianza" class="section level2">
+<h2>8.4 Prueba para la varianza</h2>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">25</span>; s <span class="ot">&lt;-</span> <span class="fl">8.1</span>; sigma0 <span class="ot">&lt;-</span> <span class="dv">6</span></span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>chi2 <span class="ot">&lt;-</span> (n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> s<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> sigma0<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a><span class="fu">c</span>(<span class="at">estadistico =</span> chi2, <span class="at">valor_p =</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">pchisq</span>(chi2, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">1</span>))</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a><span class="co">#&gt; estadistico     valor_p </span></span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a><span class="co">#&gt;  43.7400000   0.0081784</span></span></code></pre></div>
+</div>
+<div id="pruebas-unilaterales-y-bilaterales" class="section level2">
+<h2>8.5 Pruebas unilaterales y bilaterales</h2>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="fl">0.8</span>, <span class="fl">0.8</span>, <span class="at">by =</span> <span class="fl">0.01</span>); se <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">5</span></span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>bil <span class="ot">&lt;-</span> <span class="fu">pnorm</span>(<span class="sc">-</span><span class="fl">1.96</span> <span class="sc">-</span> d <span class="sc">/</span> se) <span class="sc">+</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="fl">1.96</span> <span class="sc">-</span> d <span class="sc">/</span> se)</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>uni <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="fl">1.645</span> <span class="sc">-</span> d <span class="sc">/</span> se)</span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="fu">par_libro</span>()</span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="fu">plot</span>(d, bil, <span class="at">type =</span> <span class="st">&quot;l&quot;</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> COL[<span class="st">&quot;azul&quot;</span>], <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">xlab =</span> <span class="st">&quot;Efecto real (μ − μ₀)&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Potencia&quot;</span>)</span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="fu">lines</span>(d, uni, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> COL[<span class="st">&quot;oro&quot;</span>]); <span class="fu">abline</span>(<span class="at">h =</span> <span class="fl">0.05</span>, <span class="at">lty =</span> <span class="dv">3</span>)</span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">&quot;top&quot;</span>, <span class="fu">c</span>(<span class="st">&quot;Bilateral&quot;</span>, <span class="st">&quot;Unilateral derecha&quot;</span>), <span class="at">col =</span> <span class="fu">c</span>(COL[<span class="st">&quot;azul&quot;</span>], COL[<span class="st">&quot;oro&quot;</span>]), <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">bty =</span> <span class="st">&quot;n&quot;</span>)</span></code></pre></div>
+<div class="figure">
+<img src="cap08_files/figure-html/fig-8-3-1.png" alt="Figura 8.5. Potencia de una prueba z (n = 25, σ = 1, α = 0,05) según el efecto real. La prueba unilateral derecha (dorado) es más potente que la bilateral (azul) cuando el efecto es positivo, pero su potencia es prácticamente nula cuando el efecto es negativo." width="100%" />
+<p class="caption">
+Figura 8.5. Potencia de una prueba z (n = 25, σ = 1, α = 0,05) según el
+efecto real. La prueba unilateral derecha (dorado) es más potente que la
+bilateral (azul) cuando el efecto es positivo, pero su potencia es
+prácticamente nula cuando el efecto es negativo.
+</p>
+</div>
+</div>
+<div id="un-análisis-completo-y-reproducible" class="section level2">
+<h2>8.8 Un análisis completo y reproducible</h2>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>informe_media <span class="ot">&lt;-</span> <span class="cf">function</span>(x, mu0, <span class="at">alternativa =</span> <span class="st">&quot;two.sided&quot;</span>, <span class="at">etiqueta =</span> <span class="st">&quot;la media&quot;</span>, <span class="at">unidad =</span> <span class="st">&quot;&quot;</span>) {</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>  x <span class="ot">&lt;-</span> x[<span class="sc">!</span><span class="fu">is.na</span>(x)]</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>  tt <span class="ot">&lt;-</span> <span class="fu">t.test</span>(x, <span class="at">mu =</span> mu0, <span class="at">alternative =</span> alternativa)</span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>  rel <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">two.sided =</span> <span class="st">&quot;es distinta de&quot;</span>, <span class="at">greater =</span> <span class="st">&quot;es mayor que&quot;</span>, <span class="at">less =</span> <span class="st">&quot;es menor que&quot;</span>)[alternativa]</span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>  ev <span class="ot">&lt;-</span> <span class="cf">if</span> (tt<span class="sc">$</span>p.value <span class="sc">&lt;</span> <span class="fl">0.05</span>) <span class="st">&quot;Hay evidencia de que&quot;</span> <span class="cf">else</span> <span class="st">&quot;No hay evidencia suficiente de que&quot;</span></span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a>  li <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="fu">is.finite</span>(tt<span class="sc">$</span>conf.int[<span class="dv">1</span>])) <span class="fu">f</span>(tt<span class="sc">$</span>conf.int[<span class="dv">1</span>], <span class="dv">1</span>) <span class="cf">else</span> <span class="st">&quot;-∞&quot;</span></span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a>  ls <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="fu">is.finite</span>(tt<span class="sc">$</span>conf.int[<span class="dv">2</span>])) <span class="fu">f</span>(tt<span class="sc">$</span>conf.int[<span class="dv">2</span>], <span class="dv">1</span>) <span class="cf">else</span> <span class="st">&quot;∞&quot;</span></span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a>  <span class="fu">paste0</span>(ev, <span class="st">&quot; &quot;</span>, etiqueta, <span class="st">&quot; &quot;</span>, rel, <span class="st">&quot; &quot;</span>, <span class="fu">f</span>(mu0, <span class="dv">1</span>), unidad, <span class="st">&quot;. &quot;</span>,</span>
+<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a>         <span class="st">&quot;Estimación: &quot;</span>, <span class="fu">f</span>(<span class="fu">mean</span>(x), <span class="dv">1</span>), unidad, <span class="st">&quot; (n = &quot;</span>, <span class="fu">length</span>(x), <span class="st">&quot;); &quot;</span>,</span>
+<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a>         <span class="st">&quot;IC 95 %: [&quot;</span>, li, <span class="st">&quot;; &quot;</span>, ls, <span class="st">&quot;]; t = &quot;</span>, <span class="fu">f</span>(tt<span class="sc">$</span>statistic, <span class="dv">2</span>), <span class="st">&quot;, gl = &quot;</span>, tt<span class="sc">$</span>parameter,</span>
+<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a>         <span class="st">&quot;, valor p = &quot;</span>, <span class="fu">ifelse</span>(tt<span class="sc">$</span>p.value <span class="sc">&lt;</span> <span class="fl">0.0001</span>, <span class="st">&quot;&lt; 0,0001&quot;</span>, <span class="fu">f</span>(tt<span class="sc">$</span>p.value, <span class="dv">4</span>)), <span class="st">&quot;.&quot;</span>)</span>
+<span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a>}</span>
+<span id="cb12-13"><a href="#cb12-13" tabindex="-1"></a><span class="fu">informe_media</span>(is241<span class="sc">$</span>Nota, <span class="dv">75</span>, <span class="at">etiqueta =</span> <span class="st">&quot;la nota media de IS241&quot;</span>)</span>
+<span id="cb12-14"><a href="#cb12-14" tabindex="-1"></a><span class="co">#&gt; [1] &quot;No hay evidencia suficiente de que la nota media de IS241 es distinta de 75,0. Estimación: 73,3 (n = 149); IC 95 %: [70,9; 75,8]; t = -1,32, gl = 148, valor p = 0,1874.&quot;</span></span>
+<span id="cb12-15"><a href="#cb12-15" tabindex="-1"></a><span class="fu">informe_media</span>(isrec<span class="sc">$</span>Nota, <span class="dv">80</span>, <span class="st">&quot;greater&quot;</span>, <span class="at">etiqueta =</span> <span class="st">&quot;la nota media de los cursos IS desde 2024&quot;</span>)</span>
+<span id="cb12-16"><a href="#cb12-16" tabindex="-1"></a><span class="co">#&gt; [1] &quot;Hay evidencia de que la nota media de los cursos IS desde 2024 es mayor que 80,0. Estimación: 84,4 (n = 1710); IC 95 %: [83,8; ∞]; t = 12,38, gl = 1709, valor p = &lt; 0,0001.&quot;</span></span>
+<span id="cb12-17"><a href="#cb12-17" tabindex="-1"></a><span class="fu">informe_media</span>(comp, <span class="dv">45</span>, <span class="st">&quot;less&quot;</span>, <span class="at">etiqueta =</span> <span class="st">&quot;el tiempo medio de compilación&quot;</span>, <span class="at">unidad =</span> <span class="st">&quot; s&quot;</span>)</span>
+<span id="cb12-18"><a href="#cb12-18" tabindex="-1"></a><span class="co">#&gt; [1] &quot;Hay evidencia de que el tiempo medio de compilación es menor que 45,0 s. Estimación: 41,5 s (n = 8); IC 95 %: [-∞; 42,9]; t = -4,66, gl = 7, valor p = 0,0012.&quot;</span></span></code></pre></div>
+</div>
+<div id="desafío-de-integración-en-r" class="section level2">
+<h2>Desafío de integración en R</h2>
+<p><strong>Verificar una afirmación institucional.</strong> Con
+frecuencia, los documentos institucionales incluyen afirmaciones como
+«la mayoría de nuestros estudiantes aprueba en primera matrícula», «la
+nota media de la carrera supera 80» o «la reprobación en los cursos de
+programación es inferior al 15 %». Su tarea es verificar una de esas
+afirmaciones con los datos del registro.</p>
+<p><strong>Parte A. La afirmación.</strong> Elija una afirmación (puede
+formularla usted o tomar una de las anteriores) que se refiera a una
+media o a una proporción de una población definida con claridad (curso o
+grupo de cursos, período, tipo de nota). Escriba <span
+class="math inline">\(H_0\)</span> y <span
+class="math inline">\(H_1\)</span>, justifique si la prueba es
+unilateral o bilateral y fije α <strong>antes</strong> de calcular
+nada.</p>
+<p><strong>Parte B. Exploración y supuestos.</strong> Filtre los datos,
+describa la muestra (tamaño, media o proporción, desviación estándar),
+grafique la distribución y comente los supuestos de la prueba elegida:
+independencia, forma de la distribución, condiciones para la
+aproximación normal.</p>
+<p><strong>Parte C. La prueba.</strong> Realice la prueba adecuada con
+<code>t.test</code>, <code>prop.test</code> o <code>binom.test</code>.
+Informe el estadístico, el valor p y el intervalo de confianza. Si se
+trata de una proporción, compare la prueba exacta y la aproximada.</p>
+<p><strong>Parte D. Informe.</strong> Redacte un informe de media página
+dirigido a la dirección académica, con los cuatro elementos de una buena
+conclusión (sección 8.6). Incluya una figura. No incluya ningún grupo
+con menos de 5 notas.</p>
+<p><strong>Entregable.</strong> Un archivo R Markdown que se ejecute sin
+errores y genere el informe en Word o HTML.</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Criterio</th>
+<th>Peso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Hipótesis, nivel y tipo de prueba justificados antes del
+análisis</td>
+<td>20 %</td>
+</tr>
+<tr class="even">
+<td>Exploración de los datos y revisión de supuestos</td>
+<td>20 %</td>
+</tr>
+<tr class="odd">
+<td>Prueba correcta e interpretación del estadístico, valor p e
+intervalo</td>
+<td>30 %</td>
+</tr>
+<tr class="even">
+<td>Informe claro, en contexto, con limitaciones</td>
+<td>30 %</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<footer class="pie">Inferencia estadística con R · IS-241 Estadística Inferencial · Edición 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = true;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

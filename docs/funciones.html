@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Funciones auxiliares</title>
+
+<script src="site_libs/header-attrs-2.25/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.1/jquery-3.6.1.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/font-awesome-6.4.2/css/all.min.css" rel="stylesheet" />
+<link href="site_libs/font-awesome-6.4.2/css/v4-shims.min.css" rel="stylesheet" />
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+<style type="text/css">
+  code {
+    white-space: pre;
+  }
+  .sourceCode {
+    overflow: visible;
+  }
+</style>
+<style type="text/css" data-origin="pandoc">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {  background-color: #f8f8f8; }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ef2929; } /* Alert */
+code span.an { color: #8f5902; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #204a87; } /* Attribute */
+code span.bn { color: #0000cf; } /* BaseN */
+code span.cf { color: #204a87; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4e9a06; } /* Char */
+code span.cn { color: #8f5902; } /* Constant */
+code span.co { color: #8f5902; font-style: italic; } /* Comment */
+code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #8f5902; font-weight: bold; font-style: italic; } /* Documentation */
+code span.dt { color: #204a87; } /* DataType */
+code span.dv { color: #0000cf; } /* DecVal */
+code span.er { color: #a40000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #0000cf; } /* Float */
+code span.fu { color: #204a87; font-weight: bold; } /* Function */
+code span.im { } /* Import */
+code span.in { color: #8f5902; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #204a87; font-weight: bold; } /* Keyword */
+code span.op { color: #ce5c00; font-weight: bold; } /* Operator */
+code span.ot { color: #8f5902; } /* Other */
+code span.pp { color: #8f5902; font-style: italic; } /* Preprocessor */
+code span.sc { color: #ce5c00; font-weight: bold; } /* SpecialChar */
+code span.ss { color: #4e9a06; } /* SpecialString */
+code span.st { color: #4e9a06; } /* String */
+code span.va { color: #000000; } /* Variable */
+code span.vs { color: #4e9a06; } /* VerbatimString */
+code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } /* Warning */
+
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<link rel="stylesheet" href="estilos.css" type="text/css" />
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">Inferencia estadística con R</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Inicio</a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Fundamentos
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap01.html">1. Modelos de probabilidad</a>
+    </li>
+    <li>
+      <a href="cap02.html">2. Muestreo estadístico</a>
+    </li>
+    <li>
+      <a href="cap03.html">3. Distribuciones muestrales y TLC</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Estimación
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap04.html">4. Estimación puntual</a>
+    </li>
+    <li>
+      <a href="cap05.html">5. Intervalos de confianza</a>
+    </li>
+    <li>
+      <a href="cap06.html">6. Dos poblaciones y tamaño de muestra</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Pruebas
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap07.html">7. Lógica de las pruebas de hipótesis</a>
+    </li>
+    <li>
+      <a href="cap08.html">8. Pruebas para una población</a>
+    </li>
+    <li>
+      <a href="cap09.html">9. Dos poblaciones y pruebas A/B</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Más métodos
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap10.html">10. Pruebas χ² y tablas de contingencia</a>
+    </li>
+    <li>
+      <a href="cap11.html">11. Análisis de varianza</a>
+    </li>
+    <li>
+      <a href="cap12.html">12. No paramétricos y remuestreo</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Regresión
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap13.html">13. Regresión lineal simple</a>
+    </li>
+    <li>
+      <a href="cap14.html">14. Regresión múltiple y logística</a>
+    </li>
+    <li>
+      <a href="cap15.html">15. Del análisis al informe</a>
+    </li>
+  </ul>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Recursos
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="datos.html">Datos</a>
+    </li>
+    <li>
+      <a href="funciones.html">Funciones auxiliares</a>
+    </li>
+    <li>
+      <a href="instalar.html">Instalar R y RStudio</a>
+    </li>
+    <li>
+      <a href="tablas.html">Tablas estadísticas</a>
+    </li>
+    <li>
+      <a href="formulario.html">Formulario</a>
+    </li>
+    <li>
+      <a href="glosario.html">Glosario</a>
+    </li>
+    <li>
+      <a href="guia-informes.html">Guía de informes</a>
+    </li>
+  </ul>
+</li>
+<li>
+  <a href="acerca.html">Acerca</a>
+</li>
+<li>
+  <a href="https://github.com/dcastillo024/inferencia-con-r">
+    <span class="fa fa-github"></span>
+     
+  </a>
+</li>
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Funciones auxiliares</h1>
+
+</div>
+
+
+<p>Las funciones que se programan a lo largo del libro están reunidas en
+un solo archivo, <a href="R/funciones.R"><code>R/funciones.R</code></a>,
+que se carga con una línea:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;R/funciones.R&quot;</span>)</span></code></pre></div>
+<p>Todas usan solo R base. La tabla indica en qué capítulo se presenta
+cada una.</p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Función</th>
+<th>Para qué sirve</th>
+<th>Capítulo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>f</code>, <code>pc</code>, <code>ic</code>,
+<code>fpv</code></td>
+<td>Escribir números, porcentajes, intervalos y valores p con coma
+decimal</td>
+<td>Todos</td>
+</tr>
+<tr class="even">
+<td><code>leer_registro</code></td>
+<td>Leer y limpiar el registro anonimizado</td>
+<td>Todos</td>
+</tr>
+<tr class="odd">
+<td><code>suprime</code></td>
+<td>Ocultar celdas con menos de 5 casos antes de publicar una tabla</td>
+<td><a href="cap10.html">10</a></td>
+</tr>
+<tr class="even">
+<td><code>ic_wilson</code>, <code>cobertura_sim</code></td>
+<td>Intervalo de Wilson y cobertura simulada de los intervalos para una
+proporción</td>
+<td><a href="cap05.html">5</a></td>
+</tr>
+<tr class="odd">
+<td><code>n_media</code>, <code>n_proporcion</code></td>
+<td>Tamaño de muestra para estimar una media o una proporción</td>
+<td><a href="cap06.html">6</a></td>
+</tr>
+<tr class="even">
+<td><code>informe_media</code></td>
+<td>Redactar el resultado de una prueba t en una frase</td>
+<td><a href="cap08.html">8</a></td>
+</tr>
+<tr class="odd">
+<td><code>d_cohen</code>, <code>v_cramer</code>, <code>eta2</code></td>
+<td>Tamaños del efecto</td>
+<td><a href="cap09.html">9</a>, <a href="cap10.html">10</a>, <a
+href="cap11.html">11</a></td>
+</tr>
+<tr class="even">
+<td><code>perm_test</code>, <code>boot_ic</code></td>
+<td>Prueba de permutación e intervalo bootstrap</td>
+<td><a href="cap12.html">12</a></td>
+</tr>
+<tr class="odd">
+<td><code>vif_manual</code>, <code>cv_recm</code></td>
+<td>Multicolinealidad y validación cruzada</td>
+<td><a href="cap14.html">14</a></td>
+</tr>
+<tr class="even">
+<td><code>auc</code>, <code>matriz_confusion</code></td>
+<td>Evaluar un clasificador</td>
+<td><a href="cap14.html">14</a></td>
+</tr>
+</tbody>
+</table>
+<div id="ejemplos" class="section level2">
+<h2>Ejemplos</h2>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">f</span>(<span class="fl">3.14159</span>); <span class="fu">pc</span>(<span class="fl">0.1554</span>); <span class="fu">ic</span>(<span class="fl">70.9</span>, <span class="fl">75.8</span>, <span class="dv">1</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="co">#&gt; [1] &quot;3,14&quot;</span></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt; [1] &quot;15,5 %&quot;</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co">#&gt; [1] &quot;(70,9; 75,8)&quot;</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="fu">n_media</span>(<span class="at">E =</span> <span class="dv">3</span>, <span class="at">sigma =</span> <span class="dv">15</span>, <span class="at">respuesta =</span> <span class="fl">0.8</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co">#&gt; [1] 121</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="fu">n_proporcion</span>(<span class="at">E =</span> <span class="fl">0.05</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co">#&gt; [1] 385</span></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="fu">cobertura_sim</span>(<span class="at">p =</span> <span class="fl">0.05</span>, <span class="at">n =</span> <span class="dv">30</span>, <span class="at">metodo =</span> <span class="st">&quot;wald&quot;</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co">#&gt; [1] 0.784</span></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="fu">cobertura_sim</span>(<span class="at">p =</span> <span class="fl">0.05</span>, <span class="at">n =</span> <span class="dv">30</span>, <span class="at">metodo =</span> <span class="st">&quot;wilson&quot;</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="co">#&gt; [1] 0.937</span></span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a><span class="fu">d_cohen</span>(ToothGrowth<span class="sc">$</span>len[ToothGrowth<span class="sc">$</span>supp <span class="sc">==</span> <span class="st">&quot;OJ&quot;</span>], ToothGrowth<span class="sc">$</span>len[ToothGrowth<span class="sc">$</span>supp <span class="sc">==</span> <span class="st">&quot;VC&quot;</span>])</span>
+<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a><span class="co">#&gt; [1] 0.49452</span></span>
+<span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a><span class="fu">v_cramer</span>(<span class="fu">apply</span>(HairEyeColor, <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), sum))</span>
+<span id="cb2-17"><a href="#cb2-17" tabindex="-1"></a><span class="co">#&gt; [1] 0.27904</span></span>
+<span id="cb2-18"><a href="#cb2-18" tabindex="-1"></a><span class="fu">informe_media</span>(sleep<span class="sc">$</span>extra[sleep<span class="sc">$</span>group <span class="sc">==</span> <span class="dv">2</span>] <span class="sc">-</span> sleep<span class="sc">$</span>extra[sleep<span class="sc">$</span>group <span class="sc">==</span> <span class="dv">1</span>], <span class="dv">0</span>, <span class="at">etiqueta =</span> <span class="st">&quot;la diferencia media de sueño&quot;</span>, <span class="at">unidad =</span> <span class="st">&quot; h&quot;</span>)</span>
+<span id="cb2-19"><a href="#cb2-19" tabindex="-1"></a><span class="co">#&gt; [1] &quot;Hay evidencia de que la diferencia media de sueño es distinta de 0,0 h. Estimación: 1,6 h (n = 10); IC 95 %: [0,7; 2,5]; t = 4,06, gl = 9, valor p = 0,0028.&quot;</span></span></code></pre></div>
+</div>
+<div id="código-completo" class="section level2">
+<h2>Código completo</h2>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="co"># =============================================================================</span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="co"># Funciones auxiliares del libro</span></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="co"># «Inferencia estadística con R: conocer en parte, decidir con evidencia»</span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co"># IS-241 Estadística Inferencial · Edición 2027</span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co"># Uso:  source(&quot;R/funciones.R&quot;)</span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co"># Todas usan solo R base.</span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co"># =============================================================================</span></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a><span class="co"># --- Estilo de los gráficos del libro ----------------------------------------</span></span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a>COL <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">azul =</span> <span class="st">&quot;#1F3864&quot;</span>, <span class="at">oro =</span> <span class="st">&quot;#B58B2A&quot;</span>, <span class="at">rojo =</span> <span class="st">&quot;#C0392B&quot;</span>, <span class="at">verde =</span> <span class="st">&quot;#2E7D4F&quot;</span>, <span class="at">gris =</span> <span class="st">&quot;#7F7F7F&quot;</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a>par_libro <span class="ot">&lt;-</span> <span class="cf">function</span>() <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="fl">4.2</span>, <span class="fl">4.2</span>, <span class="fl">2.2</span>, <span class="dv">1</span>), <span class="at">cex.axis =</span> <span class="fl">0.9</span>, <span class="at">las =</span> <span class="dv">1</span>, <span class="at">family =</span> <span class="st">&quot;sans&quot;</span>)</span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a>.p <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">normalizePath</span>(x, <span class="at">mustWork =</span> <span class="cn">FALSE</span>)    <span class="co"># rutas relativas a la carpeta del proyecto</span></span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a><span class="co"># --- Formato de números con coma decimal (para informes en español) ----------</span></span>
+<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a>f  <span class="ot">&lt;-</span> <span class="cf">function</span>(x, <span class="at">d =</span> <span class="dv">2</span>) <span class="fu">formatC</span>(<span class="fu">round</span>(x, d), <span class="at">format =</span> <span class="st">&quot;f&quot;</span>, <span class="at">digits =</span> d, <span class="at">decimal.mark =</span> <span class="st">&quot;,&quot;</span>, <span class="at">big.mark =</span> <span class="st">&quot; &quot;</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a>pc <span class="ot">&lt;-</span> <span class="cf">function</span>(x, <span class="at">d =</span> <span class="dv">1</span>) <span class="fu">paste0</span>(<span class="fu">f</span>(<span class="dv">100</span> <span class="sc">*</span> x, d), <span class="st">&quot; %&quot;</span>)                  <span class="co"># porcentaje</span></span>
+<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a>ic <span class="ot">&lt;-</span> <span class="cf">function</span>(a, b, <span class="at">d =</span> <span class="dv">2</span>) <span class="fu">paste0</span>(<span class="st">&quot;(&quot;</span>, <span class="fu">f</span>(a, d), <span class="st">&quot;; &quot;</span>, <span class="fu">f</span>(b, d), <span class="st">&quot;)&quot;</span>)   <span class="co"># intervalo</span></span>
+<span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a>fpv <span class="ot">&lt;-</span> <span class="cf">function</span>(p) <span class="fu">ifelse</span>(p <span class="sc">&lt;</span> <span class="fl">0.0001</span>, <span class="st">&quot;menor que 0,0001&quot;</span>, <span class="fu">f</span>(p, <span class="dv">4</span>))      <span class="co"># valor p</span></span>
+<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a><span class="co"># --- Lectura y limpieza del registro anonimizado (capítulos 1 a 15) ----------</span></span>
+<span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a>leer_registro <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">ruta =</span> <span class="st">&quot;data/Record_Unificado_anonimo.csv&quot;</span>) {</span>
+<span id="cb3-23"><a href="#cb3-23" tabindex="-1"></a>  reg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(ruta, <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
+<span id="cb3-24"><a href="#cb3-24" tabindex="-1"></a>  reg<span class="sc">$</span>Curso <span class="ot">&lt;-</span> <span class="fu">toupper</span>(reg<span class="sc">$</span>Curso)                         <span class="co"># normaliza códigos de curso</span></span>
+<span id="cb3-25"><a href="#cb3-25" tabindex="-1"></a>  reg <span class="ot">&lt;-</span> reg[<span class="sc">!</span><span class="fu">is.na</span>(reg<span class="sc">$</span>Ano) <span class="sc">&amp;</span> reg<span class="sc">$</span>Ano <span class="sc">&lt;=</span> <span class="dv">2026</span>, ]         <span class="co"># descarta un año inválido (2099)</span></span>
+<span id="cb3-26"><a href="#cb3-26" tabindex="-1"></a>  reg<span class="sc">$</span>carrera <span class="ot">&lt;-</span> <span class="fu">sub</span>(<span class="st">&quot;[0-9]+$&quot;</span>, <span class="st">&quot;&quot;</span>, reg<span class="sc">$</span>Codigo_carrera)   <span class="co"># TEOL01 -&gt; TEO</span></span>
+<span id="cb3-27"><a href="#cb3-27" tabindex="-1"></a>  reg</span>
+<span id="cb3-28"><a href="#cb3-28" tabindex="-1"></a>}</span>
+<span id="cb3-29"><a href="#cb3-29" tabindex="-1"></a></span>
+<span id="cb3-30"><a href="#cb3-30" tabindex="-1"></a><span class="co"># Suprime las celdas con menos de &#39;umbral&#39; casos antes de publicar una tabla (cap. 10)</span></span>
+<span id="cb3-31"><a href="#cb3-31" tabindex="-1"></a>suprime <span class="ot">&lt;-</span> <span class="cf">function</span>(tab, <span class="at">umbral =</span> <span class="dv">5</span>) { out <span class="ot">&lt;-</span> tab; out[tab <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> tab <span class="sc">&lt;</span> umbral] <span class="ot">&lt;-</span> <span class="cn">NA</span>; out }</span>
+<span id="cb3-32"><a href="#cb3-32" tabindex="-1"></a></span>
+<span id="cb3-33"><a href="#cb3-33" tabindex="-1"></a><span class="co"># --- Intervalos y cobertura (capítulo 5) -------------------------------------</span></span>
+<span id="cb3-34"><a href="#cb3-34" tabindex="-1"></a>ic_wilson <span class="ot">&lt;-</span> <span class="cf">function</span>(x, n, <span class="at">conf =</span> <span class="fl">0.95</span>) <span class="fu">prop.test</span>(x, n, <span class="at">conf.level =</span> conf, <span class="at">correct =</span> <span class="cn">FALSE</span>)<span class="sc">$</span>conf.int</span>
+<span id="cb3-35"><a href="#cb3-35" tabindex="-1"></a></span>
+<span id="cb3-36"><a href="#cb3-36" tabindex="-1"></a>cobertura_sim <span class="ot">&lt;-</span> <span class="cf">function</span>(p, n, <span class="at">metodo =</span> <span class="fu">c</span>(<span class="st">&quot;wald&quot;</span>, <span class="st">&quot;wilson&quot;</span>), <span class="at">B =</span> <span class="dv">5000</span>) {</span>
+<span id="cb3-37"><a href="#cb3-37" tabindex="-1"></a>  metodo <span class="ot">&lt;-</span> <span class="fu">match.arg</span>(metodo); x <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(B, n, p); ph <span class="ot">&lt;-</span> x <span class="sc">/</span> n; z <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>)</span>
+<span id="cb3-38"><a href="#cb3-38" tabindex="-1"></a>  <span class="cf">if</span> (metodo <span class="sc">==</span> <span class="st">&quot;wald&quot;</span>) { e <span class="ot">&lt;-</span> z <span class="sc">*</span> <span class="fu">sqrt</span>(ph <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> ph) <span class="sc">/</span> n); li <span class="ot">&lt;-</span> ph <span class="sc">-</span> e; ls <span class="ot">&lt;-</span> ph <span class="sc">+</span> e }</span>
+<span id="cb3-39"><a href="#cb3-39" tabindex="-1"></a>  <span class="cf">else</span> { c0 <span class="ot">&lt;-</span> (ph <span class="sc">+</span> z<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> n)) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> z<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> n)</span>
+<span id="cb3-40"><a href="#cb3-40" tabindex="-1"></a>         e <span class="ot">&lt;-</span> z <span class="sc">*</span> <span class="fu">sqrt</span>(ph <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> ph) <span class="sc">/</span> n <span class="sc">+</span> z<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> (<span class="dv">4</span> <span class="sc">*</span> n<span class="sc">^</span><span class="dv">2</span>)) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> z<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> n); li <span class="ot">&lt;-</span> c0 <span class="sc">-</span> e; ls <span class="ot">&lt;-</span> c0 <span class="sc">+</span> e }</span>
+<span id="cb3-41"><a href="#cb3-41" tabindex="-1"></a>  <span class="fu">mean</span>(li <span class="sc">&lt;=</span> p <span class="sc">&amp;</span> p <span class="sc">&lt;=</span> ls)</span>
+<span id="cb3-42"><a href="#cb3-42" tabindex="-1"></a>}</span>
+<span id="cb3-43"><a href="#cb3-43" tabindex="-1"></a></span>
+<span id="cb3-44"><a href="#cb3-44" tabindex="-1"></a><span class="co"># --- Tamaño de muestra (capítulo 6) ------------------------------------------</span></span>
+<span id="cb3-45"><a href="#cb3-45" tabindex="-1"></a>n_media <span class="ot">&lt;-</span> <span class="cf">function</span>(E, sigma, <span class="at">conf =</span> <span class="fl">0.95</span>, <span class="at">N =</span> <span class="cn">Inf</span>, <span class="at">respuesta =</span> <span class="dv">1</span>) {</span>
+<span id="cb3-46"><a href="#cb3-46" tabindex="-1"></a>  z <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(<span class="dv">1</span> <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> conf) <span class="sc">/</span> <span class="dv">2</span>); n0 <span class="ot">&lt;-</span> (z <span class="sc">*</span> sigma <span class="sc">/</span> E)<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb3-47"><a href="#cb3-47" tabindex="-1"></a>  n <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="fu">is.finite</span>(N)) n0 <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> (n0 <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">/</span> N) <span class="cf">else</span> n0</span>
+<span id="cb3-48"><a href="#cb3-48" tabindex="-1"></a>  <span class="fu">ceiling</span>(n <span class="sc">/</span> respuesta)</span>
+<span id="cb3-49"><a href="#cb3-49" tabindex="-1"></a>}</span>
+<span id="cb3-50"><a href="#cb3-50" tabindex="-1"></a>n_proporcion <span class="ot">&lt;-</span> <span class="cf">function</span>(E, <span class="at">p =</span> <span class="fl">0.5</span>, <span class="at">conf =</span> <span class="fl">0.95</span>, <span class="at">N =</span> <span class="cn">Inf</span>, <span class="at">respuesta =</span> <span class="dv">1</span>) {</span>
+<span id="cb3-51"><a href="#cb3-51" tabindex="-1"></a>  z <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(<span class="dv">1</span> <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> conf) <span class="sc">/</span> <span class="dv">2</span>); n0 <span class="ot">&lt;-</span> z<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> p <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p) <span class="sc">/</span> E<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb3-52"><a href="#cb3-52" tabindex="-1"></a>  n <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="fu">is.finite</span>(N)) n0 <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> (n0 <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">/</span> N) <span class="cf">else</span> n0</span>
+<span id="cb3-53"><a href="#cb3-53" tabindex="-1"></a>  <span class="fu">ceiling</span>(n <span class="sc">/</span> respuesta)</span>
+<span id="cb3-54"><a href="#cb3-54" tabindex="-1"></a>}</span>
+<span id="cb3-55"><a href="#cb3-55" tabindex="-1"></a></span>
+<span id="cb3-56"><a href="#cb3-56" tabindex="-1"></a><span class="co"># --- Informe automático de una prueba t (capítulo 8) -------------------------</span></span>
+<span id="cb3-57"><a href="#cb3-57" tabindex="-1"></a>informe_media <span class="ot">&lt;-</span> <span class="cf">function</span>(x, mu0, <span class="at">alternativa =</span> <span class="st">&quot;two.sided&quot;</span>, <span class="at">etiqueta =</span> <span class="st">&quot;la media&quot;</span>, <span class="at">unidad =</span> <span class="st">&quot;&quot;</span>) {</span>
+<span id="cb3-58"><a href="#cb3-58" tabindex="-1"></a>  x <span class="ot">&lt;-</span> x[<span class="sc">!</span><span class="fu">is.na</span>(x)]; tt <span class="ot">&lt;-</span> <span class="fu">t.test</span>(x, <span class="at">mu =</span> mu0, <span class="at">alternative =</span> alternativa)</span>
+<span id="cb3-59"><a href="#cb3-59" tabindex="-1"></a>  rel <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">two.sided =</span> <span class="st">&quot;es distinta de&quot;</span>, <span class="at">greater =</span> <span class="st">&quot;es mayor que&quot;</span>, <span class="at">less =</span> <span class="st">&quot;es menor que&quot;</span>)[alternativa]</span>
+<span id="cb3-60"><a href="#cb3-60" tabindex="-1"></a>  ev <span class="ot">&lt;-</span> <span class="cf">if</span> (tt<span class="sc">$</span>p.value <span class="sc">&lt;</span> <span class="fl">0.05</span>) <span class="st">&quot;Hay evidencia de que&quot;</span> <span class="cf">else</span> <span class="st">&quot;No hay evidencia suficiente de que&quot;</span></span>
+<span id="cb3-61"><a href="#cb3-61" tabindex="-1"></a>  li <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="fu">is.finite</span>(tt<span class="sc">$</span>conf.int[<span class="dv">1</span>])) <span class="fu">f</span>(tt<span class="sc">$</span>conf.int[<span class="dv">1</span>], <span class="dv">1</span>) <span class="cf">else</span> <span class="st">&quot;-∞&quot;</span></span>
+<span id="cb3-62"><a href="#cb3-62" tabindex="-1"></a>  ls <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="fu">is.finite</span>(tt<span class="sc">$</span>conf.int[<span class="dv">2</span>])) <span class="fu">f</span>(tt<span class="sc">$</span>conf.int[<span class="dv">2</span>], <span class="dv">1</span>) <span class="cf">else</span> <span class="st">&quot;∞&quot;</span></span>
+<span id="cb3-63"><a href="#cb3-63" tabindex="-1"></a>  <span class="fu">paste0</span>(ev, <span class="st">&quot; &quot;</span>, etiqueta, <span class="st">&quot; &quot;</span>, rel, <span class="st">&quot; &quot;</span>, <span class="fu">f</span>(mu0, <span class="dv">1</span>), unidad, <span class="st">&quot;. Estimación: &quot;</span>, <span class="fu">f</span>(<span class="fu">mean</span>(x), <span class="dv">1</span>), unidad,</span>
+<span id="cb3-64"><a href="#cb3-64" tabindex="-1"></a>         <span class="st">&quot; (n = &quot;</span>, <span class="fu">length</span>(x), <span class="st">&quot;); IC 95 %: [&quot;</span>, li, <span class="st">&quot;; &quot;</span>, ls, <span class="st">&quot;]; t = &quot;</span>, <span class="fu">f</span>(tt<span class="sc">$</span>statistic, <span class="dv">2</span>),</span>
+<span id="cb3-65"><a href="#cb3-65" tabindex="-1"></a>         <span class="st">&quot;, gl = &quot;</span>, tt<span class="sc">$</span>parameter, <span class="st">&quot;, valor p = &quot;</span>, <span class="fu">fpv</span>(tt<span class="sc">$</span>p.value), <span class="st">&quot;.&quot;</span>)</span>
+<span id="cb3-66"><a href="#cb3-66" tabindex="-1"></a>}</span>
+<span id="cb3-67"><a href="#cb3-67" tabindex="-1"></a></span>
+<span id="cb3-68"><a href="#cb3-68" tabindex="-1"></a><span class="co"># --- Tamaño del efecto (capítulos 9 a 11) ------------------------------------</span></span>
+<span id="cb3-69"><a href="#cb3-69" tabindex="-1"></a>d_cohen <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y) {</span>
+<span id="cb3-70"><a href="#cb3-70" tabindex="-1"></a>  nx <span class="ot">&lt;-</span> <span class="fu">length</span>(x); ny <span class="ot">&lt;-</span> <span class="fu">length</span>(y)</span>
+<span id="cb3-71"><a href="#cb3-71" tabindex="-1"></a>  sp <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(((nx <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">var</span>(x) <span class="sc">+</span> (ny <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">var</span>(y)) <span class="sc">/</span> (nx <span class="sc">+</span> ny <span class="sc">-</span> <span class="dv">2</span>)); (<span class="fu">mean</span>(x) <span class="sc">-</span> <span class="fu">mean</span>(y)) <span class="sc">/</span> sp</span>
+<span id="cb3-72"><a href="#cb3-72" tabindex="-1"></a>}</span>
+<span id="cb3-73"><a href="#cb3-73" tabindex="-1"></a>v_cramer <span class="ot">&lt;-</span> <span class="cf">function</span>(tab) {</span>
+<span id="cb3-74"><a href="#cb3-74" tabindex="-1"></a>  x2 <span class="ot">&lt;-</span> <span class="fu">suppressWarnings</span>(<span class="fu">chisq.test</span>(tab, <span class="at">correct =</span> <span class="cn">FALSE</span>)<span class="sc">$</span>statistic)</span>
+<span id="cb3-75"><a href="#cb3-75" tabindex="-1"></a>  <span class="fu">as.numeric</span>(<span class="fu">sqrt</span>(x2 <span class="sc">/</span> (<span class="fu">sum</span>(tab) <span class="sc">*</span> (<span class="fu">min</span>(<span class="fu">dim</span>(tab)) <span class="sc">-</span> <span class="dv">1</span>))))</span>
+<span id="cb3-76"><a href="#cb3-76" tabindex="-1"></a>}</span>
+<span id="cb3-77"><a href="#cb3-77" tabindex="-1"></a>eta2 <span class="ot">&lt;-</span> <span class="cf">function</span>(modelo) { s <span class="ot">&lt;-</span> <span class="fu">summary</span>(modelo)[[<span class="dv">1</span>]]; s[<span class="dv">1</span>, <span class="st">&quot;Sum Sq&quot;</span>] <span class="sc">/</span> <span class="fu">sum</span>(s[, <span class="st">&quot;Sum Sq&quot;</span>]) }</span>
+<span id="cb3-78"><a href="#cb3-78" tabindex="-1"></a></span>
+<span id="cb3-79"><a href="#cb3-79" tabindex="-1"></a><span class="co"># --- Remuestreo (capítulo 12) ------------------------------------------------</span></span>
+<span id="cb3-80"><a href="#cb3-80" tabindex="-1"></a>perm_test <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y, <span class="at">estad =</span> <span class="cf">function</span>(a, b) <span class="fu">mean</span>(a) <span class="sc">-</span> <span class="fu">mean</span>(b), <span class="at">B =</span> <span class="dv">10000</span>) {</span>
+<span id="cb3-81"><a href="#cb3-81" tabindex="-1"></a>  obs <span class="ot">&lt;-</span> <span class="fu">estad</span>(x, y); z <span class="ot">&lt;-</span> <span class="fu">c</span>(x, y); n1 <span class="ot">&lt;-</span> <span class="fu">length</span>(x)</span>
+<span id="cb3-82"><a href="#cb3-82" tabindex="-1"></a>  sim <span class="ot">&lt;-</span> <span class="fu">replicate</span>(B, { i <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">length</span>(z), n1); <span class="fu">estad</span>(z[i], z[<span class="sc">-</span>i]) })</span>
+<span id="cb3-83"><a href="#cb3-83" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">observado =</span> obs, <span class="at">valor_p =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(sim) <span class="sc">&gt;=</span> <span class="fu">abs</span>(obs)), <span class="at">sim =</span> sim)</span>
+<span id="cb3-84"><a href="#cb3-84" tabindex="-1"></a>}</span>
+<span id="cb3-85"><a href="#cb3-85" tabindex="-1"></a>boot_ic <span class="ot">&lt;-</span> <span class="cf">function</span>(x, <span class="at">y =</span> <span class="cn">NULL</span>, <span class="at">estad =</span> <span class="cf">function</span>(a, b) <span class="fu">mean</span>(a) <span class="sc">-</span> <span class="fu">mean</span>(b), <span class="at">B =</span> <span class="dv">10000</span>, <span class="at">conf =</span> <span class="fl">0.95</span>) {</span>
+<span id="cb3-86"><a href="#cb3-86" tabindex="-1"></a>  b <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="fu">is.null</span>(y)) <span class="fu">replicate</span>(B, <span class="fu">estad</span>(<span class="fu">sample</span>(x, <span class="at">replace =</span> <span class="cn">TRUE</span>)))</span>
+<span id="cb3-87"><a href="#cb3-87" tabindex="-1"></a>       <span class="cf">else</span> <span class="fu">replicate</span>(B, <span class="fu">estad</span>(<span class="fu">sample</span>(x, <span class="at">replace =</span> <span class="cn">TRUE</span>), <span class="fu">sample</span>(y, <span class="at">replace =</span> <span class="cn">TRUE</span>)))</span>
+<span id="cb3-88"><a href="#cb3-88" tabindex="-1"></a>  <span class="fu">quantile</span>(b, <span class="fu">c</span>((<span class="dv">1</span> <span class="sc">-</span> conf) <span class="sc">/</span> <span class="dv">2</span>, <span class="dv">1</span> <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> conf) <span class="sc">/</span> <span class="dv">2</span>))</span>
+<span id="cb3-89"><a href="#cb3-89" tabindex="-1"></a>}</span>
+<span id="cb3-90"><a href="#cb3-90" tabindex="-1"></a></span>
+<span id="cb3-91"><a href="#cb3-91" tabindex="-1"></a><span class="co"># --- Regresión (capítulos 13 y 14) -------------------------------------------</span></span>
+<span id="cb3-92"><a href="#cb3-92" tabindex="-1"></a>vif_manual <span class="ot">&lt;-</span> <span class="cf">function</span>(datos) <span class="fu">sapply</span>(<span class="fu">names</span>(datos), <span class="cf">function</span>(v)</span>
+<span id="cb3-93"><a href="#cb3-93" tabindex="-1"></a>  <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">summary</span>(<span class="fu">lm</span>(datos[[v]] <span class="sc">~</span> ., <span class="at">data =</span> datos[<span class="fu">setdiff</span>(<span class="fu">names</span>(datos), v)]))<span class="sc">$</span>r.squared))</span>
+<span id="cb3-94"><a href="#cb3-94" tabindex="-1"></a></span>
+<span id="cb3-95"><a href="#cb3-95" tabindex="-1"></a>cv_recm <span class="ot">&lt;-</span> <span class="cf">function</span>(formula, datos, <span class="at">k =</span> <span class="dv">10</span>, <span class="at">semilla =</span> <span class="dv">2026</span>) {</span>
+<span id="cb3-96"><a href="#cb3-96" tabindex="-1"></a>  <span class="fu">set.seed</span>(semilla); grupo <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span>k, <span class="at">length.out =</span> <span class="fu">nrow</span>(datos)))</span>
+<span id="cb3-97"><a href="#cb3-97" tabindex="-1"></a>  err <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span>k, <span class="cf">function</span>(g) {</span>
+<span id="cb3-98"><a href="#cb3-98" tabindex="-1"></a>    m <span class="ot">&lt;-</span> <span class="fu">lm</span>(formula, <span class="at">data =</span> datos[grupo <span class="sc">!=</span> g, ]); y <span class="ot">&lt;-</span> datos[grupo <span class="sc">==</span> g, <span class="fu">all.vars</span>(formula)[<span class="dv">1</span>]]</span>
+<span id="cb3-99"><a href="#cb3-99" tabindex="-1"></a>    <span class="fu">mean</span>((y <span class="sc">-</span> <span class="fu">predict</span>(m, datos[grupo <span class="sc">==</span> g, ]))<span class="sc">^</span><span class="dv">2</span>) })</span>
+<span id="cb3-100"><a href="#cb3-100" tabindex="-1"></a>  <span class="fu">sqrt</span>(<span class="fu">mean</span>(err))</span>
+<span id="cb3-101"><a href="#cb3-101" tabindex="-1"></a>}</span>
+<span id="cb3-102"><a href="#cb3-102" tabindex="-1"></a>auc <span class="ot">&lt;-</span> <span class="cf">function</span>(p, real) <span class="fu">mean</span>(<span class="fu">outer</span>(p[real <span class="sc">==</span> <span class="dv">1</span>], p[real <span class="sc">==</span> <span class="dv">0</span>], <span class="st">&quot;&gt;&quot;</span>) <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">outer</span>(p[real <span class="sc">==</span> <span class="dv">1</span>], p[real <span class="sc">==</span> <span class="dv">0</span>], <span class="st">&quot;==&quot;</span>))</span>
+<span id="cb3-103"><a href="#cb3-103" tabindex="-1"></a>matriz_confusion <span class="ot">&lt;-</span> <span class="cf">function</span>(p, real, <span class="at">umbral =</span> <span class="fl">0.5</span>) {</span>
+<span id="cb3-104"><a href="#cb3-104" tabindex="-1"></a>  pred <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(p <span class="sc">&gt;=</span> umbral)</span>
+<span id="cb3-105"><a href="#cb3-105" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">VP =</span> <span class="fu">sum</span>(pred <span class="sc">==</span> <span class="dv">1</span> <span class="sc">&amp;</span> real <span class="sc">==</span> <span class="dv">1</span>), <span class="at">FP =</span> <span class="fu">sum</span>(pred <span class="sc">==</span> <span class="dv">1</span> <span class="sc">&amp;</span> real <span class="sc">==</span> <span class="dv">0</span>), <span class="at">FN =</span> <span class="fu">sum</span>(pred <span class="sc">==</span> <span class="dv">0</span> <span class="sc">&amp;</span> real <span class="sc">==</span> <span class="dv">1</span>), <span class="at">VN =</span> <span class="fu">sum</span>(pred <span class="sc">==</span> <span class="dv">0</span> <span class="sc">&amp;</span> real <span class="sc">==</span> <span class="dv">0</span>))</span>
+<span id="cb3-106"><a href="#cb3-106" tabindex="-1"></a>  <span class="fu">c</span>(m, <span class="at">exactitud =</span> <span class="fu">unname</span>((m[<span class="st">&quot;VP&quot;</span>] <span class="sc">+</span> m[<span class="st">&quot;VN&quot;</span>]) <span class="sc">/</span> <span class="fu">sum</span>(m)), <span class="at">sensibilidad =</span> <span class="fu">unname</span>(m[<span class="st">&quot;VP&quot;</span>] <span class="sc">/</span> (m[<span class="st">&quot;VP&quot;</span>] <span class="sc">+</span> m[<span class="st">&quot;FN&quot;</span>])),</span>
+<span id="cb3-107"><a href="#cb3-107" tabindex="-1"></a>    <span class="at">especificidad =</span> <span class="fu">unname</span>(m[<span class="st">&quot;VN&quot;</span>] <span class="sc">/</span> (m[<span class="st">&quot;VN&quot;</span>] <span class="sc">+</span> m[<span class="st">&quot;FP&quot;</span>])))</span>
+<span id="cb3-108"><a href="#cb3-108" tabindex="-1"></a>}</span></code></pre></div>
+</div>
+
+<footer class="pie">Inferencia estadística con R · IS-241 Estadística Inferencial · Edición 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = true;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

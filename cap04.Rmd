@@ -1,0 +1,222 @@
+---
+title: "Capítulo 4. Estimación puntual"
+---
+
+```{r config-sitio, include=FALSE}
+source("_setup.R")
+knitr::opts_chunk$set(dpi = 144, out.width = "100%")
+```
+
+::: {.aviso}
+Esta página reúne el código R del **capítulo 4** del libro, en el mismo orden del texto y con sus salidas reales.
+La explicación de cada ejemplo está en el libro. Para trabajar en su computadora, descargue el script
+[`cap04.R`](scripts/cap04.R) y lea antes la página [Datos](datos.html).
+:::
+
+```{r cap04-setup, results='hide'}
+set.seed(2026)
+reg <- read.csv(.p("data/Record_Unificado_anonimo.csv"), encoding = "UTF-8")
+reg$Curso <- toupper(reg$Curso)
+is <- subset(reg, grepl("^IS", Curso))
+notas241 <- subset(reg, Curso == "IS241" & EstadoNota %in% c("Aprobado", "Reprobado"))
+```
+
+## 4.1 Estimador y estimación
+
+```{r cuatro-estimadores}
+x <- c(12.1, 11.8, 12.4, 12.0, 11.9, 12.3, 25.0, 12.2)   # un tiempo anómalo: 25,0
+c(media = mean(x), mediana = median(x), recortada = mean(x, trim = 0.125),
+  medio_rango = (min(x) + max(x)) / 2)
+```
+
+## 4.2 Sesgo, varianza y error cuadrático medio
+
+### Error cuadrático medio
+
+```{r fig-4-1, fig.cap="Figura 4.1. Sesgo y varianza como tiros al blanco. Cada punto es una estimación con una muestra distinta; el centro del blanco es el parámetro. Arriba a la izquierda: insesgado y preciso. Arriba a la derecha: insesgado e impreciso. Abajo a la izquierda: sesgado y preciso. Abajo a la derecha: sesgado e impreciso.", fig.height=5}
+set.seed(2026)
+blanco <- function(sesgo, de, titulo) {
+  plot(NA, xlim = c(-3, 3), ylim = c(-3, 3), asp = 1, axes = FALSE, xlab = "", ylab = "", main = titulo, cex.main = 0.9)
+  for (r in c(2.8, 2, 1.2, 0.4)) symbols(0, 0, circles = r, inches = FALSE, add = TRUE, fg = COL["gris"])
+  points(rnorm(25, sesgo, de), rnorm(25, sesgo, de), pch = 16, col = COL["azul"])
+  points(0, 0, pch = 3, col = COL["rojo"], cex = 2, lwd = 2)
+}
+par(mfrow = c(2, 2), mar = c(0.5, 0.5, 2, 0.5))
+blanco(0, 0.3, "Sin sesgo, poca varianza"); blanco(0, 1.1, "Sin sesgo, mucha varianza")
+blanco(1.4, 0.3, "Con sesgo, poca varianza");  blanco(1.4, 1.1, "Con sesgo, mucha varianza")
+```
+
+```{r ej-4-1, include=FALSE}
+set.seed(2026)
+pob_n <- rnorm(1e5); B <- 5000; n <- 15
+simu <- replicate(B, { x <- rnorm(n); c(media = mean(x), mediana = median(x)) })
+res41 <- apply(simu, 1, function(v) c(sesgo = mean(v), varianza = var(v), ecm = mean(v^2)))
+```
+
+## 4.3 Consistencia y eficiencia
+
+### Consistencia
+
+```{r fig-4-2, fig.cap="Figura 4.2. Consistencia del estimador de la tasa de descubrimientos. Para cada tamaño de muestra se tomaron 1000 muestras con reposición de `discoveries` y se calculó la media. Las bandas muestran el 95 % central de las estimaciones, que se estrechan alrededor del valor de la población (línea) al crecer n.", fig.height=3.5}
+set.seed(2026)
+ns <- c(5, 10, 20, 50, 100, 200, 500, 1000)
+q <- sapply(ns, function(n) quantile(replicate(1000, mean(sample(discoveries, n, TRUE))), c(0.025, 0.5, 0.975)))
+par_libro()
+plot(ns, q[2, ], log = "x", type = "b", pch = 16, col = COL["azul"], ylim = range(q),
+     xlab = "Tamaño de muestra n (escala logarítmica)", ylab = "Estimación de λ")
+polygon(c(ns, rev(ns)), c(q[1, ], rev(q[3, ])), col = adjustcolor(COL["azul"], 0.2), border = NA)
+abline(h = mean(discoveries), col = COL["oro"], lwd = 2)
+```
+
+### Estimadores robustos
+
+```{r fig-robustos, fig.cap="Figura 4.3. Error cuadrático medio de tres estimadores del centro según el porcentaje de observaciones contaminadas (valores de una normal con desviación 10 mezclados con una normal estándar), con n = 20 y 3000 repeticiones por punto.", fig.height=3.5}
+set.seed(2026)
+contam <- c(0, 0.05, 0.1, 0.15, 0.2)
+ecm <- sapply(contam, function(e) {
+  r <- replicate(3000, { k <- rbinom(1, 20, e); x <- c(rnorm(20 - k), rnorm(k, 0, 10))
+                          c(media = mean(x), mediana = median(x), recortada = mean(x, trim = 0.1)) })
+  rowMeans(r^2) })
+par_libro()
+matplot(100 * contam, t(ecm), type = "b", pch = 16, lty = 1, lwd = 2, col = c(COL["rojo"], COL["verde"], COL["azul"]),
+        xlab = "Observaciones contaminadas (%)", ylab = "ECM")
+legend("topleft", c("Media", "Mediana", "Media recortada 10 %"), col = c(COL["rojo"], COL["verde"], COL["azul"]), lwd = 2, bty = "n")
+```
+
+## 4.4 Por qué la varianza muestral divide entre n − 1
+
+```{r ej-4-2, include=FALSE}
+set.seed(2026)
+nn <- c(3, 5, 10, 30)
+v <- sapply(nn, function(n) { s <- replicate(20000, { x <- rnorm(n, 0, 10); c(n1 = var(x), n0 = var(x) * (n - 1) / n) }); rowMeans(s) })
+```
+
+```{r fig-4-3, fig.cap="Figura 4.4. Valor promedio de 20 000 estimaciones de σ² = 100 dividiendo entre n − 1 (azul) y entre n (rojo), según el tamaño de muestra. El primero acierta en promedio; el segundo subestima, sobre todo con muestras pequeñas.", fig.height=3.4}
+set.seed(2026)
+nn <- c(3, 5, 10, 30)
+v <- sapply(nn, function(n) { s <- replicate(20000, { x <- rnorm(n, 0, 10); c(var(x), var(x) * (n - 1) / n) }); rowMeans(s) })
+par_libro()
+barplot(v, beside = TRUE, names.arg = paste("n =", nn), col = c(COL["azul"], COL["rojo"]), border = NA,
+        ylim = c(0, 110), ylab = "Promedio de las estimaciones")
+abline(h = 100, lwd = 2, lty = 2)
+legend("bottomright", c("Divide entre n − 1", "Divide entre n"), fill = c(COL["azul"], COL["rojo"]), bty = "n")
+```
+
+## 4.5 El método de los momentos
+
+```{r ej-4-3, include=FALSE}
+oz <- na.omit(airquality$Ozone)
+a_mm <- mean(oz)^2 / var(oz); b_mm <- mean(oz) / var(oz)
+```
+
+```{r ej-4-3-r}
+oz <- na.omit(airquality$Ozone)
+alfa <- mean(oz)^2 / var(oz); beta <- mean(oz) / var(oz)
+c(alfa = alfa, beta = beta)
+1 - pgamma(100, shape = alfa, rate = beta)    # P(ozono > 100) según el modelo
+mean(oz > 100)                                # proporción observada
+```
+
+## 4.6 Máxima verosimilitud
+
+### Ejemplo: la binomial
+
+```{r ej-4-4, include=FALSE}
+x44 <- sum(notas241$EstadoNota == "Aprobado"); n44 <- nrow(notas241)
+```
+
+```{r fig-4-4, fig.cap="Figura 4.5. Log-verosimilitud de la tasa de aprobación de IS-241. El máximo se alcanza en la proporción muestral (línea vertical). Cuanto más puntiaguda es la curva, más información aportan los datos sobre p.", fig.height=3.4}
+x <- sum(notas241$EstadoNota == "Aprobado"); n <- nrow(notas241)
+loglik <- function(p) x * log(p) + (n - x) * log(1 - p)
+par_libro()
+curve(loglik(x), 0.6, 0.97, lwd = 2.5, col = COL["azul"], xlab = "p", ylab = "Log-verosimilitud")
+abline(v = x / n, lty = 2, col = COL["rojo"], lwd = 2)
+```
+
+### Máxima verosimilitud numérica en R
+
+```{r ej-4-5}
+oz <- na.omit(airquality$Ozone)
+nll_gamma <- function(par) {                     # par = c(log alfa, log beta)
+  -sum(dgamma(oz, shape = exp(par[1]), rate = exp(par[2]), log = TRUE))
+}
+inicio <- log(c(mean(oz)^2 / var(oz), mean(oz) / var(oz)))   # empezar en los momentos
+ajuste <- optim(inicio, nll_gamma)
+emv <- exp(ajuste$par)
+rbind(momentos = exp(inicio), max_verosimilitud = emv)
+```
+
+```{r ej-4-5-calc, include=FALSE}
+nll <- function(par) -sum(dgamma(oz, shape = exp(par[1]), rate = exp(par[2]), log = TRUE))
+emv45 <- exp(optim(log(c(a_mm, b_mm)), nll)$par)
+```
+
+```{r fig-4-5, fig.cap="Figura 4.6. Histograma de las concentraciones de ozono con dos ajustes gamma: método de los momentos (rojo) y máxima verosimilitud (azul). Con estos datos ambos ajustes son parecidos.", fig.height=3.5}
+par_libro()
+hist(oz, breaks = 20, freq = FALSE, col = COL["gris"], border = "white", main = "",
+     xlab = "Ozono (partes por mil millones)", ylab = "Densidad", ylim = c(0, 0.022))
+curve(dgamma(x, exp(inicio[1]), exp(inicio[2])), add = TRUE, col = COL["rojo"], lwd = 2.5)
+curve(dgamma(x, emv[1], emv[2]), add = TRUE, col = COL["azul"], lwd = 2.5)
+legend("topright", c("Momentos", "Máx. verosimilitud"), col = c(COL["rojo"], COL["azul"]), lwd = 2.5, bty = "n")
+```
+
+```{r ej-pois, include=FALSE}
+lam <- mean(discoveries); ee_lam <- sqrt(lam / length(discoveries))
+```
+
+### La curvatura de la verosimilitud y la precisión
+
+```{r fig-curvatura, fig.cap="Figura 4.7. Log-verosimilitud relativa (máximo en cero) de la tasa de aprobación con la misma proporción observada pero con 20 y con 142 estudiantes. Con más datos la curva es más estrecha: la estimación es más precisa.", fig.height=3.4}
+p_hat <- mean(notas241$EstadoNota == "Aprobado")
+rel <- function(p, n) n * (p_hat * log(p / p_hat) + (1 - p_hat) * log((1 - p) / (1 - p_hat)))
+par_libro()
+curve(rel(x, 142), 0.55, 0.98, lwd = 2.5, col = COL["azul"], ylim = c(-8, 0), xlab = "p", ylab = "Log-verosimilitud relativa")
+curve(rel(x, 20), add = TRUE, lwd = 2.5, col = COL["oro"])
+abline(h = -1.92, lty = 2)
+legend("bottomleft", c("n = 142", "n = 20"), col = c(COL["azul"], COL["oro"]), lwd = 2.5, bty = "n")
+```
+
+```{r hessiano}
+nll_p <- function(p) -(x * log(p) + (n - x) * log(1 - p))
+aj <- optim(0.5, nll_p, method = "Brent", lower = 0.01, upper = 0.99, hessian = TRUE)
+ee <- sqrt(1 / aj$hessian)
+c(emv = aj$par, error_estandar = ee, formula = sqrt(aj$par * (1 - aj$par) / n))
+```
+
+```{r superv, include=FALSE}
+cur <- subset(is, EstadoNota %in% c("Aprobado", "Reprobado", "Retirado"))
+m_todos <- mean(cur$Nota); m_aprob <- mean(cur$Nota[cur$EstadoNota == "Aprobado"])
+m_term <- mean(cur$Nota[cur$EstadoNota != "Retirado"])
+p_ret <- mean(cur$EstadoNota == "Retirado")
+```
+
+```{r sesgo-grupo, include=FALSE}
+carreras <- c("TEO", "EDUC", "ADMN", "ENFE", "PSIC", "ING")
+pob <- subset(reg, Ano >= 2015 & EstadoNota %in% c("Aprobado", "Reprobado") & Nota > 0 & Codigo_carrera %in% carreras)
+pred <- mean(pob$Nota)
+sg <- aggregate(Nota ~ Codigo_carrera, data = pob, FUN = function(v) c(n = length(v), sesgo = pred - mean(v), recm = sqrt(mean((pred - v)^2))))
+sg <- data.frame(Carrera = sg$Codigo_carrera, sg$Nota)
+sg <- sg[match(carreras, sg$Carrera), ]
+```
+
+## Desafío de integración en R
+
+**Momentos frente a máxima verosimilitud.** En este desafío comparará los dos métodos de estimación con datos reales y por simulación.
+
+**Parte A. Modelo para las notas.** Del registro anonimizado, tome las notas finales de los cursos IS con estado «Aprobado» o «Reprobado» y nota mayor que cero. Transfórmelas en proporciones $y = (\text{Nota} - 0{,}5)/100$, que quedan en el intervalo (0, 1). La **distribución beta**, con parámetros $a$ y $b$, es un modelo flexible para proporciones; su media es $a/(a+b)$ y su varianza $ab/[(a+b)^2(a+b+1)]$.
+
+**Parte B. Estimación.** (1) Obtenga los estimadores de momentos de $a$ y $b$ (despeje a partir de la media y la varianza). (2) Obtenga los EMV con `optim`, usando `dbeta(..., log = TRUE)` y optimizando sobre el logaritmo de los parámetros. (3) Dibuje el histograma de $y$ con las dos densidades ajustadas.
+
+**Parte C. ¿Cuál es mejor?** Usando como «verdaderos» los EMV de la parte B, simule 1000 muestras de tamaño 50 de esa beta. En cada una, estime $a$ por ambos métodos. Compare el sesgo, el error estándar y la RECM de los dos estimadores de $a$.
+
+**Parte D. Conclusión.** En 150 a 200 palabras, explique qué método recomienda para estos datos, apoyándose en los resultados de la parte C y en el gráfico de la parte B. Comente también una limitación del modelo beta para las notas.
+
+**Entregable.** Un archivo R Markdown que se ejecute sin errores, con el informe en HTML o Word.
+
+| Criterio | Peso |
+| --- | --- |
+| Estimadores de momentos y de máxima verosimilitud correctos | 30 % |
+| Gráfico de ajuste claro y bien rotulado | 15 % |
+| Simulación correcta y reproducible, con sesgo, EE y RECM | 30 % |
+| Conclusión fundamentada | 25 % |
+

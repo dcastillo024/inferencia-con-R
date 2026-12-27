@@ -1,0 +1,48 @@
+---
+title: "Funciones auxiliares"
+---
+
+```{r config-sitio, include=FALSE}
+source("_setup.R")
+```
+
+Las funciones que se programan a lo largo del libro están reunidas en un solo archivo, [`R/funciones.R`](R/funciones.R), que se carga con una línea:
+
+```{r cargar}
+source("R/funciones.R")
+```
+
+Todas usan solo R base. La tabla indica en qué capítulo se presenta cada una.
+
+| Función | Para qué sirve | Capítulo |
+| --- | --- | --- |
+| `f`, `pc`, `ic`, `fpv` | Escribir números, porcentajes, intervalos y valores p con coma decimal | Todos |
+| `leer_registro` | Leer y limpiar el registro anonimizado | Todos |
+| `suprime` | Ocultar celdas con menos de 5 casos antes de publicar una tabla | [10](cap10.html) |
+| `ic_wilson`, `cobertura_sim` | Intervalo de Wilson y cobertura simulada de los intervalos para una proporción | [5](cap05.html) |
+| `n_media`, `n_proporcion` | Tamaño de muestra para estimar una media o una proporción | [6](cap06.html) |
+| `informe_media` | Redactar el resultado de una prueba t en una frase | [8](cap08.html) |
+| `d_cohen`, `v_cramer`, `eta2` | Tamaños del efecto | [9](cap09.html), [10](cap10.html), [11](cap11.html) |
+| `perm_test`, `boot_ic` | Prueba de permutación e intervalo bootstrap | [12](cap12.html) |
+| `vif_manual`, `cv_recm` | Multicolinealidad y validación cruzada | [14](cap14.html) |
+| `auc`, `matriz_confusion` | Evaluar un clasificador | [14](cap14.html) |
+
+## Ejemplos
+
+```{r ejemplos}
+f(3.14159); pc(0.1554); ic(70.9, 75.8, 1)
+n_media(E = 3, sigma = 15, respuesta = 0.8)
+n_proporcion(E = 0.05)
+set.seed(2026)
+cobertura_sim(p = 0.05, n = 30, metodo = "wald")
+cobertura_sim(p = 0.05, n = 30, metodo = "wilson")
+d_cohen(ToothGrowth$len[ToothGrowth$supp == "OJ"], ToothGrowth$len[ToothGrowth$supp == "VC"])
+v_cramer(apply(HairEyeColor, c(1, 2), sum))
+informe_media(sleep$extra[sleep$group == 2] - sleep$extra[sleep$group == 1], 0, etiqueta = "la diferencia media de sueño", unidad = " h")
+```
+
+## Código completo
+
+```{r codigo, echo=FALSE, results="asis"}
+cat("```r\n", paste(readLines("R/funciones.R", encoding = "UTF-8"), collapse = "\n"), "\n```\n", sep = "")
+```

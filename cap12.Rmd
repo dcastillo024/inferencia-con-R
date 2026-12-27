@@ -1,0 +1,248 @@
+---
+title: "Capítulo 12. Métodos no paramétricos y remuestreo"
+---
+
+```{r config-sitio, include=FALSE}
+source("_setup.R")
+knitr::opts_chunk$set(dpi = 144, out.width = "100%")
+```
+
+::: {.aviso}
+Esta página reúne el código R del **capítulo 12** del libro, en el mismo orden del texto y con sus salidas reales.
+La explicación de cada ejemplo está en el libro. Para trabajar en su computadora, descargue el script
+[`cap12.R`](scripts/cap12.R) y lea antes la página [Datos](datos.html).
+:::
+
+```{r cap12-setup, results='hide'}
+set.seed(2026)
+reg <- read.csv(.p("data/Record_Unificado_anonimo.csv"), encoding = "UTF-8")
+reg$Curso <- toupper(reg$Curso)
+reg <- reg[!is.na(reg$Ano) & reg$Ano <= 2026, ]   # se descarta un registro con año inválido (2099)
+is241 <- reg[reg$Curso == "IS241" & !is.na(reg$Nota) & reg$Nota > 0, ]
+antes <- is241$Nota[is241$Ano < 2020]; desde <- is241$Nota[is241$Ano >= 2020]
+fpv <- function(p) ifelse(p < 0.0001, "menor que 0,0001", f(p, 4))
+```
+
+## 12.1 Cuándo fallan los supuestos paramétricos
+
+### Tres situaciones típicas
+
+```{r intro-calc, include=FALSE}
+pre <- c(212, 198, 225, 205, 190, 218, 201, 230, 195, 208, 214, 203)
+post <- c(205, 192, 214, 199, 186, 210, 196, 219, 190, 201, 1180, 1450)
+dif <- post - pre
+tp <- t.test(post, pre, paired = TRUE); wp <- wilcox.test(post, pre, paired = TRUE, exact = FALSE)
+sp <- binom.test(sum(dif < 0), sum(dif != 0))
+```
+
+```{r fig-12-1, fig.cap="Figura 12.1. Diferencias de tiempo (después menos antes) en los doce servidores. Diez están ligeramente por debajo de cero (mejora) y dos muy por encima. La media (línea roja) queda arrastrada hacia arriba por los dos valores extremos; la mediana (línea azul) representa bien a la mayoría.", fig.height=3.2}
+par_libro()
+plot(dif, 1:12, pch = 16, col = ifelse(dif > 0, COL["rojo"], COL["azul"]), xlab = "Diferencia (ms)", ylab = "Servidor", yaxt = "n")
+axis(2, at = 1:12, labels = 1:12, cex.axis = 0.7)
+abline(v = 0, lty = 3); abline(v = mean(dif), col = COL["rojo"], lwd = 2); abline(v = median(dif), col = COL["azul"], lwd = 2)
+```
+
+```{r ef-calc, include=FALSE}
+set.seed(2026)
+pot <- function(gen, d, n = 15, B = 3000) rowMeans(replicate(B, { x <- gen(n) + d
+  c(t = t.test(x)$p.value < 0.05, w = wilcox.test(x, exact = FALSE)$p.value < 0.05) }))
+pw_n <- pot(rnorm, 0.7); pw_t <- pot(function(n) rt(n, 2), 0.7); pw_e <- pot(function(n) rexp(n) - log(2), 0.7)
+```
+
+## 12.2 Prueba del signo y prueba de rangos con signo de Wilcoxon
+
+### La prueba de rangos con signo de Wilcoxon
+
+```{r ej-12-2-calc, include=FALSE}
+d <- dif; r <- rank(abs(d)); V <- sum(r[d > 0])
+```
+
+```{r ej-12-2}
+pre  <- c(212, 198, 225, 205, 190, 218, 201, 230, 195, 208, 214, 203)
+post <- c(205, 192, 214, 199, 186, 210, 196, 219, 190, 201, 1180, 1450)
+t.test(post, pre, paired = TRUE)$p.value
+binom.test(sum(post < pre), length(pre))$p.value                  # prueba del signo
+wilcox.test(post, pre, paired = TRUE, exact = FALSE)$p.value     # rangos con signo
+```
+
+## 12.3 La prueba de Mann-Whitney
+
+### Un ejemplo con datos ordinales
+
+```{r ej-12-3-calc, include=FALSE}
+presencial <- c(4, 5, 3, 4, 4, 5, 2, 4, 3, 5, 4, 4, 3, 5, 4)
+virtual <- c(3, 2, 4, 3, 2, 3, 1, 3, 4, 2, 3, 3, 2, 4)
+mw <- wilcox.test(presencial, virtual, exact = FALSE)
+ps <- mw$statistic / (length(presencial) * length(virtual))
+```
+
+```{r ej-12-3}
+presencial <- c(4, 5, 3, 4, 4, 5, 2, 4, 3, 5, 4, 4, 3, 5, 4)
+virtual    <- c(3, 2, 4, 3, 2, 3, 1, 3, 4, 2, 3, 3, 2, 4)
+wilcox.test(presencial, virtual, exact = FALSE)
+```
+
+```{r fig-12-sat, fig.cap="Figura 12.2. Distribución de las respuestas de satisfacción por modalidad, en porcentaje dentro de cada sección. Las respuestas de la sección presencial se concentran en 4 y 5; las de la virtual, en 2 y 3.", fig.height=3.2}
+tsat <- rbind(Presencial = table(factor(presencial, 1:5)), Virtual = table(factor(virtual, 1:5)))
+par_libro()
+barplot(100 * prop.table(tsat, 1), beside = TRUE, col = c(COL["azul"], COL["oro"]), border = NA,
+        xlab = "Respuesta (1 = muy insatisfecho, 5 = muy satisfecho)", ylab = "Porcentaje")
+legend("topleft", c("Presencial", "Virtual"), fill = c(COL["azul"], COL["oro"]), bty = "n")
+```
+
+```{r ej-12-4-calc, include=FALSE}
+mw2 <- wilcox.test(desde, antes, conf.int = TRUE, exact = FALSE); tt2 <- t.test(desde, antes)
+ps2 <- mw2$statistic / (length(desde) * length(antes))
+```
+
+## 12.4 La prueba de Kruskal-Wallis
+
+```{r ej-12-5-calc, include=FALSE}
+mod3 <- list(Presencial = presencial, Virtual = virtual, Híbrida = c(4, 3, 4, 3, 5, 4, 3, 3, 4, 2, 4, 3))
+kw <- kruskal.test(mod3); rm3 <- sapply(split(rank(unlist(mod3)), rep(names(mod3), lengths(mod3))), mean)
+```
+
+```{r ej-12-5}
+hibrida <- c(4, 3, 4, 3, 5, 4, 3, 3, 4, 2, 4, 3)
+satisf <- c(presencial, virtual, hibrida)
+modalidad <- factor(rep(c("Presencial", "Virtual", "Híbrida"), c(15, 14, 12)))
+kruskal.test(satisf ~ modalidad)
+pairwise.wilcox.test(satisf, modalidad, p.adjust.method = "holm", exact = FALSE)
+```
+
+## 12.5 Correlación de Spearman
+
+```{r fig-12-2, fig.cap="Figura 12.3. Relación entre la temperatura y la concentración de ozono (airquality). La relación es creciente pero curva y con mayor dispersión a temperaturas altas. Spearman mide la relación monótona sin suponer linealidad.", fig.height=3.4}
+aq <- na.omit(airquality[, c("Ozone", "Temp")])
+par_libro()
+plot(aq$Temp, aq$Ozone, pch = 16, col = adjustcolor(COL["azul"], 0.6), xlab = "Temperatura (°F)", ylab = "Ozono (ppb)")
+```
+
+```{r sp-calc, include=FALSE}
+cp <- cor(aq$Temp, aq$Ozone); cs <- cor(aq$Temp, aq$Ozone, method = "spearman")
+aq2 <- rbind(aq, data.frame(Ozone = 300, Temp = 60))
+cp2 <- cor(aq2$Temp, aq2$Ozone); cs2 <- cor(aq2$Temp, aq2$Ozone, method = "spearman")
+ia <- reg[grepl("^IS", reg$Curso) & !is.na(reg$Nota) & reg$Nota > 0 & reg$Ano >= 2015 & reg$Ano <= 2025, ]
+ra <- tapply(ia$Nota < 70, ia$Ano, mean); ctr <- suppressWarnings(cor.test(as.numeric(names(ra)), ra, method = "spearman"))
+```
+
+## 12.6 Bootstrap: intervalos percentiles
+
+### La idea
+
+```{r ej-12-7-calc, include=FALSE}
+set.seed(2026)
+ent <- round(c(rexp(22, 1 / 2.2), 9.5, 12.8), 1)
+bm <- replicate(10000, median(sample(ent, replace = TRUE)))
+icb <- quantile(bm, c(0.025, 0.975)); tci <- t.test(ent)$conf.int
+```
+
+```{r ej-12-7}
+set.seed(2026)
+entrega <- round(c(rexp(22, 1 / 2.2), 9.5, 12.8), 1)
+B <- 10000
+med_boot <- replicate(B, median(sample(entrega, replace = TRUE)))
+quantile(med_boot, c(0.025, 0.975))       # intervalo percentil del 95 %
+```
+
+```{r fig-12-3, fig.cap="Figura 12.4. Distribución bootstrap de la mediana de los tiempos de entrega (10 000 remuestras). Las líneas discontinuas marcan los percentiles 2,5 y 97,5, que forman el intervalo percentil del 95 %. La distribución es irregular porque la mediana solo puede tomar algunos valores de la muestra.", fig.height=3.2}
+par_libro()
+hist(bm, breaks = 40, col = COL["azul"], border = "white", main = "", xlab = "Mediana bootstrap (días)", ylab = "Frecuencia")
+abline(v = icb, lty = 2, lwd = 2, col = COL["rojo"])
+```
+
+### Bootstrap para la diferencia entre dos grupos
+
+```{r boot2}
+set.seed(2026)
+dif_med <- replicate(5000, median(sample(desde, replace = TRUE)) - median(sample(antes, replace = TRUE)))
+quantile(dif_med, c(0.025, 0.975))
+```
+
+```{r boot2-calc, include=FALSE}
+set.seed(2026)
+dif_med <- replicate(5000, median(sample(desde, replace = TRUE)) - median(sample(antes, replace = TRUE)))
+icdm <- quantile(dif_med, c(0.025, 0.975))
+```
+
+```{r cob-calc, include=FALSE}
+set.seed(2026)
+cob <- sapply(c(10, 30, 100), function(n) mean(replicate(400, {
+  x <- rexp(n); b <- replicate(500, median(sample(x, replace = TRUE)))
+  q <- quantile(b, c(0.025, 0.975)); q[1] <= log(2) & log(2) <= q[2] })))
+```
+
+```{r ej-12-8-calc, include=FALSE}
+set.seed(2026)
+dsd <- replicate(5000, sd(sample(is241$Nota, replace = TRUE))); icsd <- quantile(dsd, c(0.025, 0.975))
+```
+
+## 12.7 Pruebas de permutación
+
+### Programar una prueba de permutación
+
+```{r perm}
+perm_test <- function(x, y, estad = function(a, b) mean(a) - mean(b), B = 10000) {
+  obs <- estad(x, y)
+  todo <- c(x, y); n1 <- length(x)
+  sim <- replicate(B, { i <- sample(length(todo), n1); estad(todo[i], todo[-i]) })
+  list(observado = obs, valor_p = mean(abs(sim) >= abs(obs)), sim = sim)
+}
+set.seed(2026)
+pm <- perm_test(desde, antes)
+c(diferencia = pm$observado, valor_p = pm$valor_p)
+pmed <- perm_test(desde, antes, estad = function(a, b) median(a) - median(b))
+c(diferencia_medianas = pmed$observado, valor_p = pmed$valor_p)
+```
+
+```{r perm-calc, include=FALSE}
+perm_test <- function(x, y, estad = function(a, b) mean(a) - mean(b), B = 10000) {
+  obs <- estad(x, y); todo <- c(x, y); n1 <- length(x)
+  sim <- replicate(B, { i <- sample(length(todo), n1); estad(todo[i], todo[-i]) })
+  list(observado = obs, valor_p = mean(abs(sim) >= abs(obs)), sim = sim) }
+set.seed(2026); pm <- perm_test(desde, antes); pmed <- perm_test(desde, antes, estad = function(a, b) median(a) - median(b))
+```
+
+```{r fig-12-4, fig.cap="Figura 12.5. Distribución de permutación de la diferencia de medias de las notas de IS241 (desde 2020 menos hasta 2019), con 10 000 permutaciones. La línea roja marca la diferencia observada y la de trazos, su simétrica. El valor p es la proporción de la distribución que queda fuera de ambas líneas.", fig.height=3.3}
+par_libro()
+hist(pm$sim, breaks = 50, col = COL["gris"], border = "white", main = "", xlab = "Diferencia de medias bajo H₀", ylab = "Frecuencia")
+abline(v = pm$observado, col = COL["rojo"], lwd = 2); abline(v = -pm$observado, col = COL["rojo"], lwd = 2, lty = 2)
+```
+
+### Permutación con datos pareados
+
+```{r perm-par}
+signos <- as.matrix(expand.grid(rep(list(c(-1, 1)), 12)))   # las 4096 combinaciones
+dif <- post - pre
+med_perm <- apply(signos, 1, function(s) median(s * abs(dif)))
+mean(abs(med_perm) >= abs(median(dif)))                      # valor p exacto para la mediana
+```
+
+```{r perm-par-calc, include=FALSE}
+signos <- as.matrix(expand.grid(rep(list(c(-1, 1)), 12)))
+med_perm <- apply(signos, 1, function(s) median(s * abs(dif))); ppar <- mean(abs(med_perm) >= abs(median(dif)))
+```
+
+## Desafío de integración en R
+
+**Una prueba de permutación y un bootstrap desde cero.** El objetivo es programar los dos métodos de remuestreo sin usar paquetes y compararlos con las pruebas clásicas.
+
+**Parte A. Datos.** Elija dos grupos del registro anonimizado con al menos 20 notas cada uno (por ejemplo, un curso en dos períodos, o dos cursos de una misma línea). Describa los grupos con un diagrama de cajas, medias, medianas y desviaciones estándar.
+
+**Parte B. Prueba de permutación.** Escriba una función `perm_test(x, y, estad, B)` que devuelva el estadístico observado, el valor p bilateral y la distribución de permutación. Aplíquela a la diferencia de medias y a la diferencia de medianas, y grafique ambas distribuciones.
+
+**Parte C. Bootstrap.** Escriba una función `boot_ic(x, y, estad, B)` que remuestree **dentro de cada grupo** y devuelva el intervalo percentil del 95 % para la diferencia. Aplíquela a la diferencia de medias y a la de medianas.
+
+**Parte D. Comparación.** Construya una tabla con los resultados de: `t.test` (Welch), `wilcox.test` (con `conf.int = TRUE`), la permutación y el bootstrap, para medias y medianas. Comente las coincidencias y diferencias.
+
+**Parte E. Simulación.** Repita el análisis con datos simulados de una distribución muy asimétrica (por ejemplo, lognormal) con $n = 10$ por grupo y sin diferencia real, 1000 veces. Estime la tasa de error tipo I de la prueba t y de la prueba de permutación. ¿Cuál se acerca más al 5 %?
+
+**Entregable.** Un archivo R Markdown que se ejecute sin errores, con `set.seed` para que los resultados sean reproducibles. Ninguna tabla ni figura puede mostrar grupos con menos de 5 observaciones.
+
+| Criterio | Peso |
+| --- | --- |
+| Funciones de permutación y bootstrap correctas y documentadas | 30 % |
+| Aplicación a los datos con gráficos | 20 % |
+| Tabla comparativa e interpretación | 25 % |
+| Simulación del error tipo I | 25 % |
+

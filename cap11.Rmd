@@ -1,0 +1,259 @@
+---
+title: "Capítulo 11. Análisis de varianza de un factor"
+---
+
+```{r config-sitio, include=FALSE}
+source("_setup.R")
+knitr::opts_chunk$set(dpi = 144, out.width = "100%")
+```
+
+::: {.aviso}
+Esta página reúne el código R del **capítulo 11** del libro, en el mismo orden del texto y con sus salidas reales.
+La explicación de cada ejemplo está en el libro. Para trabajar en su computadora, descargue el script
+[`cap11.R`](scripts/cap11.R) y lea antes la página [Datos](datos.html).
+:::
+
+```{r cap11-setup, results='hide'}
+set.seed(2026)
+reg <- read.csv(.p("data/Record_Unificado_anonimo.csv"), encoding = "UTF-8")
+reg$Curso <- toupper(reg$Curso)
+reg <- reg[!is.na(reg$Ano) & reg$Ano <= 2026, ]   # se descarta un registro con año inválido (2099)
+reg$carrera <- sub("[0-9]+$", "", reg$Codigo_carrera)
+prog <- reg[reg$Curso %in% c("IS122", "IS233", "IS244", "IS235") & reg$Ano >= 2015 & reg$Ano <= 2025 & !is.na(reg$Nota) & reg$Nota > 0, ]
+prog$Curso <- factor(prog$Curso, levels = c("IS122", "IS233", "IS244", "IS235"),
+                     labels = c("Prog. I", "Prog. II", "Prog. III", "Estr. datos"))
+eta2 <- function(m) { s <- summary(m)[[1]]; s[1, "Sum Sq"] / sum(s[, "Sum Sq"]) }
+fpv <- function(p) ifelse(p < 0.0001, "menor que 0,0001", f(p, 4))
+```
+
+```{r sim-ttests-calc, include=FALSE}
+set.seed(2026)
+sim_k <- function(k, n = 25, B = 3000) mean(replicate(B, {
+  y <- rnorm(k * n); g <- factor(rep(1:k, each = n))
+  any(pairwise.t.test(y, g, p.adjust.method = "none")$p.value < 0.05, na.rm = TRUE) }))
+fp <- sapply(c(2, 3, 4, 6, 8), sim_k)
+set.seed(2026)
+fpa <- mean(replicate(3000, { y <- rnorm(100); g <- factor(rep(1:4, each = 25)); summary(aov(y ~ g))[[1]][1, 5] < 0.05 }))
+```
+
+## 11.2 Descomposición de la variabilidad
+
+### La idea
+
+```{r fig-11-1, fig.cap="Figura 11.1. Las mismas cuatro medias de grupo (rombos) con poca variación dentro de los grupos (izquierda) y con mucha (derecha). A la izquierda, las diferencias entre grupos son evidentes; a la derecha, se confunden con la variación individual. El estadístico F compara precisamente estas dos fuentes de variabilidad.", fig.height=3.4}
+set.seed(3)
+medias <- c(74, 78, 71, 80); g <- rep(1:4, each = 25)
+y1 <- medias[g] + rnorm(100, 0, 2); y1 <- y1 - ave(y1, g) + medias[g]
+y2 <- medias[g] + rnorm(100, 0, 14); y2 <- y2 - ave(y2, g) + medias[g]
+par(mfrow = c(1, 2)); par_libro()
+for (y in list(y1, y2)) {
+  stripchart(y ~ g, vertical = TRUE, method = "jitter", pch = 16, cex = 0.6, col = adjustcolor(COL["azul"], 0.6),
+             ylim = c(35, 115), group.names = c("A", "B", "C", "D"), xlab = "Sección", ylab = "Nota")
+  points(1:4, medias, pch = 23, bg = COL["oro"], cex = 1.5)
+}
+```
+
+```{r ej-11-1-calc, include=FALSE}
+cfg <- list(A = c(120, 135, 128, 142, 125), B = c(110, 118, 105, 122, 115), C = c(138, 150, 145, 132, 140))
+yy <- unlist(cfg); gg <- factor(rep(names(cfg), each = 5))
+mi <- sapply(cfg, mean); mg <- mean(yy)
+sce <- sum(5 * (mi - mg)^2); scd <- sum((yy - mi[gg])^2); sct <- sum((yy - mg)^2)
+F111 <- (sce / 2) / (scd / 12); p111 <- 1 - pf(F111, 2, 12)
+```
+
+## 11.3 El estadístico F y la tabla ANOVA
+
+### La tabla ANOVA
+
+```{r ej-11-1}
+tiempo <- c(120, 135, 128, 142, 125, 110, 118, 105, 122, 115, 138, 150, 145, 132, 140)
+config <- factor(rep(c("A", "B", "C"), each = 5))
+modelo <- aov(tiempo ~ config)
+summary(modelo)
+```
+
+```{r fig-11-2, fig.cap="Figura 11.2. Distribución F con 2 y 12 grados de libertad. El área sombreada a la derecha de 3,89 es el 5 % (región de rechazo con α = 0,05). El F observado en el ejemplo de los servidores está muy a la derecha, fuera del gráfico.", fig.height=3.1}
+par_libro()
+curve(df(x, 2, 12), 0, 8, lwd = 2, col = COL["azul"], xlab = "F", ylab = "Densidad")
+xs <- seq(qf(0.95, 2, 12), 8, length.out = 100)
+polygon(c(xs[1], xs, 8), c(0, df(xs, 2, 12), 0), col = adjustcolor(COL["rojo"], 0.5), border = NA)
+```
+
+### F y t: dos grupos
+
+```{r f-t}
+dos <- subset(PlantGrowth, group != "trt2")
+t.test(weight ~ group, data = dos, var.equal = TRUE)$statistic^2
+summary(aov(weight ~ group, data = dos))[[1]][1, "F value"]
+```
+
+### El ANOVA como comparación de dos modelos
+
+```{r modelos}
+m0 <- lm(tiempo ~ 1)          # una sola media
+m1 <- lm(tiempo ~ config)     # una media por configuración
+anova(m0, m1)
+```
+
+### Un caso con el registro: la línea de programación
+
+```{r ej-11-2-calc, include=FALSE}
+m112 <- aov(Nota ~ Curso, data = prog); s112 <- summary(m112)[[1]]
+desc <- aggregate(Nota ~ Curso, data = prog, FUN = function(x) c(n = length(x), media = mean(x), de = sd(x)))
+desc <- do.call(data.frame, desc)
+```
+
+```{r ej-11-2}
+modelo_prog <- aov(Nota ~ Curso, data = prog)
+summary(modelo_prog)
+```
+
+## 11.4 Supuestos y diagnóstico
+
+### Diagnóstico con los residuos
+
+```{r fig-11-3, fig.cap="Figura 11.3. Diagnóstico del ANOVA de la línea de programación. Izquierda: distribución de las notas por curso; Programación I tiene una dispersión mucho mayor, con una cola de notas bajas. Derecha: cuantiles normales de los residuos; la cola izquierda se aparta de la recta.", fig.height=3.4}
+par(mfrow = c(1, 2)); par_libro()
+boxplot(Nota ~ Curso, data = prog, col = adjustcolor(COL["azul"], 0.4), border = "grey30", xlab = "", ylab = "Nota", cex.axis = 0.75)
+qqnorm(residuals(modelo_prog), pch = 16, cex = 0.5, col = COL["azul"], main = "", xlab = "Cuantiles teóricos", ylab = "Residuos")
+qqline(residuals(modelo_prog), col = COL["rojo"], lwd = 2)
+```
+
+```{r diag-calc, include=FALSE}
+sds <- tapply(prog$Nota, prog$Curso, sd); razon_sd <- max(sds) / min(sds)
+bt <- bartlett.test(Nota ~ Curso, data = prog)
+```
+
+### El ANOVA de Welch
+
+```{r welch-prog}
+oneway.test(Nota ~ Curso, data = prog)
+```
+
+```{r welch-calc, include=FALSE}
+w112 <- oneway.test(Nota ~ Curso, data = prog); k112 <- kruskal.test(Nota ~ Curso, data = prog)
+set.seed(2026)
+sim_h <- function(welch) mean(replicate(3000, {
+  n <- c(10, 20, 30, 40); s <- c(4, 2, 1.5, 1); y <- unlist(mapply(function(n, s) rnorm(n, 0, s), n, s)); g <- factor(rep(1:4, n))
+  if (welch) oneway.test(y ~ g)$p.value < 0.05 else summary(aov(y ~ g))[[1]][1, 5] < 0.05 }))
+h_cl <- sim_h(FALSE); h_w <- sim_h(TRUE)
+```
+
+### Transformar la variable
+
+```{r fig-11-tr, fig.cap="Figura 11.4. Número de insectos según el insecticida (InsectSprays) en la escala original (izquierda) y tras la raíz cuadrada (derecha). En la escala original, los insecticidas con más insectos tienen también mucha más dispersión; la raíz cuadrada iguala bastante las dispersiones.", fig.height=3.3}
+par(mfrow = c(1, 2)); par_libro()
+boxplot(count ~ spray, data = InsectSprays, col = adjustcolor(COL["azul"], 0.4), xlab = "Insecticida", ylab = "Conteo")
+boxplot(sqrt(count) ~ spray, data = InsectSprays, col = adjustcolor(COL["oro"], 0.5), xlab = "Insecticida", ylab = "Raíz del conteo")
+```
+
+```{r tr-calc, include=FALSE}
+r_or <- with(InsectSprays, max(tapply(count, spray, sd)) / min(tapply(count, spray, sd)))
+r_sq <- with(InsectSprays, max(tapply(sqrt(count), spray, sd)) / min(tapply(sqrt(count), spray, sd)))
+```
+
+## 11.5 Comparaciones múltiples
+
+### El método de Tukey
+
+```{r tukey-serv}
+TukeyHSD(modelo)
+```
+
+```{r tukey-calc, include=FALSE}
+tk1 <- TukeyHSD(aov(tiempo ~ config))$config
+tk2 <- TukeyHSD(m112)$Curso
+```
+
+```{r tukey-prog}
+TukeyHSD(modelo_prog)
+```
+
+```{r fig-11-4, fig.cap="Figura 11.5. Intervalos de confianza simultáneos del 95 % (Tukey) para las diferencias de medias entre los cursos de programación. Los intervalos que no cruzan el cero (línea discontinua) corresponden a diferencias significativas: las tres comparaciones con Programación I.", fig.height=3.5}
+par_libro(); par(mar = c(4.2, 9, 1, 1))
+d <- tk2[, "diff"]; y <- seq_along(d)
+plot(d, y, xlim = range(tk2[, c("lwr", "upr")]), pch = 16, yaxt = "n", ylab = "", xlab = "Diferencia de medias (puntos)", col = COL["azul"])
+segments(tk2[, "lwr"], y, tk2[, "upr"], y, lwd = 2, col = ifelse(tk2[, "p adj"] < 0.05, COL["rojo"], COL["gris"]))
+axis(2, at = y, labels = rownames(tk2), las = 1, cex.axis = 0.75); abline(v = 0, lty = 2)
+```
+
+### Bonferroni y Holm
+
+```{r bonf-prog}
+pairwise.t.test(prog$Nota, prog$Curso, p.adjust.method = "holm", pool.sd = FALSE)
+```
+
+### Comparaciones planificadas contra un control
+
+```{r control}
+pt <- pairwise.t.test(PlantGrowth$weight, PlantGrowth$group, p.adjust.method = "holm")
+pt$p.value[, "ctrl"]          # cada tratamiento frente al control
+```
+
+```{r control-calc, include=FALSE}
+ptc <- pairwise.t.test(PlantGrowth$weight, PlantGrowth$group, p.adjust.method = "holm")$p.value[, "ctrl"]
+```
+
+## 11.6 Tamaño del efecto: η²
+
+```{r eta}
+eta2 <- function(m) { s <- summary(m)[[1]]; s[1, "Sum Sq"] / sum(s[, "Sum Sq"]) }
+c(servidores = eta2(modelo), programacion = eta2(modelo_prog))
+```
+
+```{r eta-calc, include=FALSE}
+e_srv <- eta2(aov(tiempo ~ config)); e_prog <- eta2(m112)
+```
+
+```{r ej-car-calc, include=FALSE}
+car <- reg[reg$Ano >= 2015 & reg$Ano <= 2025 & !is.na(reg$Nota) & reg$Nota > 0 & reg$carrera %in% c("ADMN", "EDUC", "ENFE", "ING", "PSIC", "TEO"), ]
+mc <- aov(Nota ~ carrera, data = car); sc <- summary(mc)[[1]]; ec <- eta2(mc)
+mcar <- sort(tapply(car$Nota, car$carrera, mean))
+```
+
+## 11.7 Nociones de ANOVA de dos factores
+
+### El ejemplo de ToothGrowth
+
+```{r anova2}
+tg <- ToothGrowth; tg$dose <- factor(tg$dose)
+modelo2 <- aov(len ~ supp * dose, data = tg)
+summary(modelo2)
+```
+
+```{r anova2-calc, include=FALSE}
+tg <- ToothGrowth; tg$dose <- factor(tg$dose)
+s2 <- summary(aov(len ~ supp * dose, data = tg))[[1]]; rownames(s2) <- trimws(rownames(s2))
+mm <- with(tg, tapply(len, list(supp, dose), mean))
+```
+
+```{r fig-11-5, fig.cap="Figura 11.6. Gráfico de interacción de ToothGrowth: longitud media de los odontoblastos según la dosis, para cada forma de administración. Las líneas no son paralelas: el jugo de naranja (OJ) supera claramente al ácido ascórbico (VC) en dosis de 0,5 y 1 mg, pero no en la de 2 mg.", fig.height=3.4}
+par_libro()
+interaction.plot(tg$dose, tg$supp, tg$len, type = "b", pch = c(16, 17), col = c(COL["oro"], COL["azul"]), lwd = 2,
+                 xlab = "Dosis (mg/día)", ylab = "Longitud media", trace.label = "Forma", legend = TRUE)
+```
+
+## Desafío de integración en R
+
+**Comparar varios grupos con tres métodos.** Elija una variable numérica del registro (por ejemplo, la nota) y un factor con al menos tres grupos (cursos de una línea, carreras, períodos de cinco años, cuatrimestres).
+
+**Parte A. Descripción.** Defina la población y los grupos. Construya una tabla con el tamaño, la media, la mediana y la desviación estándar por grupo, y un diagrama de cajas. Ningún grupo puede tener menos de 5 observaciones; si alguno no lo cumple, agrúpelo con un criterio razonable.
+
+**Parte B. Tres pruebas.** Compare los grupos con el ANOVA clásico (`aov`), el ANOVA de Welch (`oneway.test`) y la prueba de Kruskal-Wallis (`kruskal.test`). Presente los tres resultados en una tabla.
+
+**Parte C. Diagnóstico y elección.** Revise los supuestos con gráficos de residuos y la regla de las desviaciones estándar. Explique cuál de los tres métodos es el más adecuado para sus datos y por qué los resultados coinciden o difieren.
+
+**Parte D. Dónde están las diferencias.** Si la prueba global es significativa, realice comparaciones múltiples (Tukey o Holm, según el diagnóstico), resuma los resultados con letras de agrupación y calcule η².
+
+**Parte E. Informe.** En media página, responda la pregunta en lenguaje no técnico, indique el tamaño del efecto y las limitaciones del análisis (datos observacionales, notas frente a estudiantes, posibles variables no consideradas).
+
+**Entregable.** Un archivo R Markdown que se ejecute sin errores y genere el informe.
+
+| Criterio | Peso |
+| --- | --- |
+| Descripción de los grupos y gráficos | 15 % |
+| Tres pruebas correctamente realizadas | 20 % |
+| Diagnóstico y justificación del método elegido | 25 % |
+| Comparaciones múltiples y tamaño del efecto | 20 % |
+| Informe claro y con limitaciones | 20 % |
+

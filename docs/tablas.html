@@ -1,0 +1,2669 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Tablas estadísticas</title>
+
+<script src="site_libs/header-attrs-2.25/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.1/jquery-3.6.1.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/font-awesome-6.4.2/css/all.min.css" rel="stylesheet" />
+<link href="site_libs/font-awesome-6.4.2/css/v4-shims.min.css" rel="stylesheet" />
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+
+
+
+
+<link rel="stylesheet" href="estilos.css" type="text/css" />
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">Inferencia estadística con R</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Inicio</a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Fundamentos
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap01.html">1. Modelos de probabilidad</a>
+    </li>
+    <li>
+      <a href="cap02.html">2. Muestreo estadístico</a>
+    </li>
+    <li>
+      <a href="cap03.html">3. Distribuciones muestrales y TLC</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Estimación
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap04.html">4. Estimación puntual</a>
+    </li>
+    <li>
+      <a href="cap05.html">5. Intervalos de confianza</a>
+    </li>
+    <li>
+      <a href="cap06.html">6. Dos poblaciones y tamaño de muestra</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Pruebas
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap07.html">7. Lógica de las pruebas de hipótesis</a>
+    </li>
+    <li>
+      <a href="cap08.html">8. Pruebas para una población</a>
+    </li>
+    <li>
+      <a href="cap09.html">9. Dos poblaciones y pruebas A/B</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Más métodos
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap10.html">10. Pruebas χ² y tablas de contingencia</a>
+    </li>
+    <li>
+      <a href="cap11.html">11. Análisis de varianza</a>
+    </li>
+    <li>
+      <a href="cap12.html">12. No paramétricos y remuestreo</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Regresión
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap13.html">13. Regresión lineal simple</a>
+    </li>
+    <li>
+      <a href="cap14.html">14. Regresión múltiple y logística</a>
+    </li>
+    <li>
+      <a href="cap15.html">15. Del análisis al informe</a>
+    </li>
+  </ul>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Recursos
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="datos.html">Datos</a>
+    </li>
+    <li>
+      <a href="funciones.html">Funciones auxiliares</a>
+    </li>
+    <li>
+      <a href="instalar.html">Instalar R y RStudio</a>
+    </li>
+    <li>
+      <a href="tablas.html">Tablas estadísticas</a>
+    </li>
+    <li>
+      <a href="formulario.html">Formulario</a>
+    </li>
+    <li>
+      <a href="glosario.html">Glosario</a>
+    </li>
+    <li>
+      <a href="guia-informes.html">Guía de informes</a>
+    </li>
+  </ul>
+</li>
+<li>
+  <a href="acerca.html">Acerca</a>
+</li>
+<li>
+  <a href="https://github.com/dcastillo024/inferencia-con-r">
+    <span class="fa fa-github"></span>
+     
+  </a>
+</li>
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Tablas estadísticas</h1>
+
+</div>
+
+
+<p>Las tablas de esta página se generaron con R. Con R disponible,
+conviene usar directamente la función que se indica en cada caso: es más
+exacta y funciona con cualquier valor.</p>
+<div id="c.1-distribución-normal-estándar" class="section level2">
+<h2>C.1 Distribución normal estándar</h2>
+<p>La tabla da <span class="math inline">\(P(Z \le z)\)</span> para
+<span class="math inline">\(z \ge 0\)</span>. La fila indica el entero y
+el primer decimal de <span class="math inline">\(z\)</span>; la columna,
+el segundo decimal. Para valores negativos, <span
+class="math inline">\(P(Z \le -z) = 1 - P(Z \le z)\)</span>. En R:
+<code>pnorm(z)</code>; el cuantil, <code>qnorm(p)</code>.</p>
+<table>
+<caption>Tabla C.1. Función de distribución de la normal estándar, P(Z ≤
+z).</caption>
+<colgroup>
+<col width="5%" />
+<col width="9%" />
+<col width="9%" />
+<col width="9%" />
+<col width="9%" />
+<col width="9%" />
+<col width="9%" />
+<col width="9%" />
+<col width="9%" />
+<col width="9%" />
+<col width="9%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="center">z</th>
+<th align="center">0,00</th>
+<th align="center">0,01</th>
+<th align="center">0,02</th>
+<th align="center">0,03</th>
+<th align="center">0,04</th>
+<th align="center">0,05</th>
+<th align="center">0,06</th>
+<th align="center">0,07</th>
+<th align="center">0,08</th>
+<th align="center">0,09</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="center">0,0</td>
+<td align="center">0,5000</td>
+<td align="center">0,5040</td>
+<td align="center">0,5080</td>
+<td align="center">0,5120</td>
+<td align="center">0,5160</td>
+<td align="center">0,5199</td>
+<td align="center">0,5239</td>
+<td align="center">0,5279</td>
+<td align="center">0,5319</td>
+<td align="center">0,5359</td>
+</tr>
+<tr class="even">
+<td align="center">0,1</td>
+<td align="center">0,5398</td>
+<td align="center">0,5438</td>
+<td align="center">0,5478</td>
+<td align="center">0,5517</td>
+<td align="center">0,5557</td>
+<td align="center">0,5596</td>
+<td align="center">0,5636</td>
+<td align="center">0,5675</td>
+<td align="center">0,5714</td>
+<td align="center">0,5753</td>
+</tr>
+<tr class="odd">
+<td align="center">0,2</td>
+<td align="center">0,5793</td>
+<td align="center">0,5832</td>
+<td align="center">0,5871</td>
+<td align="center">0,5910</td>
+<td align="center">0,5948</td>
+<td align="center">0,5987</td>
+<td align="center">0,6026</td>
+<td align="center">0,6064</td>
+<td align="center">0,6103</td>
+<td align="center">0,6141</td>
+</tr>
+<tr class="even">
+<td align="center">0,3</td>
+<td align="center">0,6179</td>
+<td align="center">0,6217</td>
+<td align="center">0,6255</td>
+<td align="center">0,6293</td>
+<td align="center">0,6331</td>
+<td align="center">0,6368</td>
+<td align="center">0,6406</td>
+<td align="center">0,6443</td>
+<td align="center">0,6480</td>
+<td align="center">0,6517</td>
+</tr>
+<tr class="odd">
+<td align="center">0,4</td>
+<td align="center">0,6554</td>
+<td align="center">0,6591</td>
+<td align="center">0,6628</td>
+<td align="center">0,6664</td>
+<td align="center">0,6700</td>
+<td align="center">0,6736</td>
+<td align="center">0,6772</td>
+<td align="center">0,6808</td>
+<td align="center">0,6844</td>
+<td align="center">0,6879</td>
+</tr>
+<tr class="even">
+<td align="center">0,5</td>
+<td align="center">0,6915</td>
+<td align="center">0,6950</td>
+<td align="center">0,6985</td>
+<td align="center">0,7019</td>
+<td align="center">0,7054</td>
+<td align="center">0,7088</td>
+<td align="center">0,7123</td>
+<td align="center">0,7157</td>
+<td align="center">0,7190</td>
+<td align="center">0,7224</td>
+</tr>
+<tr class="odd">
+<td align="center">0,6</td>
+<td align="center">0,7257</td>
+<td align="center">0,7291</td>
+<td align="center">0,7324</td>
+<td align="center">0,7357</td>
+<td align="center">0,7389</td>
+<td align="center">0,7422</td>
+<td align="center">0,7454</td>
+<td align="center">0,7486</td>
+<td align="center">0,7517</td>
+<td align="center">0,7549</td>
+</tr>
+<tr class="even">
+<td align="center">0,7</td>
+<td align="center">0,7580</td>
+<td align="center">0,7611</td>
+<td align="center">0,7642</td>
+<td align="center">0,7673</td>
+<td align="center">0,7704</td>
+<td align="center">0,7734</td>
+<td align="center">0,7764</td>
+<td align="center">0,7794</td>
+<td align="center">0,7823</td>
+<td align="center">0,7852</td>
+</tr>
+<tr class="odd">
+<td align="center">0,8</td>
+<td align="center">0,7881</td>
+<td align="center">0,7910</td>
+<td align="center">0,7939</td>
+<td align="center">0,7967</td>
+<td align="center">0,7995</td>
+<td align="center">0,8023</td>
+<td align="center">0,8051</td>
+<td align="center">0,8078</td>
+<td align="center">0,8106</td>
+<td align="center">0,8133</td>
+</tr>
+<tr class="even">
+<td align="center">0,9</td>
+<td align="center">0,8159</td>
+<td align="center">0,8186</td>
+<td align="center">0,8212</td>
+<td align="center">0,8238</td>
+<td align="center">0,8264</td>
+<td align="center">0,8289</td>
+<td align="center">0,8315</td>
+<td align="center">0,8340</td>
+<td align="center">0,8365</td>
+<td align="center">0,8389</td>
+</tr>
+<tr class="odd">
+<td align="center">1,0</td>
+<td align="center">0,8413</td>
+<td align="center">0,8438</td>
+<td align="center">0,8461</td>
+<td align="center">0,8485</td>
+<td align="center">0,8508</td>
+<td align="center">0,8531</td>
+<td align="center">0,8554</td>
+<td align="center">0,8577</td>
+<td align="center">0,8599</td>
+<td align="center">0,8621</td>
+</tr>
+<tr class="even">
+<td align="center">1,1</td>
+<td align="center">0,8643</td>
+<td align="center">0,8665</td>
+<td align="center">0,8686</td>
+<td align="center">0,8708</td>
+<td align="center">0,8729</td>
+<td align="center">0,8749</td>
+<td align="center">0,8770</td>
+<td align="center">0,8790</td>
+<td align="center">0,8810</td>
+<td align="center">0,8830</td>
+</tr>
+<tr class="odd">
+<td align="center">1,2</td>
+<td align="center">0,8849</td>
+<td align="center">0,8869</td>
+<td align="center">0,8888</td>
+<td align="center">0,8907</td>
+<td align="center">0,8925</td>
+<td align="center">0,8944</td>
+<td align="center">0,8962</td>
+<td align="center">0,8980</td>
+<td align="center">0,8997</td>
+<td align="center">0,9015</td>
+</tr>
+<tr class="even">
+<td align="center">1,3</td>
+<td align="center">0,9032</td>
+<td align="center">0,9049</td>
+<td align="center">0,9066</td>
+<td align="center">0,9082</td>
+<td align="center">0,9099</td>
+<td align="center">0,9115</td>
+<td align="center">0,9131</td>
+<td align="center">0,9147</td>
+<td align="center">0,9162</td>
+<td align="center">0,9177</td>
+</tr>
+<tr class="odd">
+<td align="center">1,4</td>
+<td align="center">0,9192</td>
+<td align="center">0,9207</td>
+<td align="center">0,9222</td>
+<td align="center">0,9236</td>
+<td align="center">0,9251</td>
+<td align="center">0,9265</td>
+<td align="center">0,9279</td>
+<td align="center">0,9292</td>
+<td align="center">0,9306</td>
+<td align="center">0,9319</td>
+</tr>
+<tr class="even">
+<td align="center">1,5</td>
+<td align="center">0,9332</td>
+<td align="center">0,9345</td>
+<td align="center">0,9357</td>
+<td align="center">0,9370</td>
+<td align="center">0,9382</td>
+<td align="center">0,9394</td>
+<td align="center">0,9406</td>
+<td align="center">0,9418</td>
+<td align="center">0,9429</td>
+<td align="center">0,9441</td>
+</tr>
+<tr class="odd">
+<td align="center">1,6</td>
+<td align="center">0,9452</td>
+<td align="center">0,9463</td>
+<td align="center">0,9474</td>
+<td align="center">0,9484</td>
+<td align="center">0,9495</td>
+<td align="center">0,9505</td>
+<td align="center">0,9515</td>
+<td align="center">0,9525</td>
+<td align="center">0,9535</td>
+<td align="center">0,9545</td>
+</tr>
+<tr class="even">
+<td align="center">1,7</td>
+<td align="center">0,9554</td>
+<td align="center">0,9564</td>
+<td align="center">0,9573</td>
+<td align="center">0,9582</td>
+<td align="center">0,9591</td>
+<td align="center">0,9599</td>
+<td align="center">0,9608</td>
+<td align="center">0,9616</td>
+<td align="center">0,9625</td>
+<td align="center">0,9633</td>
+</tr>
+<tr class="odd">
+<td align="center">1,8</td>
+<td align="center">0,9641</td>
+<td align="center">0,9649</td>
+<td align="center">0,9656</td>
+<td align="center">0,9664</td>
+<td align="center">0,9671</td>
+<td align="center">0,9678</td>
+<td align="center">0,9686</td>
+<td align="center">0,9693</td>
+<td align="center">0,9699</td>
+<td align="center">0,9706</td>
+</tr>
+<tr class="even">
+<td align="center">1,9</td>
+<td align="center">0,9713</td>
+<td align="center">0,9719</td>
+<td align="center">0,9726</td>
+<td align="center">0,9732</td>
+<td align="center">0,9738</td>
+<td align="center">0,9744</td>
+<td align="center">0,9750</td>
+<td align="center">0,9756</td>
+<td align="center">0,9761</td>
+<td align="center">0,9767</td>
+</tr>
+<tr class="odd">
+<td align="center">2,0</td>
+<td align="center">0,9772</td>
+<td align="center">0,9778</td>
+<td align="center">0,9783</td>
+<td align="center">0,9788</td>
+<td align="center">0,9793</td>
+<td align="center">0,9798</td>
+<td align="center">0,9803</td>
+<td align="center">0,9808</td>
+<td align="center">0,9812</td>
+<td align="center">0,9817</td>
+</tr>
+<tr class="even">
+<td align="center">2,1</td>
+<td align="center">0,9821</td>
+<td align="center">0,9826</td>
+<td align="center">0,9830</td>
+<td align="center">0,9834</td>
+<td align="center">0,9838</td>
+<td align="center">0,9842</td>
+<td align="center">0,9846</td>
+<td align="center">0,9850</td>
+<td align="center">0,9854</td>
+<td align="center">0,9857</td>
+</tr>
+<tr class="odd">
+<td align="center">2,2</td>
+<td align="center">0,9861</td>
+<td align="center">0,9864</td>
+<td align="center">0,9868</td>
+<td align="center">0,9871</td>
+<td align="center">0,9875</td>
+<td align="center">0,9878</td>
+<td align="center">0,9881</td>
+<td align="center">0,9884</td>
+<td align="center">0,9887</td>
+<td align="center">0,9890</td>
+</tr>
+<tr class="even">
+<td align="center">2,3</td>
+<td align="center">0,9893</td>
+<td align="center">0,9896</td>
+<td align="center">0,9898</td>
+<td align="center">0,9901</td>
+<td align="center">0,9904</td>
+<td align="center">0,9906</td>
+<td align="center">0,9909</td>
+<td align="center">0,9911</td>
+<td align="center">0,9913</td>
+<td align="center">0,9916</td>
+</tr>
+<tr class="odd">
+<td align="center">2,4</td>
+<td align="center">0,9918</td>
+<td align="center">0,9920</td>
+<td align="center">0,9922</td>
+<td align="center">0,9925</td>
+<td align="center">0,9927</td>
+<td align="center">0,9929</td>
+<td align="center">0,9931</td>
+<td align="center">0,9932</td>
+<td align="center">0,9934</td>
+<td align="center">0,9936</td>
+</tr>
+<tr class="even">
+<td align="center">2,5</td>
+<td align="center">0,9938</td>
+<td align="center">0,9940</td>
+<td align="center">0,9941</td>
+<td align="center">0,9943</td>
+<td align="center">0,9945</td>
+<td align="center">0,9946</td>
+<td align="center">0,9948</td>
+<td align="center">0,9949</td>
+<td align="center">0,9951</td>
+<td align="center">0,9952</td>
+</tr>
+<tr class="odd">
+<td align="center">2,6</td>
+<td align="center">0,9953</td>
+<td align="center">0,9955</td>
+<td align="center">0,9956</td>
+<td align="center">0,9957</td>
+<td align="center">0,9959</td>
+<td align="center">0,9960</td>
+<td align="center">0,9961</td>
+<td align="center">0,9962</td>
+<td align="center">0,9963</td>
+<td align="center">0,9964</td>
+</tr>
+<tr class="even">
+<td align="center">2,7</td>
+<td align="center">0,9965</td>
+<td align="center">0,9966</td>
+<td align="center">0,9967</td>
+<td align="center">0,9968</td>
+<td align="center">0,9969</td>
+<td align="center">0,9970</td>
+<td align="center">0,9971</td>
+<td align="center">0,9972</td>
+<td align="center">0,9973</td>
+<td align="center">0,9974</td>
+</tr>
+<tr class="odd">
+<td align="center">2,8</td>
+<td align="center">0,9974</td>
+<td align="center">0,9975</td>
+<td align="center">0,9976</td>
+<td align="center">0,9977</td>
+<td align="center">0,9977</td>
+<td align="center">0,9978</td>
+<td align="center">0,9979</td>
+<td align="center">0,9979</td>
+<td align="center">0,9980</td>
+<td align="center">0,9981</td>
+</tr>
+<tr class="even">
+<td align="center">2,9</td>
+<td align="center">0,9981</td>
+<td align="center">0,9982</td>
+<td align="center">0,9982</td>
+<td align="center">0,9983</td>
+<td align="center">0,9984</td>
+<td align="center">0,9984</td>
+<td align="center">0,9985</td>
+<td align="center">0,9985</td>
+<td align="center">0,9986</td>
+<td align="center">0,9986</td>
+</tr>
+<tr class="odd">
+<td align="center">3,0</td>
+<td align="center">0,9987</td>
+<td align="center">0,9987</td>
+<td align="center">0,9987</td>
+<td align="center">0,9988</td>
+<td align="center">0,9988</td>
+<td align="center">0,9989</td>
+<td align="center">0,9989</td>
+<td align="center">0,9989</td>
+<td align="center">0,9990</td>
+<td align="center">0,9990</td>
+</tr>
+<tr class="even">
+<td align="center">3,1</td>
+<td align="center">0,9990</td>
+<td align="center">0,9991</td>
+<td align="center">0,9991</td>
+<td align="center">0,9991</td>
+<td align="center">0,9992</td>
+<td align="center">0,9992</td>
+<td align="center">0,9992</td>
+<td align="center">0,9992</td>
+<td align="center">0,9993</td>
+<td align="center">0,9993</td>
+</tr>
+<tr class="odd">
+<td align="center">3,2</td>
+<td align="center">0,9993</td>
+<td align="center">0,9993</td>
+<td align="center">0,9994</td>
+<td align="center">0,9994</td>
+<td align="center">0,9994</td>
+<td align="center">0,9994</td>
+<td align="center">0,9994</td>
+<td align="center">0,9995</td>
+<td align="center">0,9995</td>
+<td align="center">0,9995</td>
+</tr>
+<tr class="even">
+<td align="center">3,3</td>
+<td align="center">0,9995</td>
+<td align="center">0,9995</td>
+<td align="center">0,9995</td>
+<td align="center">0,9996</td>
+<td align="center">0,9996</td>
+<td align="center">0,9996</td>
+<td align="center">0,9996</td>
+<td align="center">0,9996</td>
+<td align="center">0,9996</td>
+<td align="center">0,9997</td>
+</tr>
+<tr class="odd">
+<td align="center">3,4</td>
+<td align="center">0,9997</td>
+<td align="center">0,9997</td>
+<td align="center">0,9997</td>
+<td align="center">0,9997</td>
+<td align="center">0,9997</td>
+<td align="center">0,9997</td>
+<td align="center">0,9997</td>
+<td align="center">0,9997</td>
+<td align="center">0,9997</td>
+<td align="center">0,9998</td>
+</tr>
+</tbody>
+</table>
+<p>Valores críticos más usados: <span class="math inline">\(z_{0{,}05} =
+1{,}645\)</span>; <span class="math inline">\(z_{0{,}025} =
+1{,}960\)</span>; <span class="math inline">\(z_{0{,}01} =
+2{,}326\)</span>; <span class="math inline">\(z_{0{,}005} =
+2{,}576\)</span>.</p>
+</div>
+<div id="c.2-distribución-t-de-student" class="section level2">
+<h2>C.2 Distribución t de Student</h2>
+<p>La tabla da el valor <span
+class="math inline">\(t_{\alpha,\nu}\)</span> que deja un área <span
+class="math inline">\(\alpha\)</span> a su derecha en una distribución t
+con <span class="math inline">\(\nu\)</span> grados de libertad. Para un
+intervalo de confianza del 95 % o una prueba bilateral con <span
+class="math inline">\(\alpha = 0{,}05\)</span>, se usa la columna 0,025.
+En R: <code>qt(1 - alfa, gl)</code>; la probabilidad,
+<code>pt(t, gl)</code>.</p>
+<table>
+<caption>Tabla C.2. Valores críticos de la distribución t (área α a la
+derecha).</caption>
+<thead>
+<tr class="header">
+<th align="center">gl</th>
+<th align="center">0,100</th>
+<th align="center">0,050</th>
+<th align="center">0,025</th>
+<th align="center">0,010</th>
+<th align="center">0,005</th>
+<th align="center">0,001</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="center">1</td>
+<td align="center">3,078</td>
+<td align="center">6,314</td>
+<td align="center">12,706</td>
+<td align="center">31,821</td>
+<td align="center">63,657</td>
+<td align="center">318,309</td>
+</tr>
+<tr class="even">
+<td align="center">2</td>
+<td align="center">1,886</td>
+<td align="center">2,920</td>
+<td align="center">4,303</td>
+<td align="center">6,965</td>
+<td align="center">9,925</td>
+<td align="center">22,327</td>
+</tr>
+<tr class="odd">
+<td align="center">3</td>
+<td align="center">1,638</td>
+<td align="center">2,353</td>
+<td align="center">3,182</td>
+<td align="center">4,541</td>
+<td align="center">5,841</td>
+<td align="center">10,215</td>
+</tr>
+<tr class="even">
+<td align="center">4</td>
+<td align="center">1,533</td>
+<td align="center">2,132</td>
+<td align="center">2,776</td>
+<td align="center">3,747</td>
+<td align="center">4,604</td>
+<td align="center">7,173</td>
+</tr>
+<tr class="odd">
+<td align="center">5</td>
+<td align="center">1,476</td>
+<td align="center">2,015</td>
+<td align="center">2,571</td>
+<td align="center">3,365</td>
+<td align="center">4,032</td>
+<td align="center">5,893</td>
+</tr>
+<tr class="even">
+<td align="center">6</td>
+<td align="center">1,440</td>
+<td align="center">1,943</td>
+<td align="center">2,447</td>
+<td align="center">3,143</td>
+<td align="center">3,707</td>
+<td align="center">5,208</td>
+</tr>
+<tr class="odd">
+<td align="center">7</td>
+<td align="center">1,415</td>
+<td align="center">1,895</td>
+<td align="center">2,365</td>
+<td align="center">2,998</td>
+<td align="center">3,499</td>
+<td align="center">4,785</td>
+</tr>
+<tr class="even">
+<td align="center">8</td>
+<td align="center">1,397</td>
+<td align="center">1,860</td>
+<td align="center">2,306</td>
+<td align="center">2,896</td>
+<td align="center">3,355</td>
+<td align="center">4,501</td>
+</tr>
+<tr class="odd">
+<td align="center">9</td>
+<td align="center">1,383</td>
+<td align="center">1,833</td>
+<td align="center">2,262</td>
+<td align="center">2,821</td>
+<td align="center">3,250</td>
+<td align="center">4,297</td>
+</tr>
+<tr class="even">
+<td align="center">10</td>
+<td align="center">1,372</td>
+<td align="center">1,812</td>
+<td align="center">2,228</td>
+<td align="center">2,764</td>
+<td align="center">3,169</td>
+<td align="center">4,144</td>
+</tr>
+<tr class="odd">
+<td align="center">11</td>
+<td align="center">1,363</td>
+<td align="center">1,796</td>
+<td align="center">2,201</td>
+<td align="center">2,718</td>
+<td align="center">3,106</td>
+<td align="center">4,025</td>
+</tr>
+<tr class="even">
+<td align="center">12</td>
+<td align="center">1,356</td>
+<td align="center">1,782</td>
+<td align="center">2,179</td>
+<td align="center">2,681</td>
+<td align="center">3,055</td>
+<td align="center">3,930</td>
+</tr>
+<tr class="odd">
+<td align="center">13</td>
+<td align="center">1,350</td>
+<td align="center">1,771</td>
+<td align="center">2,160</td>
+<td align="center">2,650</td>
+<td align="center">3,012</td>
+<td align="center">3,852</td>
+</tr>
+<tr class="even">
+<td align="center">14</td>
+<td align="center">1,345</td>
+<td align="center">1,761</td>
+<td align="center">2,145</td>
+<td align="center">2,624</td>
+<td align="center">2,977</td>
+<td align="center">3,787</td>
+</tr>
+<tr class="odd">
+<td align="center">15</td>
+<td align="center">1,341</td>
+<td align="center">1,753</td>
+<td align="center">2,131</td>
+<td align="center">2,602</td>
+<td align="center">2,947</td>
+<td align="center">3,733</td>
+</tr>
+<tr class="even">
+<td align="center">16</td>
+<td align="center">1,337</td>
+<td align="center">1,746</td>
+<td align="center">2,120</td>
+<td align="center">2,583</td>
+<td align="center">2,921</td>
+<td align="center">3,686</td>
+</tr>
+<tr class="odd">
+<td align="center">17</td>
+<td align="center">1,333</td>
+<td align="center">1,740</td>
+<td align="center">2,110</td>
+<td align="center">2,567</td>
+<td align="center">2,898</td>
+<td align="center">3,646</td>
+</tr>
+<tr class="even">
+<td align="center">18</td>
+<td align="center">1,330</td>
+<td align="center">1,734</td>
+<td align="center">2,101</td>
+<td align="center">2,552</td>
+<td align="center">2,878</td>
+<td align="center">3,610</td>
+</tr>
+<tr class="odd">
+<td align="center">19</td>
+<td align="center">1,328</td>
+<td align="center">1,729</td>
+<td align="center">2,093</td>
+<td align="center">2,539</td>
+<td align="center">2,861</td>
+<td align="center">3,579</td>
+</tr>
+<tr class="even">
+<td align="center">20</td>
+<td align="center">1,325</td>
+<td align="center">1,725</td>
+<td align="center">2,086</td>
+<td align="center">2,528</td>
+<td align="center">2,845</td>
+<td align="center">3,552</td>
+</tr>
+<tr class="odd">
+<td align="center">21</td>
+<td align="center">1,323</td>
+<td align="center">1,721</td>
+<td align="center">2,080</td>
+<td align="center">2,518</td>
+<td align="center">2,831</td>
+<td align="center">3,527</td>
+</tr>
+<tr class="even">
+<td align="center">22</td>
+<td align="center">1,321</td>
+<td align="center">1,717</td>
+<td align="center">2,074</td>
+<td align="center">2,508</td>
+<td align="center">2,819</td>
+<td align="center">3,505</td>
+</tr>
+<tr class="odd">
+<td align="center">23</td>
+<td align="center">1,319</td>
+<td align="center">1,714</td>
+<td align="center">2,069</td>
+<td align="center">2,500</td>
+<td align="center">2,807</td>
+<td align="center">3,485</td>
+</tr>
+<tr class="even">
+<td align="center">24</td>
+<td align="center">1,318</td>
+<td align="center">1,711</td>
+<td align="center">2,064</td>
+<td align="center">2,492</td>
+<td align="center">2,797</td>
+<td align="center">3,467</td>
+</tr>
+<tr class="odd">
+<td align="center">25</td>
+<td align="center">1,316</td>
+<td align="center">1,708</td>
+<td align="center">2,060</td>
+<td align="center">2,485</td>
+<td align="center">2,787</td>
+<td align="center">3,450</td>
+</tr>
+<tr class="even">
+<td align="center">26</td>
+<td align="center">1,315</td>
+<td align="center">1,706</td>
+<td align="center">2,056</td>
+<td align="center">2,479</td>
+<td align="center">2,779</td>
+<td align="center">3,435</td>
+</tr>
+<tr class="odd">
+<td align="center">27</td>
+<td align="center">1,314</td>
+<td align="center">1,703</td>
+<td align="center">2,052</td>
+<td align="center">2,473</td>
+<td align="center">2,771</td>
+<td align="center">3,421</td>
+</tr>
+<tr class="even">
+<td align="center">28</td>
+<td align="center">1,313</td>
+<td align="center">1,701</td>
+<td align="center">2,048</td>
+<td align="center">2,467</td>
+<td align="center">2,763</td>
+<td align="center">3,408</td>
+</tr>
+<tr class="odd">
+<td align="center">29</td>
+<td align="center">1,311</td>
+<td align="center">1,699</td>
+<td align="center">2,045</td>
+<td align="center">2,462</td>
+<td align="center">2,756</td>
+<td align="center">3,396</td>
+</tr>
+<tr class="even">
+<td align="center">30</td>
+<td align="center">1,310</td>
+<td align="center">1,697</td>
+<td align="center">2,042</td>
+<td align="center">2,457</td>
+<td align="center">2,750</td>
+<td align="center">3,385</td>
+</tr>
+<tr class="odd">
+<td align="center">40</td>
+<td align="center">1,303</td>
+<td align="center">1,684</td>
+<td align="center">2,021</td>
+<td align="center">2,423</td>
+<td align="center">2,704</td>
+<td align="center">3,307</td>
+</tr>
+<tr class="even">
+<td align="center">50</td>
+<td align="center">1,299</td>
+<td align="center">1,676</td>
+<td align="center">2,009</td>
+<td align="center">2,403</td>
+<td align="center">2,678</td>
+<td align="center">3,261</td>
+</tr>
+<tr class="odd">
+<td align="center">60</td>
+<td align="center">1,296</td>
+<td align="center">1,671</td>
+<td align="center">2,000</td>
+<td align="center">2,390</td>
+<td align="center">2,660</td>
+<td align="center">3,232</td>
+</tr>
+<tr class="even">
+<td align="center">80</td>
+<td align="center">1,292</td>
+<td align="center">1,664</td>
+<td align="center">1,990</td>
+<td align="center">2,374</td>
+<td align="center">2,639</td>
+<td align="center">3,195</td>
+</tr>
+<tr class="odd">
+<td align="center">100</td>
+<td align="center">1,290</td>
+<td align="center">1,660</td>
+<td align="center">1,984</td>
+<td align="center">2,364</td>
+<td align="center">2,626</td>
+<td align="center">3,174</td>
+</tr>
+<tr class="even">
+<td align="center">120</td>
+<td align="center">1,289</td>
+<td align="center">1,658</td>
+<td align="center">1,980</td>
+<td align="center">2,358</td>
+<td align="center">2,617</td>
+<td align="center">3,160</td>
+</tr>
+<tr class="odd">
+<td align="center">∞</td>
+<td align="center">1,282</td>
+<td align="center">1,645</td>
+<td align="center">1,960</td>
+<td align="center">2,326</td>
+<td align="center">2,576</td>
+<td align="center">3,090</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="c.3-distribución-χ²" class="section level2">
+<h2>C.3 Distribución χ²</h2>
+<p>La tabla da el valor <span
+class="math inline">\(\chi^2_{\alpha,\nu}\)</span> que deja un área
+<span class="math inline">\(\alpha\)</span> a su derecha. Para los
+intervalos de la varianza (capítulo 5) se necesitan las dos colas; para
+las pruebas de bondad de ajuste e independencia (capítulo 10), solo la
+derecha. En R: <code>qchisq(1 - alfa, gl)</code>; la probabilidad de la
+cola derecha, <code>pchisq(x, gl, lower.tail = FALSE)</code>.</p>
+<table style="width:100%;">
+<caption>Tabla C.3. Valores críticos de la distribución χ² (área α a la
+derecha).</caption>
+<colgroup>
+<col width="6%" />
+<col width="8%" />
+<col width="8%" />
+<col width="8%" />
+<col width="8%" />
+<col width="8%" />
+<col width="10%" />
+<col width="10%" />
+<col width="10%" />
+<col width="10%" />
+<col width="10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="center">gl</th>
+<th align="center">0,995</th>
+<th align="center">0,990</th>
+<th align="center">0,975</th>
+<th align="center">0,950</th>
+<th align="center">0,900</th>
+<th align="center">0,100</th>
+<th align="center">0,050</th>
+<th align="center">0,025</th>
+<th align="center">0,010</th>
+<th align="center">0,005</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="center">1</td>
+<td align="center">0,00</td>
+<td align="center">0,00</td>
+<td align="center">0,00</td>
+<td align="center">0,00</td>
+<td align="center">0,02</td>
+<td align="center">2,71</td>
+<td align="center">3,84</td>
+<td align="center">5,02</td>
+<td align="center">6,63</td>
+<td align="center">7,88</td>
+</tr>
+<tr class="even">
+<td align="center">2</td>
+<td align="center">0,01</td>
+<td align="center">0,02</td>
+<td align="center">0,05</td>
+<td align="center">0,10</td>
+<td align="center">0,21</td>
+<td align="center">4,61</td>
+<td align="center">5,99</td>
+<td align="center">7,38</td>
+<td align="center">9,21</td>
+<td align="center">10,60</td>
+</tr>
+<tr class="odd">
+<td align="center">3</td>
+<td align="center">0,07</td>
+<td align="center">0,11</td>
+<td align="center">0,22</td>
+<td align="center">0,35</td>
+<td align="center">0,58</td>
+<td align="center">6,25</td>
+<td align="center">7,81</td>
+<td align="center">9,35</td>
+<td align="center">11,34</td>
+<td align="center">12,84</td>
+</tr>
+<tr class="even">
+<td align="center">4</td>
+<td align="center">0,21</td>
+<td align="center">0,30</td>
+<td align="center">0,48</td>
+<td align="center">0,71</td>
+<td align="center">1,06</td>
+<td align="center">7,78</td>
+<td align="center">9,49</td>
+<td align="center">11,14</td>
+<td align="center">13,28</td>
+<td align="center">14,86</td>
+</tr>
+<tr class="odd">
+<td align="center">5</td>
+<td align="center">0,41</td>
+<td align="center">0,55</td>
+<td align="center">0,83</td>
+<td align="center">1,15</td>
+<td align="center">1,61</td>
+<td align="center">9,24</td>
+<td align="center">11,07</td>
+<td align="center">12,83</td>
+<td align="center">15,09</td>
+<td align="center">16,75</td>
+</tr>
+<tr class="even">
+<td align="center">6</td>
+<td align="center">0,68</td>
+<td align="center">0,87</td>
+<td align="center">1,24</td>
+<td align="center">1,64</td>
+<td align="center">2,20</td>
+<td align="center">10,64</td>
+<td align="center">12,59</td>
+<td align="center">14,45</td>
+<td align="center">16,81</td>
+<td align="center">18,55</td>
+</tr>
+<tr class="odd">
+<td align="center">7</td>
+<td align="center">0,99</td>
+<td align="center">1,24</td>
+<td align="center">1,69</td>
+<td align="center">2,17</td>
+<td align="center">2,83</td>
+<td align="center">12,02</td>
+<td align="center">14,07</td>
+<td align="center">16,01</td>
+<td align="center">18,48</td>
+<td align="center">20,28</td>
+</tr>
+<tr class="even">
+<td align="center">8</td>
+<td align="center">1,34</td>
+<td align="center">1,65</td>
+<td align="center">2,18</td>
+<td align="center">2,73</td>
+<td align="center">3,49</td>
+<td align="center">13,36</td>
+<td align="center">15,51</td>
+<td align="center">17,53</td>
+<td align="center">20,09</td>
+<td align="center">21,95</td>
+</tr>
+<tr class="odd">
+<td align="center">9</td>
+<td align="center">1,73</td>
+<td align="center">2,09</td>
+<td align="center">2,70</td>
+<td align="center">3,33</td>
+<td align="center">4,17</td>
+<td align="center">14,68</td>
+<td align="center">16,92</td>
+<td align="center">19,02</td>
+<td align="center">21,67</td>
+<td align="center">23,59</td>
+</tr>
+<tr class="even">
+<td align="center">10</td>
+<td align="center">2,16</td>
+<td align="center">2,56</td>
+<td align="center">3,25</td>
+<td align="center">3,94</td>
+<td align="center">4,87</td>
+<td align="center">15,99</td>
+<td align="center">18,31</td>
+<td align="center">20,48</td>
+<td align="center">23,21</td>
+<td align="center">25,19</td>
+</tr>
+<tr class="odd">
+<td align="center">11</td>
+<td align="center">2,60</td>
+<td align="center">3,05</td>
+<td align="center">3,82</td>
+<td align="center">4,57</td>
+<td align="center">5,58</td>
+<td align="center">17,28</td>
+<td align="center">19,68</td>
+<td align="center">21,92</td>
+<td align="center">24,72</td>
+<td align="center">26,76</td>
+</tr>
+<tr class="even">
+<td align="center">12</td>
+<td align="center">3,07</td>
+<td align="center">3,57</td>
+<td align="center">4,40</td>
+<td align="center">5,23</td>
+<td align="center">6,30</td>
+<td align="center">18,55</td>
+<td align="center">21,03</td>
+<td align="center">23,34</td>
+<td align="center">26,22</td>
+<td align="center">28,30</td>
+</tr>
+<tr class="odd">
+<td align="center">13</td>
+<td align="center">3,57</td>
+<td align="center">4,11</td>
+<td align="center">5,01</td>
+<td align="center">5,89</td>
+<td align="center">7,04</td>
+<td align="center">19,81</td>
+<td align="center">22,36</td>
+<td align="center">24,74</td>
+<td align="center">27,69</td>
+<td align="center">29,82</td>
+</tr>
+<tr class="even">
+<td align="center">14</td>
+<td align="center">4,07</td>
+<td align="center">4,66</td>
+<td align="center">5,63</td>
+<td align="center">6,57</td>
+<td align="center">7,79</td>
+<td align="center">21,06</td>
+<td align="center">23,68</td>
+<td align="center">26,12</td>
+<td align="center">29,14</td>
+<td align="center">31,32</td>
+</tr>
+<tr class="odd">
+<td align="center">15</td>
+<td align="center">4,60</td>
+<td align="center">5,23</td>
+<td align="center">6,26</td>
+<td align="center">7,26</td>
+<td align="center">8,55</td>
+<td align="center">22,31</td>
+<td align="center">25,00</td>
+<td align="center">27,49</td>
+<td align="center">30,58</td>
+<td align="center">32,80</td>
+</tr>
+<tr class="even">
+<td align="center">16</td>
+<td align="center">5,14</td>
+<td align="center">5,81</td>
+<td align="center">6,91</td>
+<td align="center">7,96</td>
+<td align="center">9,31</td>
+<td align="center">23,54</td>
+<td align="center">26,30</td>
+<td align="center">28,85</td>
+<td align="center">32,00</td>
+<td align="center">34,27</td>
+</tr>
+<tr class="odd">
+<td align="center">17</td>
+<td align="center">5,70</td>
+<td align="center">6,41</td>
+<td align="center">7,56</td>
+<td align="center">8,67</td>
+<td align="center">10,09</td>
+<td align="center">24,77</td>
+<td align="center">27,59</td>
+<td align="center">30,19</td>
+<td align="center">33,41</td>
+<td align="center">35,72</td>
+</tr>
+<tr class="even">
+<td align="center">18</td>
+<td align="center">6,26</td>
+<td align="center">7,01</td>
+<td align="center">8,23</td>
+<td align="center">9,39</td>
+<td align="center">10,86</td>
+<td align="center">25,99</td>
+<td align="center">28,87</td>
+<td align="center">31,53</td>
+<td align="center">34,81</td>
+<td align="center">37,16</td>
+</tr>
+<tr class="odd">
+<td align="center">19</td>
+<td align="center">6,84</td>
+<td align="center">7,63</td>
+<td align="center">8,91</td>
+<td align="center">10,12</td>
+<td align="center">11,65</td>
+<td align="center">27,20</td>
+<td align="center">30,14</td>
+<td align="center">32,85</td>
+<td align="center">36,19</td>
+<td align="center">38,58</td>
+</tr>
+<tr class="even">
+<td align="center">20</td>
+<td align="center">7,43</td>
+<td align="center">8,26</td>
+<td align="center">9,59</td>
+<td align="center">10,85</td>
+<td align="center">12,44</td>
+<td align="center">28,41</td>
+<td align="center">31,41</td>
+<td align="center">34,17</td>
+<td align="center">37,57</td>
+<td align="center">40,00</td>
+</tr>
+<tr class="odd">
+<td align="center">21</td>
+<td align="center">8,03</td>
+<td align="center">8,90</td>
+<td align="center">10,28</td>
+<td align="center">11,59</td>
+<td align="center">13,24</td>
+<td align="center">29,62</td>
+<td align="center">32,67</td>
+<td align="center">35,48</td>
+<td align="center">38,93</td>
+<td align="center">41,40</td>
+</tr>
+<tr class="even">
+<td align="center">22</td>
+<td align="center">8,64</td>
+<td align="center">9,54</td>
+<td align="center">10,98</td>
+<td align="center">12,34</td>
+<td align="center">14,04</td>
+<td align="center">30,81</td>
+<td align="center">33,92</td>
+<td align="center">36,78</td>
+<td align="center">40,29</td>
+<td align="center">42,80</td>
+</tr>
+<tr class="odd">
+<td align="center">23</td>
+<td align="center">9,26</td>
+<td align="center">10,20</td>
+<td align="center">11,69</td>
+<td align="center">13,09</td>
+<td align="center">14,85</td>
+<td align="center">32,01</td>
+<td align="center">35,17</td>
+<td align="center">38,08</td>
+<td align="center">41,64</td>
+<td align="center">44,18</td>
+</tr>
+<tr class="even">
+<td align="center">24</td>
+<td align="center">9,89</td>
+<td align="center">10,86</td>
+<td align="center">12,40</td>
+<td align="center">13,85</td>
+<td align="center">15,66</td>
+<td align="center">33,20</td>
+<td align="center">36,42</td>
+<td align="center">39,36</td>
+<td align="center">42,98</td>
+<td align="center">45,56</td>
+</tr>
+<tr class="odd">
+<td align="center">25</td>
+<td align="center">10,52</td>
+<td align="center">11,52</td>
+<td align="center">13,12</td>
+<td align="center">14,61</td>
+<td align="center">16,47</td>
+<td align="center">34,38</td>
+<td align="center">37,65</td>
+<td align="center">40,65</td>
+<td align="center">44,31</td>
+<td align="center">46,93</td>
+</tr>
+<tr class="even">
+<td align="center">26</td>
+<td align="center">11,16</td>
+<td align="center">12,20</td>
+<td align="center">13,84</td>
+<td align="center">15,38</td>
+<td align="center">17,29</td>
+<td align="center">35,56</td>
+<td align="center">38,89</td>
+<td align="center">41,92</td>
+<td align="center">45,64</td>
+<td align="center">48,29</td>
+</tr>
+<tr class="odd">
+<td align="center">27</td>
+<td align="center">11,81</td>
+<td align="center">12,88</td>
+<td align="center">14,57</td>
+<td align="center">16,15</td>
+<td align="center">18,11</td>
+<td align="center">36,74</td>
+<td align="center">40,11</td>
+<td align="center">43,19</td>
+<td align="center">46,96</td>
+<td align="center">49,64</td>
+</tr>
+<tr class="even">
+<td align="center">28</td>
+<td align="center">12,46</td>
+<td align="center">13,56</td>
+<td align="center">15,31</td>
+<td align="center">16,93</td>
+<td align="center">18,94</td>
+<td align="center">37,92</td>
+<td align="center">41,34</td>
+<td align="center">44,46</td>
+<td align="center">48,28</td>
+<td align="center">50,99</td>
+</tr>
+<tr class="odd">
+<td align="center">29</td>
+<td align="center">13,12</td>
+<td align="center">14,26</td>
+<td align="center">16,05</td>
+<td align="center">17,71</td>
+<td align="center">19,77</td>
+<td align="center">39,09</td>
+<td align="center">42,56</td>
+<td align="center">45,72</td>
+<td align="center">49,59</td>
+<td align="center">52,34</td>
+</tr>
+<tr class="even">
+<td align="center">30</td>
+<td align="center">13,79</td>
+<td align="center">14,95</td>
+<td align="center">16,79</td>
+<td align="center">18,49</td>
+<td align="center">20,60</td>
+<td align="center">40,26</td>
+<td align="center">43,77</td>
+<td align="center">46,98</td>
+<td align="center">50,89</td>
+<td align="center">53,67</td>
+</tr>
+<tr class="odd">
+<td align="center">40</td>
+<td align="center">20,71</td>
+<td align="center">22,16</td>
+<td align="center">24,43</td>
+<td align="center">26,51</td>
+<td align="center">29,05</td>
+<td align="center">51,81</td>
+<td align="center">55,76</td>
+<td align="center">59,34</td>
+<td align="center">63,69</td>
+<td align="center">66,77</td>
+</tr>
+<tr class="even">
+<td align="center">50</td>
+<td align="center">27,99</td>
+<td align="center">29,71</td>
+<td align="center">32,36</td>
+<td align="center">34,76</td>
+<td align="center">37,69</td>
+<td align="center">63,17</td>
+<td align="center">67,50</td>
+<td align="center">71,42</td>
+<td align="center">76,15</td>
+<td align="center">79,49</td>
+</tr>
+<tr class="odd">
+<td align="center">60</td>
+<td align="center">35,53</td>
+<td align="center">37,48</td>
+<td align="center">40,48</td>
+<td align="center">43,19</td>
+<td align="center">46,46</td>
+<td align="center">74,40</td>
+<td align="center">79,08</td>
+<td align="center">83,30</td>
+<td align="center">88,38</td>
+<td align="center">91,95</td>
+</tr>
+<tr class="even">
+<td align="center">80</td>
+<td align="center">51,17</td>
+<td align="center">53,54</td>
+<td align="center">57,15</td>
+<td align="center">60,39</td>
+<td align="center">64,28</td>
+<td align="center">96,58</td>
+<td align="center">101,88</td>
+<td align="center">106,63</td>
+<td align="center">112,33</td>
+<td align="center">116,32</td>
+</tr>
+<tr class="odd">
+<td align="center">100</td>
+<td align="center">67,33</td>
+<td align="center">70,06</td>
+<td align="center">74,22</td>
+<td align="center">77,93</td>
+<td align="center">82,36</td>
+<td align="center">118,50</td>
+<td align="center">124,34</td>
+<td align="center">129,56</td>
+<td align="center">135,81</td>
+<td align="center">140,17</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="c.4-distribución-f" class="section level2">
+<h2>C.4 Distribución F</h2>
+<p>La tabla da el valor <span
+class="math inline">\(F_{0{,}05;\,\nu_1,\nu_2}\)</span> que deja un área
+de 0,05 a su derecha, con <span class="math inline">\(\nu_1\)</span>
+grados de libertad en el numerador (columnas) y <span
+class="math inline">\(\nu_2\)</span> en el denominador (filas). Se usa
+en el ANOVA (capítulo 11), en la prueba global de la regresión (capítulo
+14) y en la comparación de varianzas (capítulo 9). Para la cola
+izquierda: <span class="math inline">\(F_{1-\alpha;\,\nu_1,\nu_2} =
+1/F_{\alpha;\,\nu_2,\nu_1}\)</span>. En R:
+<code>qf(0.95, gl1, gl2)</code>; la probabilidad,
+<code>pf(F, gl1, gl2, lower.tail = FALSE)</code>.</p>
+<table>
+<caption>Tabla C.4. Valores críticos de la distribución F para α =
+0,05.</caption>
+<colgroup>
+<col width="7%" />
+<col width="7%" />
+<col width="7%" />
+<col width="7%" />
+<col width="7%" />
+<col width="7%" />
+<col width="7%" />
+<col width="7%" />
+<col width="7%" />
+<col width="7%" />
+<col width="7%" />
+<col width="7%" />
+<col width="7%" />
+<col width="7%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="center">ν₂  ν₁</th>
+<th align="center">1</th>
+<th align="center">2</th>
+<th align="center">3</th>
+<th align="center">4</th>
+<th align="center">5</th>
+<th align="center">6</th>
+<th align="center">7</th>
+<th align="center">8</th>
+<th align="center">9</th>
+<th align="center">10</th>
+<th align="center">12</th>
+<th align="center">15</th>
+<th align="center">20</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="center">1</td>
+<td align="center">161,45</td>
+<td align="center">199,50</td>
+<td align="center">215,71</td>
+<td align="center">224,58</td>
+<td align="center">230,16</td>
+<td align="center">233,99</td>
+<td align="center">236,77</td>
+<td align="center">238,88</td>
+<td align="center">240,54</td>
+<td align="center">241,88</td>
+<td align="center">243,91</td>
+<td align="center">245,95</td>
+<td align="center">248,01</td>
+</tr>
+<tr class="even">
+<td align="center">2</td>
+<td align="center">18,51</td>
+<td align="center">19,00</td>
+<td align="center">19,16</td>
+<td align="center">19,25</td>
+<td align="center">19,30</td>
+<td align="center">19,33</td>
+<td align="center">19,35</td>
+<td align="center">19,37</td>
+<td align="center">19,38</td>
+<td align="center">19,40</td>
+<td align="center">19,41</td>
+<td align="center">19,43</td>
+<td align="center">19,45</td>
+</tr>
+<tr class="odd">
+<td align="center">3</td>
+<td align="center">10,13</td>
+<td align="center">9,55</td>
+<td align="center">9,28</td>
+<td align="center">9,12</td>
+<td align="center">9,01</td>
+<td align="center">8,94</td>
+<td align="center">8,89</td>
+<td align="center">8,85</td>
+<td align="center">8,81</td>
+<td align="center">8,79</td>
+<td align="center">8,74</td>
+<td align="center">8,70</td>
+<td align="center">8,66</td>
+</tr>
+<tr class="even">
+<td align="center">4</td>
+<td align="center">7,71</td>
+<td align="center">6,94</td>
+<td align="center">6,59</td>
+<td align="center">6,39</td>
+<td align="center">6,26</td>
+<td align="center">6,16</td>
+<td align="center">6,09</td>
+<td align="center">6,04</td>
+<td align="center">6,00</td>
+<td align="center">5,96</td>
+<td align="center">5,91</td>
+<td align="center">5,86</td>
+<td align="center">5,80</td>
+</tr>
+<tr class="odd">
+<td align="center">5</td>
+<td align="center">6,61</td>
+<td align="center">5,79</td>
+<td align="center">5,41</td>
+<td align="center">5,19</td>
+<td align="center">5,05</td>
+<td align="center">4,95</td>
+<td align="center">4,88</td>
+<td align="center">4,82</td>
+<td align="center">4,77</td>
+<td align="center">4,74</td>
+<td align="center">4,68</td>
+<td align="center">4,62</td>
+<td align="center">4,56</td>
+</tr>
+<tr class="even">
+<td align="center">6</td>
+<td align="center">5,99</td>
+<td align="center">5,14</td>
+<td align="center">4,76</td>
+<td align="center">4,53</td>
+<td align="center">4,39</td>
+<td align="center">4,28</td>
+<td align="center">4,21</td>
+<td align="center">4,15</td>
+<td align="center">4,10</td>
+<td align="center">4,06</td>
+<td align="center">4,00</td>
+<td align="center">3,94</td>
+<td align="center">3,87</td>
+</tr>
+<tr class="odd">
+<td align="center">7</td>
+<td align="center">5,59</td>
+<td align="center">4,74</td>
+<td align="center">4,35</td>
+<td align="center">4,12</td>
+<td align="center">3,97</td>
+<td align="center">3,87</td>
+<td align="center">3,79</td>
+<td align="center">3,73</td>
+<td align="center">3,68</td>
+<td align="center">3,64</td>
+<td align="center">3,57</td>
+<td align="center">3,51</td>
+<td align="center">3,44</td>
+</tr>
+<tr class="even">
+<td align="center">8</td>
+<td align="center">5,32</td>
+<td align="center">4,46</td>
+<td align="center">4,07</td>
+<td align="center">3,84</td>
+<td align="center">3,69</td>
+<td align="center">3,58</td>
+<td align="center">3,50</td>
+<td align="center">3,44</td>
+<td align="center">3,39</td>
+<td align="center">3,35</td>
+<td align="center">3,28</td>
+<td align="center">3,22</td>
+<td align="center">3,15</td>
+</tr>
+<tr class="odd">
+<td align="center">9</td>
+<td align="center">5,12</td>
+<td align="center">4,26</td>
+<td align="center">3,86</td>
+<td align="center">3,63</td>
+<td align="center">3,48</td>
+<td align="center">3,37</td>
+<td align="center">3,29</td>
+<td align="center">3,23</td>
+<td align="center">3,18</td>
+<td align="center">3,14</td>
+<td align="center">3,07</td>
+<td align="center">3,01</td>
+<td align="center">2,94</td>
+</tr>
+<tr class="even">
+<td align="center">10</td>
+<td align="center">4,96</td>
+<td align="center">4,10</td>
+<td align="center">3,71</td>
+<td align="center">3,48</td>
+<td align="center">3,33</td>
+<td align="center">3,22</td>
+<td align="center">3,14</td>
+<td align="center">3,07</td>
+<td align="center">3,02</td>
+<td align="center">2,98</td>
+<td align="center">2,91</td>
+<td align="center">2,85</td>
+<td align="center">2,77</td>
+</tr>
+<tr class="odd">
+<td align="center">11</td>
+<td align="center">4,84</td>
+<td align="center">3,98</td>
+<td align="center">3,59</td>
+<td align="center">3,36</td>
+<td align="center">3,20</td>
+<td align="center">3,09</td>
+<td align="center">3,01</td>
+<td align="center">2,95</td>
+<td align="center">2,90</td>
+<td align="center">2,85</td>
+<td align="center">2,79</td>
+<td align="center">2,72</td>
+<td align="center">2,65</td>
+</tr>
+<tr class="even">
+<td align="center">12</td>
+<td align="center">4,75</td>
+<td align="center">3,89</td>
+<td align="center">3,49</td>
+<td align="center">3,26</td>
+<td align="center">3,11</td>
+<td align="center">3,00</td>
+<td align="center">2,91</td>
+<td align="center">2,85</td>
+<td align="center">2,80</td>
+<td align="center">2,75</td>
+<td align="center">2,69</td>
+<td align="center">2,62</td>
+<td align="center">2,54</td>
+</tr>
+<tr class="odd">
+<td align="center">13</td>
+<td align="center">4,67</td>
+<td align="center">3,81</td>
+<td align="center">3,41</td>
+<td align="center">3,18</td>
+<td align="center">3,03</td>
+<td align="center">2,92</td>
+<td align="center">2,83</td>
+<td align="center">2,77</td>
+<td align="center">2,71</td>
+<td align="center">2,67</td>
+<td align="center">2,60</td>
+<td align="center">2,53</td>
+<td align="center">2,46</td>
+</tr>
+<tr class="even">
+<td align="center">14</td>
+<td align="center">4,60</td>
+<td align="center">3,74</td>
+<td align="center">3,34</td>
+<td align="center">3,11</td>
+<td align="center">2,96</td>
+<td align="center">2,85</td>
+<td align="center">2,76</td>
+<td align="center">2,70</td>
+<td align="center">2,65</td>
+<td align="center">2,60</td>
+<td align="center">2,53</td>
+<td align="center">2,46</td>
+<td align="center">2,39</td>
+</tr>
+<tr class="odd">
+<td align="center">15</td>
+<td align="center">4,54</td>
+<td align="center">3,68</td>
+<td align="center">3,29</td>
+<td align="center">3,06</td>
+<td align="center">2,90</td>
+<td align="center">2,79</td>
+<td align="center">2,71</td>
+<td align="center">2,64</td>
+<td align="center">2,59</td>
+<td align="center">2,54</td>
+<td align="center">2,48</td>
+<td align="center">2,40</td>
+<td align="center">2,33</td>
+</tr>
+<tr class="even">
+<td align="center">16</td>
+<td align="center">4,49</td>
+<td align="center">3,63</td>
+<td align="center">3,24</td>
+<td align="center">3,01</td>
+<td align="center">2,85</td>
+<td align="center">2,74</td>
+<td align="center">2,66</td>
+<td align="center">2,59</td>
+<td align="center">2,54</td>
+<td align="center">2,49</td>
+<td align="center">2,42</td>
+<td align="center">2,35</td>
+<td align="center">2,28</td>
+</tr>
+<tr class="odd">
+<td align="center">17</td>
+<td align="center">4,45</td>
+<td align="center">3,59</td>
+<td align="center">3,20</td>
+<td align="center">2,96</td>
+<td align="center">2,81</td>
+<td align="center">2,70</td>
+<td align="center">2,61</td>
+<td align="center">2,55</td>
+<td align="center">2,49</td>
+<td align="center">2,45</td>
+<td align="center">2,38</td>
+<td align="center">2,31</td>
+<td align="center">2,23</td>
+</tr>
+<tr class="even">
+<td align="center">18</td>
+<td align="center">4,41</td>
+<td align="center">3,55</td>
+<td align="center">3,16</td>
+<td align="center">2,93</td>
+<td align="center">2,77</td>
+<td align="center">2,66</td>
+<td align="center">2,58</td>
+<td align="center">2,51</td>
+<td align="center">2,46</td>
+<td align="center">2,41</td>
+<td align="center">2,34</td>
+<td align="center">2,27</td>
+<td align="center">2,19</td>
+</tr>
+<tr class="odd">
+<td align="center">19</td>
+<td align="center">4,38</td>
+<td align="center">3,52</td>
+<td align="center">3,13</td>
+<td align="center">2,90</td>
+<td align="center">2,74</td>
+<td align="center">2,63</td>
+<td align="center">2,54</td>
+<td align="center">2,48</td>
+<td align="center">2,42</td>
+<td align="center">2,38</td>
+<td align="center">2,31</td>
+<td align="center">2,23</td>
+<td align="center">2,16</td>
+</tr>
+<tr class="even">
+<td align="center">20</td>
+<td align="center">4,35</td>
+<td align="center">3,49</td>
+<td align="center">3,10</td>
+<td align="center">2,87</td>
+<td align="center">2,71</td>
+<td align="center">2,60</td>
+<td align="center">2,51</td>
+<td align="center">2,45</td>
+<td align="center">2,39</td>
+<td align="center">2,35</td>
+<td align="center">2,28</td>
+<td align="center">2,20</td>
+<td align="center">2,12</td>
+</tr>
+<tr class="odd">
+<td align="center">25</td>
+<td align="center">4,24</td>
+<td align="center">3,39</td>
+<td align="center">2,99</td>
+<td align="center">2,76</td>
+<td align="center">2,60</td>
+<td align="center">2,49</td>
+<td align="center">2,40</td>
+<td align="center">2,34</td>
+<td align="center">2,28</td>
+<td align="center">2,24</td>
+<td align="center">2,16</td>
+<td align="center">2,09</td>
+<td align="center">2,01</td>
+</tr>
+<tr class="even">
+<td align="center">30</td>
+<td align="center">4,17</td>
+<td align="center">3,32</td>
+<td align="center">2,92</td>
+<td align="center">2,69</td>
+<td align="center">2,53</td>
+<td align="center">2,42</td>
+<td align="center">2,33</td>
+<td align="center">2,27</td>
+<td align="center">2,21</td>
+<td align="center">2,16</td>
+<td align="center">2,09</td>
+<td align="center">2,01</td>
+<td align="center">1,93</td>
+</tr>
+<tr class="odd">
+<td align="center">40</td>
+<td align="center">4,08</td>
+<td align="center">3,23</td>
+<td align="center">2,84</td>
+<td align="center">2,61</td>
+<td align="center">2,45</td>
+<td align="center">2,34</td>
+<td align="center">2,25</td>
+<td align="center">2,18</td>
+<td align="center">2,12</td>
+<td align="center">2,08</td>
+<td align="center">2,00</td>
+<td align="center">1,92</td>
+<td align="center">1,84</td>
+</tr>
+<tr class="even">
+<td align="center">60</td>
+<td align="center">4,00</td>
+<td align="center">3,15</td>
+<td align="center">2,76</td>
+<td align="center">2,53</td>
+<td align="center">2,37</td>
+<td align="center">2,25</td>
+<td align="center">2,17</td>
+<td align="center">2,10</td>
+<td align="center">2,04</td>
+<td align="center">1,99</td>
+<td align="center">1,92</td>
+<td align="center">1,84</td>
+<td align="center">1,75</td>
+</tr>
+<tr class="odd">
+<td align="center">120</td>
+<td align="center">3,92</td>
+<td align="center">3,07</td>
+<td align="center">2,68</td>
+<td align="center">2,45</td>
+<td align="center">2,29</td>
+<td align="center">2,18</td>
+<td align="center">2,09</td>
+<td align="center">2,02</td>
+<td align="center">1,96</td>
+<td align="center">1,91</td>
+<td align="center">1,83</td>
+<td align="center">1,75</td>
+<td align="center">1,66</td>
+</tr>
+<tr class="even">
+<td align="center">∞</td>
+<td align="center">3,84</td>
+<td align="center">3,00</td>
+<td align="center">2,60</td>
+<td align="center">2,37</td>
+<td align="center">2,21</td>
+<td align="center">2,10</td>
+<td align="center">2,01</td>
+<td align="center">1,94</td>
+<td align="center">1,88</td>
+<td align="center">1,83</td>
+<td align="center">1,75</td>
+<td align="center">1,67</td>
+<td align="center">1,57</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="c.5-prueba-de-rangos-con-signo-de-wilcoxon"
+class="section level2">
+<h2>C.5 Prueba de rangos con signo de Wilcoxon</h2>
+<p>Para la prueba de rangos con signo con <span
+class="math inline">\(n\)</span> diferencias no nulas, la tabla da el
+mayor valor <span class="math inline">\(V\)</span> tal que <span
+class="math inline">\(P(V \le v) \le \alpha\)</span> bajo <span
+class="math inline">\(H_0\)</span>. Se rechaza <span
+class="math inline">\(H_0\)</span> (prueba bilateral) si el menor de
+<span class="math inline">\(V\)</span> y <span
+class="math inline">\(n(n+1)/2 - V\)</span> es menor o igual que el
+valor de la columna correspondiente a <span
+class="math inline">\(\alpha/2\)</span>. Un guion indica que con ese
+<span class="math inline">\(n\)</span> no es posible alcanzar el nivel.
+En R: <code>qsignrank(alfa, n)</code> y, para la prueba completa,
+<code>wilcox.test</code>.</p>
+<table>
+<caption>Tabla C.5. Valores críticos inferiores de la prueba de rangos
+con signo de Wilcoxon (cola izquierda).</caption>
+<thead>
+<tr class="header">
+<th align="center">n</th>
+<th align="center">α = 0,050</th>
+<th align="center">α = 0,025</th>
+<th align="center">α = 0,010</th>
+<th align="center">α = 0,005</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="center">5</td>
+<td align="center">0</td>
+<td align="center">–</td>
+<td align="center">–</td>
+<td align="center">–</td>
+</tr>
+<tr class="even">
+<td align="center">6</td>
+<td align="center">2</td>
+<td align="center">0</td>
+<td align="center">–</td>
+<td align="center">–</td>
+</tr>
+<tr class="odd">
+<td align="center">7</td>
+<td align="center">3</td>
+<td align="center">2</td>
+<td align="center">0</td>
+<td align="center">–</td>
+</tr>
+<tr class="even">
+<td align="center">8</td>
+<td align="center">5</td>
+<td align="center">3</td>
+<td align="center">1</td>
+<td align="center">0</td>
+</tr>
+<tr class="odd">
+<td align="center">9</td>
+<td align="center">8</td>
+<td align="center">5</td>
+<td align="center">3</td>
+<td align="center">1</td>
+</tr>
+<tr class="even">
+<td align="center">10</td>
+<td align="center">10</td>
+<td align="center">8</td>
+<td align="center">5</td>
+<td align="center">3</td>
+</tr>
+<tr class="odd">
+<td align="center">11</td>
+<td align="center">13</td>
+<td align="center">10</td>
+<td align="center">7</td>
+<td align="center">5</td>
+</tr>
+<tr class="even">
+<td align="center">12</td>
+<td align="center">17</td>
+<td align="center">13</td>
+<td align="center">9</td>
+<td align="center">7</td>
+</tr>
+<tr class="odd">
+<td align="center">13</td>
+<td align="center">21</td>
+<td align="center">17</td>
+<td align="center">12</td>
+<td align="center">9</td>
+</tr>
+<tr class="even">
+<td align="center">14</td>
+<td align="center">25</td>
+<td align="center">21</td>
+<td align="center">15</td>
+<td align="center">12</td>
+</tr>
+<tr class="odd">
+<td align="center">15</td>
+<td align="center">30</td>
+<td align="center">25</td>
+<td align="center">19</td>
+<td align="center">15</td>
+</tr>
+<tr class="even">
+<td align="center">16</td>
+<td align="center">35</td>
+<td align="center">29</td>
+<td align="center">23</td>
+<td align="center">19</td>
+</tr>
+<tr class="odd">
+<td align="center">17</td>
+<td align="center">41</td>
+<td align="center">34</td>
+<td align="center">27</td>
+<td align="center">23</td>
+</tr>
+<tr class="even">
+<td align="center">18</td>
+<td align="center">47</td>
+<td align="center">40</td>
+<td align="center">32</td>
+<td align="center">27</td>
+</tr>
+<tr class="odd">
+<td align="center">19</td>
+<td align="center">53</td>
+<td align="center">46</td>
+<td align="center">37</td>
+<td align="center">32</td>
+</tr>
+<tr class="even">
+<td align="center">20</td>
+<td align="center">60</td>
+<td align="center">52</td>
+<td align="center">43</td>
+<td align="center">37</td>
+</tr>
+<tr class="odd">
+<td align="center">21</td>
+<td align="center">67</td>
+<td align="center">58</td>
+<td align="center">49</td>
+<td align="center">42</td>
+</tr>
+<tr class="even">
+<td align="center">22</td>
+<td align="center">75</td>
+<td align="center">65</td>
+<td align="center">55</td>
+<td align="center">48</td>
+</tr>
+<tr class="odd">
+<td align="center">23</td>
+<td align="center">83</td>
+<td align="center">73</td>
+<td align="center">62</td>
+<td align="center">54</td>
+</tr>
+<tr class="even">
+<td align="center">24</td>
+<td align="center">91</td>
+<td align="center">81</td>
+<td align="center">69</td>
+<td align="center">61</td>
+</tr>
+<tr class="odd">
+<td align="center">25</td>
+<td align="center">100</td>
+<td align="center">89</td>
+<td align="center">76</td>
+<td align="center">68</td>
+</tr>
+<tr class="even">
+<td align="center">26</td>
+<td align="center">110</td>
+<td align="center">98</td>
+<td align="center">84</td>
+<td align="center">75</td>
+</tr>
+<tr class="odd">
+<td align="center">27</td>
+<td align="center">119</td>
+<td align="center">107</td>
+<td align="center">92</td>
+<td align="center">83</td>
+</tr>
+<tr class="even">
+<td align="center">28</td>
+<td align="center">130</td>
+<td align="center">116</td>
+<td align="center">101</td>
+<td align="center">91</td>
+</tr>
+<tr class="odd">
+<td align="center">29</td>
+<td align="center">140</td>
+<td align="center">126</td>
+<td align="center">110</td>
+<td align="center">100</td>
+</tr>
+<tr class="even">
+<td align="center">30</td>
+<td align="center">151</td>
+<td align="center">137</td>
+<td align="center">120</td>
+<td align="center">109</td>
+</tr>
+</tbody>
+</table>
+<p>Para <span class="math inline">\(n &gt; 30\)</span> se usa la
+aproximación normal: <span class="math inline">\(Z = (V -
+n(n+1)/4)/\sqrt{n(n+1)(2n+1)/24}\)</span>.</p>
+</div>
+<div id="c.6-equivalencias-en-r-y-en-excel" class="section level2">
+<h2>C.6 Equivalencias en R y en Excel</h2>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Cálculo</th>
+<th>R</th>
+<th>Excel</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(P(Z \le z)\)</span></td>
+<td><code>pnorm(z)</code></td>
+<td><code>DISTR.NORM.ESTAND.N(z; VERDADERO)</code></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(z\)</span> tal que <span
+class="math inline">\(P(Z \le z) = p\)</span></td>
+<td><code>qnorm(p)</code></td>
+<td><code>INV.NORM.ESTAND(p)</code></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(P(T \le t)\)</span>, <span
+class="math inline">\(\nu\)</span> gl</td>
+<td><code>pt(t, nu)</code></td>
+<td><code>DISTR.T.N(t; nu; VERDADERO)</code></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(t\)</span> con área <span
+class="math inline">\(\alpha\)</span> a la derecha</td>
+<td><code>qt(1 - alfa, nu)</code></td>
+<td><code>INV.T(1 - alfa; nu)</code></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(P(\chi^2 \ge x)\)</span></td>
+<td><code>pchisq(x, nu, lower.tail = FALSE)</code></td>
+<td><code>DISTR.CHICUAD.CD(x; nu)</code></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\chi^2\)</span> con área <span
+class="math inline">\(\alpha\)</span> a la derecha</td>
+<td><code>qchisq(1 - alfa, nu)</code></td>
+<td><code>INV.CHICUAD.CD(alfa; nu)</code></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(P(F \ge x)\)</span></td>
+<td><code>pf(x, nu1, nu2, lower.tail = FALSE)</code></td>
+<td><code>DISTR.F.CD(x; nu1; nu2)</code></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(F\)</span> con área <span
+class="math inline">\(\alpha\)</span> a la derecha</td>
+<td><code>qf(1 - alfa, nu1, nu2)</code></td>
+<td><code>INV.F.CD(alfa; nu1; nu2)</code></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(P(X = k)\)</span> binomial</td>
+<td><code>dbinom(k, n, p)</code></td>
+<td><code>DISTR.BINOM.N(k; n; p; FALSO)</code></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(P(X = k)\)</span> Poisson</td>
+<td><code>dpois(k, lambda)</code></td>
+<td><code>POISSON.DIST(k; lambda; FALSO)</code></td>
+</tr>
+</tbody>
+</table>
+<p><em>Tabla C.6. Funciones de R y de Excel (versión en español) para
+las distribuciones más usadas. Los libros de Excel del curso (Excel
+Demos) usan estas funciones.</em></p>
+</div>
+
+<footer class="pie">Inferencia estadística con R · IS-241 Estadística Inferencial · Edición 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = true;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,122 @@
+---
+title: "Guía de redacción de informes"
+---
+
+```{r config-sitio, include=FALSE}
+source("_setup.R")
+```
+
+
+Esta página resume, en forma de plantilla y lista de verificación, las recomendaciones del [capítulo 15](cap15.html). Está pensado para usarse al escribir los informes de los desafíos, de los laboratorios y del proyecto ABP.
+
+## G.1 Plantilla de informe
+
+```
+---
+title: "Título que enuncie la pregunta o el hallazgo"
+author: "Nombre"
+date: "Fecha"
+output: word_document
+---
+
+## Resumen
+(5 a 8 líneas) Pregunta. Datos y método en una frase. Resultado principal
+con su intervalo. Conclusión y su principal limitación.
+
+## 1. Introducción
+Contexto. Por qué importa la pregunta. Objetivo concreto.
+
+## 2. Datos
+Origen. Población y período. Filtros y exclusiones, con su justificación.
+Tamaño final. Variables usadas. Reglas de privacidad aplicadas.
+
+## 3. Métodos
+Método principal y por qué. Método de comprobación. Supuestos y cómo se
+revisaron. Nivel de significancia. Qué se consideraría relevante en la práctica.
+
+## 4. Resultados
+Descripción (tabla y gráfico). Estimaciones con intervalos. Pruebas.
+Tamaños del efecto. Diagnóstico de supuestos.
+
+## 5. Discusión
+Interpretación en contexto. Limitaciones. Explicaciones alternativas.
+Recomendaciones y preguntas pendientes.
+
+## Anexo
+Código adicional, tablas detalladas, sessionInfo().
+```
+
+## G.2 Conclusiones bien y mal redactadas
+
+| Mal redactada | Por qué | Mejor redactada |
+| --- | --- | --- |
+| «Se rechaza $H_0$ ($p < 0{,}05$).» | No dice qué se concluye ni cuánto | «La reprobación en primer año es 6 puntos porcentuales mayor que en años superiores (IC 95 %: 4 a 8).» |
+| «No hay diferencia entre las secciones.» | Confunde «no se encontró evidencia» con «son iguales» | «No se encontró evidencia de diferencia; los datos son compatibles con diferencias de hasta 5 puntos en cualquier sentido.» |
+| «La asistencia aumenta la nota en 0,7 puntos.» | Lenguaje causal con datos observacionales | «Los estudiantes con un punto porcentual más de asistencia tienen, en promedio, 0,7 puntos más de nota.» |
+| «El resultado es muy significativo, así que el efecto es importante.» | Confunde significancia con importancia | «La diferencia es estadísticamente clara pero pequeña: 0,3 puntos sobre 100.» |
+| «El modelo explica el 82 % de la deserción.» | Ignora el sobreajuste y la validación | «En los datos de ajuste, $R^2 = 0{,}82$; con datos de otro cuatrimestre, el error de clasificación fue del 40 %.» |
+| «El 100 % de los estudiantes de esa sección se retiró.» | Expone a un grupo pequeño | «Se omiten los grupos con menos de 5 estudiantes.» |
+| «Se eliminaron los valores atípicos.» | No dice cuáles, por qué ni con qué efecto | «Se excluyeron dos mediciones afectadas por una copia de seguridad simultánea; con ellas, la conclusión de la prueba del signo no cambia.» |
+
+*Tabla G.1. Ejemplos de conclusiones y cómo mejorarlas.*
+
+## G.3 Lista de verificación antes de entregar
+
+**Pregunta y datos**
+
+☐ La pregunta está formulada con claridad y se responde en el resumen.
+
+☐ La población, el período y los filtros están descritos y justificados.
+
+☐ Se indica cuántas observaciones se usaron y cuántas se excluyeron.
+
+**Métodos**
+
+☐ El método es adecuado a la pregunta y al tipo de datos (tabla 15.1).
+
+☐ Los supuestos se revisaron con gráficos y se informa el resultado de la revisión.
+
+☐ Se usó un método alternativo como comprobación y se informa si coincide.
+
+☐ El análisis se decidió antes de ver los resultados, o se declara como exploratorio.
+
+☐ Si se hicieron muchas pruebas, se corrigió por comparaciones múltiples.
+
+**Resultados**
+
+☐ Cada resultado principal incluye estimación, intervalo, valor p y tamaño del efecto.
+
+☐ Los gráficos muestran la incertidumbre y no exageran las diferencias.
+
+☐ Las tablas tienen título, unidades y fuente, y no muestran salidas de R sin editar.
+
+**Discusión**
+
+☐ El lenguaje distingue asociación de causalidad.
+
+☐ Se distingue la significancia estadística de la importancia práctica.
+
+☐ Se discuten las limitaciones y las explicaciones alternativas.
+
+**Ética y reproducibilidad**
+
+☐ Solo se usaron datos anonimizados; ninguna tabla ni figura tiene grupos con menos de 5 casos.
+
+☐ Ninguna celda suprimida puede deducirse de los totales.
+
+☐ El documento compila desde cero, con semillas fijas, y todas las cifras del texto se generan con código.
+
+☐ Se incluye `sessionInfo()` al final.
+
+## G.4 Vocabulario recomendado
+
+| Para expresar | Use | Evite |
+| --- | --- | --- |
+| Evidencia contra $H_0$ | «Los datos aportan evidencia de que…» | «Se demostró que…» |
+| Ausencia de evidencia | «No se encontró evidencia suficiente de…» | «Se comprobó que no hay…» |
+| Asociación | «Se asocia con», «tiende a ser mayor en» | «Causa», «provoca», «aumenta» |
+| Incertidumbre | «Entre 4 y 8 puntos (IC 95 %)» | «Aproximadamente 6 puntos» sin intervalo |
+| Importancia | «Relevante en la práctica», «de magnitud pequeña» | «Significativo» para decir «importante» |
+| Generalización | «En los cursos y años analizados» | «En todas las universidades» |
+
+*Tabla G.2. Vocabulario para comunicar resultados estadísticos con precisión.*

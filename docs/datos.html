@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Datos del libro</title>
+
+<script src="site_libs/header-attrs-2.25/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.1/jquery-3.6.1.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/font-awesome-6.4.2/css/all.min.css" rel="stylesheet" />
+<link href="site_libs/font-awesome-6.4.2/css/v4-shims.min.css" rel="stylesheet" />
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+
+
+
+
+<link rel="stylesheet" href="estilos.css" type="text/css" />
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">Inferencia estadística con R</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Inicio</a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Fundamentos
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap01.html">1. Modelos de probabilidad</a>
+    </li>
+    <li>
+      <a href="cap02.html">2. Muestreo estadístico</a>
+    </li>
+    <li>
+      <a href="cap03.html">3. Distribuciones muestrales y TLC</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Estimación
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap04.html">4. Estimación puntual</a>
+    </li>
+    <li>
+      <a href="cap05.html">5. Intervalos de confianza</a>
+    </li>
+    <li>
+      <a href="cap06.html">6. Dos poblaciones y tamaño de muestra</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Pruebas
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap07.html">7. Lógica de las pruebas de hipótesis</a>
+    </li>
+    <li>
+      <a href="cap08.html">8. Pruebas para una población</a>
+    </li>
+    <li>
+      <a href="cap09.html">9. Dos poblaciones y pruebas A/B</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Más métodos
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap10.html">10. Pruebas χ² y tablas de contingencia</a>
+    </li>
+    <li>
+      <a href="cap11.html">11. Análisis de varianza</a>
+    </li>
+    <li>
+      <a href="cap12.html">12. No paramétricos y remuestreo</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Regresión
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="cap13.html">13. Regresión lineal simple</a>
+    </li>
+    <li>
+      <a href="cap14.html">14. Regresión múltiple y logística</a>
+    </li>
+    <li>
+      <a href="cap15.html">15. Del análisis al informe</a>
+    </li>
+  </ul>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Recursos
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="datos.html">Datos</a>
+    </li>
+    <li>
+      <a href="funciones.html">Funciones auxiliares</a>
+    </li>
+    <li>
+      <a href="instalar.html">Instalar R y RStudio</a>
+    </li>
+    <li>
+      <a href="tablas.html">Tablas estadísticas</a>
+    </li>
+    <li>
+      <a href="formulario.html">Formulario</a>
+    </li>
+    <li>
+      <a href="glosario.html">Glosario</a>
+    </li>
+    <li>
+      <a href="guia-informes.html">Guía de informes</a>
+    </li>
+  </ul>
+</li>
+<li>
+  <a href="acerca.html">Acerca</a>
+</li>
+<li>
+  <a href="https://github.com/dcastillo024/inferencia-con-r">
+    <span class="fa fa-github"></span>
+     
+  </a>
+</li>
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Datos del libro</h1>
+
+</div>
+
+
+<div class="aviso">
+<p><strong>Cómo obtener el registro de notas.</strong> El archivo
+<code>Record_Unificado_anonimo.csv</code> no se publica en este sitio ni
+en el repositorio, porque contiene notas reales aunque no tenga
+identificadores. Los estudiantes del curso lo descargan desde Moodle y
+lo guardan en una carpeta <code>data/</code> junto a los scripts. Los
+ejemplos que usan conjuntos de datos de R (<code>mtcars</code>,
+<code>sleep</code>, <code>ToothGrowth</code>, etc.) funcionan sin ese
+archivo.</p>
+</div>
+<div id="b.1-origen" class="section level2">
+<h2>B.1 Origen</h2>
+<p>La mayoría de los ejemplos con datos reales del libro usan un solo
+archivo: <code>Record_Unificado_anonimo.csv</code>, un registro
+académico de notas de la institución. Cada fila corresponde a
+<strong>una nota</strong>: la calificación que un estudiante obtuvo en
+un curso en un período determinado. El archivo tiene 111 417 filas y 24
+columnas, y abarca los años 198 a 2026.</p>
+<p>El archivo se obtuvo a partir del registro unificado de notas
+eliminando el identificador de cada estudiante (CIF) y cualquier otro
+dato personal. Por eso no es posible saber qué notas corresponden a una
+misma persona, ni seguir a un estudiante a lo largo del tiempo (véase el
+ejemplo 15.4). El libro trabaja exclusivamente con esta versión
+anonimizada.</p>
+<p>Los demás ejemplos usan conjuntos de datos que vienen con R
+(<code>ToothGrowth</code>, <code>sleep</code>, <code>mtcars</code>,
+<code>airquality</code>, <code>faithful</code>, <code>cars</code>,
+<code>iris</code>, <code>quakes</code>, <code>UCBAdmissions</code>,
+entre otros) o datos simulados, que se identifican siempre como tales en
+el texto.</p>
+</div>
+<div id="b.2-diccionario-de-variables" class="section level2">
+<h2>B.2 Diccionario de variables</h2>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Tipo</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Ano</code></td>
+<td>Entero</td>
+<td>Año académico de la nota</td>
+</tr>
+<tr class="even">
+<td><code>Codigo_carrera</code></td>
+<td>Texto</td>
+<td>Código de la carrera del estudiante (por ejemplo, ING, TEO, EDUC);
+algunas carreras tienen variantes con sufijo numérico según el plan</td>
+</tr>
+<tr class="odd">
+<td><code>Decripción_Carrera</code></td>
+<td>Texto</td>
+<td>Nombre de la escuela o carrera</td>
+</tr>
+<tr class="even">
+<td><code>NIVEL</code></td>
+<td>Texto</td>
+<td>Código del grado académico del plan</td>
+</tr>
+<tr class="odd">
+<td><code>Descripción_Nivel</code></td>
+<td>Texto</td>
+<td>Nombre del grado (bachillerato, licenciatura, etc.)</td>
+</tr>
+<tr class="even">
+<td><code>Codigo_Plan</code>, <code>Descripción_Plan</code></td>
+<td>Texto</td>
+<td>Código y nombre del plan de estudios</td>
+</tr>
+<tr class="odd">
+<td><code>Compania</code>, <code>Sede</code></td>
+<td>Entero</td>
+<td>Institución y sede (constantes en este archivo)</td>
+</tr>
+<tr class="even">
+<td><code>Curso</code></td>
+<td>Texto</td>
+<td>Código del curso; en los cursos IS, el tercer carácter indica el año
+de la carrera al que pertenece</td>
+</tr>
+<tr class="odd">
+<td><code>Descripción_curso</code></td>
+<td>Texto</td>
+<td>Nombre del curso</td>
+</tr>
+<tr class="even">
+<td><code>CursoOptativo</code>, <code>CursoParaOferta</code></td>
+<td>Texto</td>
+<td>Indicadores de cursos optativos o de oferta especial (casi siempre
+vacíos)</td>
+</tr>
+<tr class="odd">
+<td><code>EstadoAdmision</code></td>
+<td>Texto</td>
+<td>Situación del estudiante en el sistema (activo, inactivo, graduado,
+egresado, aprobado)</td>
+</tr>
+<tr class="even">
+<td><code>EstadoNota</code></td>
+<td>Texto</td>
+<td>Estado de la nota: aprobado, reprobado, retirado, en progreso,
+convalidado, suficiencia, tutoría, entre otros</td>
+</tr>
+<tr class="odd">
+<td><code>EstadoNotaExt</code>, <code>NotaExt</code></td>
+<td>Texto, número</td>
+<td>Estado y nota extendidos (en casi todos los casos iguales a
+<code>EstadoNota</code> y <code>Nota</code>)</td>
+</tr>
+<tr class="even">
+<td><code>Grupo</code></td>
+<td>Número</td>
+<td>Número de grupo o sección del curso en el período</td>
+</tr>
+<tr class="odd">
+<td><code>Nota</code></td>
+<td>Número</td>
+<td>Nota final, de 0 a 100</td>
+</tr>
+<tr class="even">
+<td><code>Periodo</code>, <code>SubPeriodo</code>,
+<code>TipoPeriodo</code></td>
+<td>Número, texto</td>
+<td>Período académico (cuatrimestre u otro), subperíodo y tipo de
+período</td>
+</tr>
+<tr class="odd">
+<td><code>Origen</code></td>
+<td>Texto</td>
+<td>Indicador técnico del sistema de registro</td>
+</tr>
+</tbody>
+</table>
+<p><em>Tabla B.1. Variables del registro anonimizado. Las descripciones
+se basan en el contenido del archivo; algunas columnas técnicas no se
+usan en el libro.</em></p>
+</div>
+<div id="b.3-resúmenes-del-archivo" class="section level2">
+<h2>B.3 Resúmenes del archivo</h2>
+<table>
+<caption>Tabla B.2. Notas según su estado (se omiten los estados con
+menos de 5 notas).</caption>
+<thead>
+<tr class="header">
+<th align="left">Estado</th>
+<th align="right">Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Aprobado</td>
+<td align="right">94 171</td>
+</tr>
+<tr class="even">
+<td align="left">Reprobado</td>
+<td align="right">6 764</td>
+</tr>
+<tr class="odd">
+<td align="left">En progreso</td>
+<td align="right">4 528</td>
+</tr>
+<tr class="even">
+<td align="left">Reconocimiento - Convalidado</td>
+<td align="right">1 940</td>
+</tr>
+<tr class="odd">
+<td align="left">Retirado</td>
+<td align="right">1 467</td>
+</tr>
+<tr class="even">
+<td align="left">Tutoría</td>
+<td align="right">1 363</td>
+</tr>
+<tr class="odd">
+<td align="left">Suficiencia</td>
+<td align="right">874</td>
+</tr>
+<tr class="even">
+<td align="left">Convalidado</td>
+<td align="right">238</td>
+</tr>
+<tr class="odd">
+<td align="left">Tutoria</td>
+<td align="right">47</td>
+</tr>
+<tr class="even">
+<td align="left">En proceso</td>
+<td align="right">22</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>Tabla B.3. Notas por código de carrera unificado (se omiten los
+códigos con menos de 5 notas).</caption>
+<thead>
+<tr class="header">
+<th align="left">Carrera</th>
+<th align="right">Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">TEO</td>
+<td align="right">35 150</td>
+</tr>
+<tr class="even">
+<td align="left">EDUC</td>
+<td align="right">27 029</td>
+</tr>
+<tr class="odd">
+<td align="left">ADMN</td>
+<td align="right">16 632</td>
+</tr>
+<tr class="even">
+<td align="left">ENFE</td>
+<td align="right">11 040</td>
+</tr>
+<tr class="odd">
+<td align="left">ING</td>
+<td align="right">10 336</td>
+</tr>
+<tr class="even">
+<td align="left">PSIC</td>
+<td align="right">9 429</td>
+</tr>
+<tr class="odd">
+<td align="left">TEOL</td>
+<td align="right">859</td>
+</tr>
+<tr class="even">
+<td align="left">SECR</td>
+<td align="right">457</td>
+</tr>
+<tr class="odd">
+<td align="left">TEC</td>
+<td align="right">245</td>
+</tr>
+<tr class="even">
+<td align="left">INGE</td>
+<td align="right">110</td>
+</tr>
+<tr class="odd">
+<td align="left">CRS-LIB</td>
+<td align="right">98</td>
+</tr>
+<tr class="even">
+<td align="left">COMPDEN</td>
+<td align="right">15</td>
+</tr>
+<tr class="odd">
+<td align="left">DU</td>
+<td align="right">13</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="b.4-decisiones-de-limpieza-usadas-en-el-libro"
+class="section level2">
+<h2>B.4 Decisiones de limpieza usadas en el libro</h2>
+<p>Cada capítulo documenta sus filtros, pero hay decisiones comunes:</p>
+<p>1. <strong>Códigos de curso.</strong> Se convierten a mayúsculas
+(<code>toupper</code>), porque algunos cursos aparecen con mayúsculas y
+minúsculas distintas.</p>
+<p>2. <strong>Códigos de carrera.</strong> Se elimina el sufijo numérico
+de plan (TEOL01 pasa a TEO, EDUC02 a EDUC), para agrupar a los
+estudiantes de una misma carrera.</p>
+<p>3. <strong>Año inválido.</strong> Se descarta un registro con año
+2099, que es un error de captura.</p>
+<p>4. <strong>Notas cero.</strong> Cuando el análisis se refiere a la
+nota obtenida, se excluyen las notas iguales a cero, que corresponden en
+su mayoría a cursos en progreso, retiros o ausencias. Cuando el análisis
+se refiere al estado del curso, se usa <code>EstadoNota</code>.</p>
+<p>5. <strong>Período de análisis.</strong> Muchos ejemplos se limitan a
+2015-2025 para trabajar con datos recientes y con planes de estudio
+comparables.</p>
+<p>6. <strong>Unidad de análisis.</strong> Cada fila es una nota, no un
+estudiante. Los análisis que tratan las notas como independientes
+tienden a exagerar la evidencia, porque un mismo estudiante aporta
+varias notas. El texto lo señala como limitación cada vez que
+corresponde.</p>
+</div>
+<div id="b.5-reglas-de-privacidad" class="section level2">
+<h2>B.5 Reglas de privacidad</h2>
+<p>El libro sigue cuatro reglas, que también se exigen en los desafíos y
+en el proyecto ABP:</p>
+<p>1. <strong>Solo datos anonimizados.</strong> Se trabaja
+exclusivamente con el archivo sin CIF. Ninguna versión con
+identificadores se usa, se copia ni se distribuye.</p>
+<p>2. <strong>Ningún grupo con menos de 5 casos.</strong> Ninguna tabla
+ni figura muestra grupos o celdas con menos de 5 notas. Cuando hace
+falta, se agrupan categorías o se suprimen celdas (sección 10.7).</p>
+<p>3. <strong>Ninguna celda deducible.</strong> Si se publican totales,
+se verifica que una celda suprimida no pueda reconstruirse por
+diferencia.</p>
+<p>4. <strong>Ningún intento de reidentificación.</strong> No se cruzan
+los datos con otras fuentes para identificar a personas, ni se publican
+combinaciones de variables que permitan hacerlo.</p>
+<p>Estas reglas protegen a los estudiantes cuyas notas forman el
+registro y, a la vez, enseñan una práctica que los futuros profesionales
+de la informática aplicarán con cualquier conjunto de datos sobre
+personas.</p>
+</div>
+
+<footer class="pie">Inferencia estadística con R · IS-241 Estadística Inferencial · Edición 2027. El código de este sitio se puede usar libremente con fines educativos.</footer>
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = true;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

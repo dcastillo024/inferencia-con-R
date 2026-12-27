@@ -1,0 +1,223 @@
+---
+title: "Capítulo 1. Del dato a la inferencia: modelos de probabilidad"
+---
+
+```{r config-sitio, include=FALSE}
+source("_setup.R")
+knitr::opts_chunk$set(dpi = 144, out.width = "100%")
+```
+
+::: {.aviso}
+Esta página reúne el código R del **capítulo 1** del libro, en el mismo orden del texto y con sus salidas reales.
+La explicación de cada ejemplo está en el libro. Para trabajar en su computadora, descargue el script
+[`cap01.R`](scripts/cap01.R) y lea antes la página [Datos](datos.html).
+:::
+
+```{r cap01-setup, results='hide'}
+set.seed(2026)
+reg <- read.csv(.p("data/Record_Unificado_anonimo.csv"), encoding = "UTF-8")
+reg$Curso <- toupper(reg$Curso)
+notas241 <- subset(reg, Curso == "IS241" & EstadoNota %in% c("Aprobado", "Reprobado"))
+p_rep <- mean(notas241$EstadoNota == "Reprobado")
+n_sec <- 30
+```
+
+## 1.2 Variables aleatorias, esperanza y varianza
+
+```{r ej-1-0, include=FALSE}
+tab_gear <- table(mtcars$gear) / nrow(mtcars)
+vals <- as.numeric(names(tab_gear)); pr <- as.numeric(tab_gear)
+Eg <- sum(vals * pr); Vg <- sum((vals - Eg)^2 * pr)
+```
+
+```{r ej-1-1-r}
+p <- prop.table(table(mtcars$gear))
+x <- as.numeric(names(p))
+E <- sum(x * p); V <- sum((x - E)^2 * p)
+c(esperanza = E, varianza = V, desviacion = sqrt(V))
+```
+
+### Variables continuas: densidad, área y cuantiles
+
+```{r fig-cdf, fig.cap="Figura 1.1. Densidad (izquierda) y función de distribución acumulada (derecha) de una variable uniforme en [0, 10]. El área sombreada, P(2 ≤ X ≤ 5) = 0,3, es la diferencia F(5) − F(2) en la acumulada. El cuantil 0,9 es 9.", fig.height=3.2}
+par(mfrow = c(1, 2)); par_libro()
+curve(dunif(x, 0, 10), -1, 11, n = 1001, lwd = 2, ylab = "f(x)", xlab = "x", ylim = c(0, 0.15))
+polygon(c(2, 2, 5, 5), c(0, 0.1, 0.1, 0), col = adjustcolor(COL["azul"], 0.45), border = NA)
+curve(punif(x, 0, 10), -1, 11, n = 1001, lwd = 2, ylab = "F(x)", xlab = "x")
+segments(c(2, 5), 0, c(2, 5), punif(c(2, 5), 0, 10), lty = 2, col = COL["azul"])
+segments(-1, 0.9, 9, 0.9, lty = 3, col = COL["rojo"]); segments(9, 0, 9, 0.9, lty = 3, col = COL["rojo"])
+```
+
+## 1.3 Modelos binomial e hipergeométrico
+
+### El modelo binomial
+
+```{r ej-1-2, include=FALSE}
+E_rep <- n_sec * p_rep; sd_rep <- sqrt(n_sec * p_rep * (1 - p_rep))
+P8 <- 1 - pbinom(7, n_sec, p_rep)
+q95 <- qbinom(0.95, n_sec, p_rep)
+```
+
+```{r ej-1-2-r, fig.cap="Figura 1.2. Distribución binomial del número de reprobados en una sección de 30 estudiantes con p = 0,155. Las barras en rojo corresponden a 8 o más reprobados.", fig.height=3.8}
+n <- 30; p <- 0.155
+1 - pbinom(7, n, p)       # P(X >= 8)
+qbinom(0.95, n, p)        # percentil 95
+par_libro()
+k <- 0:15
+barplot(dbinom(k, n, p), names.arg = k, col = ifelse(k >= 8, COL["rojo"], COL["azul"]),
+        border = NA, xlab = "Número de reprobados", ylab = "Probabilidad")
+```
+
+### Cuando las condiciones no se cumplen
+
+```{r heterogeneidad}
+set.seed(2026)
+homog <- rbinom(1e5, 30, 0.155)
+heter <- rbinom(1e5, 20, 0.05) + rbinom(1e5, 10, 0.36)
+c(media_homog = mean(homog), media_heter = mean(heter))
+c(P8_homog = mean(homog >= 8), P8_heter = mean(heter >= 8))
+```
+
+### Forma de la binomial y aproximación normal
+
+```{r fig-binom-forma, fig.cap="Figura 1.3. Distribución binomial con p = 0,155 para n = 10, 30 y 100. Al crecer n, la forma se acerca a la normal (curva) con media np y desviación √(np(1 − p)).", fig.height=3.3}
+par(mfrow = c(1, 3)); par_libro()
+for (n in c(10, 30, 100)) {
+  k <- 0:max(8, round(n * 0.4)); pr <- dbinom(k, n, 0.155)
+  plot(k, pr, type = "h", lwd = 3, col = COL["azul"], xlab = "k", ylab = "P(X = k)", main = paste("n =", n))
+  curve(dnorm(x, n * 0.155, sqrt(n * 0.155 * 0.845)), add = TRUE, col = COL["oro"], lwd = 2)
+}
+```
+
+### El modelo hipergeométrico
+
+```{r ej-1-3, include=FALSE}
+Ph <- 1 - dhyper(0, 4, 46, 10)
+Pb <- 1 - dbinom(0, 10, 4/50)
+```
+
+```{r ej-1-3-r}
+1 - dhyper(0, m = 4, n = 46, k = 10)   # m: éxitos, n: fracasos, k: tamaño de la muestra
+```
+
+## 1.4 Modelo de Poisson: conteos en un intervalo
+
+```{r ej-1-4, include=FALSE}
+lam <- mean(discoveries)
+obs <- table(factor(pmin(discoveries, 7), levels = 0:7))
+esp <- c(dpois(0:6, lam), 1 - ppois(6, lam)) * length(discoveries)
+```
+
+```{r ej-1-4-r, fig.cap="Figura 1.4. Frecuencias observadas de descubrimientos por año (barras) y esperadas bajo un modelo de Poisson con λ = 3,1 (puntos).", fig.height=3.8}
+lambda <- mean(discoveries)
+c(media = lambda, varianza = var(discoveries))
+par_libro()
+bp <- barplot(table(factor(discoveries, levels = 0:12)), col = COL["azul"], border = NA,
+              xlab = "Descubrimientos por año", ylab = "Número de años", ylim = c(0, 30))
+points(bp, dpois(0:12, lambda) * 100, pch = 19, col = COL["oro"], cex = 1.3)
+```
+
+```{r ej-poisson-t, include=FALSE}
+p_pico <- 1 - ppois(39, 30)
+q999 <- qpois(0.999, 30)
+```
+
+## 1.5 El modelo normal
+
+```{r fig-areas, fig.cap="Figura 1.5. Tres áreas bajo la normal estándar: a la izquierda de 1 (pnorm(1)), a la derecha de 1,5 (1 − pnorm(1.5)) y entre −1 y 2 (pnorm(2) − pnorm(−1)).", fig.height=2.8}
+area <- function(a, b, titulo) {
+  curve(dnorm(x), -3.5, 3.5, lwd = 2, ylab = "", xlab = "z", main = titulo, cex.main = 0.9)
+  xs <- seq(a, b, length.out = 200)
+  polygon(c(a, xs, b), c(0, dnorm(xs), 0), col = adjustcolor(COL["azul"], 0.45), border = NA)
+}
+par(mfrow = c(1, 3)); par_libro()
+area(-3.5, 1,   paste("P(Z ≤ 1) =", round(pnorm(1), 3)))
+area(1.5, 3.5,  paste("P(Z > 1,5) =", round(1 - pnorm(1.5), 3)))
+area(-1, 2,     paste("P(−1 < Z < 2) =", round(pnorm(2) - pnorm(-1), 3)))
+```
+
+```{r ej-1-5, include=FALSE}
+temp <- airquality$Temp; mT <- mean(temp); sT <- sd(temp)
+p90n <- 1 - pnorm(90, mT, sT); p90e <- mean(temp > 90)
+q10 <- qnorm(0.10, mT, sT)
+```
+
+```{r ej-1-5-r, fig.cap="Figura 1.6. Histograma de las temperaturas con la densidad normal ajustada (izquierda) y gráfico cuantil-cuantil (derecha). Si los puntos siguen la recta, el modelo normal es adecuado.", fig.height=3.6}
+temp <- airquality$Temp
+1 - pnorm(90, mean(temp), sd(temp))    # P(X > 90) según el modelo
+mean(temp > 90)                        # proporción observada
+par(mfrow = c(1, 2)); par_libro()
+hist(temp, freq = FALSE, col = COL["azul"], border = "white", main = "", xlab = "Temperatura (°F)", ylab = "Densidad")
+curve(dnorm(x, mean(temp), sd(temp)), add = TRUE, col = COL["oro"], lwd = 2.5)
+qqnorm(temp, main = "", pch = 16, cex = 0.6, col = COL["azul"], xlab = "Cuantiles teóricos", ylab = "Cuantiles observados")
+qqline(temp, col = COL["rojo"], lwd = 2)
+```
+
+```{r ej-suma, include=FALSE}
+mu_t <- 40 + 25 + 15; sd_t <- sqrt(6^2 + 4^2 + 3^2)
+p_90 <- 1 - pnorm(90, mu_t, sd_t)
+```
+
+## 1.6 Modelos uniforme y exponencial
+
+### De la uniforme a cualquier distribución: el método de la inversa
+
+```{r inversa, fig.cap="Figura 1.7. Diez mil números uniformes transformados con qexp(u, 3) producen valores exponenciales con tasa 3. El histograma coincide con la densidad teórica (curva).", fig.height=3.2}
+set.seed(2026)
+u <- runif(10000)
+x <- qexp(u, rate = 3)          # método de la inversa
+c(media_simulada = mean(x), media_teorica = 1 / 3)
+par_libro()
+hist(x, breaks = 60, freq = FALSE, col = COL["azul"], border = "white", main = "", xlab = "Tiempo entre solicitudes (min)", ylab = "Densidad", xlim = c(0, 2))
+curve(dexp(x, 3), add = TRUE, lwd = 2.5, col = COL["oro"])
+```
+
+```{r ej-1-6, include=FALSE}
+lam_s <- 3
+p_esp <- exp(-lam_s * 1); q_90 <- qexp(0.90, lam_s) * 60
+```
+
+## 1.7 Simulación: la familia d, p, q, r de R
+
+```{r ej-1-7}
+set.seed(2026)
+sim <- rbinom(100000, size = 30, prob = 0.155)   # 100 000 secciones simuladas
+mean(sim >= 8)                                   # frecuencia simulada
+1 - pbinom(7, 30, 0.155)                         # probabilidad exacta
+```
+
+### Un problema sin fórmula sencilla: colisiones de identificadores
+
+```{r colisiones, fig.cap="Figura 1.8. Probabilidad de al menos una colisión de identificadores según el número de usuarios, con 10 000 valores posibles: simulación (puntos) y fórmula exacta (línea).", fig.height=3.5}
+set.seed(2026)
+colision_sim <- function(k, N = 10000, B = 4000)
+  mean(replicate(B, anyDuplicated(sample.int(N, k, replace = TRUE)) > 0))
+k <- seq(10, 300, by = 10)
+sim <- sapply(k, colision_sim)
+exacta <- sapply(k, function(k) 1 - prod((10000 - 0:(k - 1)) / 10000))
+par_libro()
+plot(k, exacta, type = "l", lwd = 2, col = COL["azul"], xlab = "Número de usuarios", ylab = "P(al menos una colisión)")
+points(k, sim, pch = 16, col = COL["oro"])
+abline(h = 0.5, lty = 2)
+k[which(exacta >= 0.5)[1]]
+```
+
+## Desafío de integración en R
+
+**¿Reprueban los estudiantes de forma independiente?** El ejemplo 1.2 supuso que cada estudiante reprueba de forma independiente, con la misma probabilidad. En este desafío usted pondrá a prueba ese supuesto con el registro anonimizado.
+
+**Parte A. Preparar los datos.** Seleccione los cursos cuyo código empieza por «IS» y las notas con estado «Aprobado» o «Reprobado». Defina una **sección** como la combinación de curso, año, periodo y grupo. Conserve solo las secciones con al menos 5 estudiantes y cuente, para cada una, el número de estudiantes y el de reprobados.
+
+**Parte B. Comparar con un modelo.** Calcule la media y la varianza del número de reprobados por sección. Si los reprobados fueran conteos de Poisson con tasa constante, ¿cómo deberían ser? Construya una tabla de frecuencias observadas (0, 1, 2, …, 6 o más reprobados) y las esperadas bajo un modelo de Poisson con la media observada. Represente ambas en un gráfico como el de la figura 1.4.
+
+**Parte C. Interpretar.** Redacte un párrafo de 120 a 180 palabras que responda: ¿el modelo describe bien los datos? Si no, ¿qué características de los cursos y de los estudiantes podrían explicar la diferencia? ¿Qué consecuencias tiene esto para la decisión del tutor del ejemplo 1.2? No incluya ninguna tabla o gráfico con grupos de menos de 5 casos.
+
+**Entregable.** Un archivo R Markdown que se ejecute sin errores, con el informe en HTML o Word.
+
+| Criterio | Peso |
+| --- | --- |
+| Preparación de datos correcta, con filtros explícitos y reproducible | 25 % |
+| Media, varianza y tabla de observados y esperados correctas | 25 % |
+| Gráfico claro y bien rotulado | 20 % |
+| Interpretación correcta de la sobredispersión y de sus consecuencias | 30 % |
+

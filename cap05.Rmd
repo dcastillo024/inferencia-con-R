@@ -1,0 +1,257 @@
+---
+title: "Capítulo 5. Intervalos de confianza para una población"
+---
+
+```{r config-sitio, include=FALSE}
+source("_setup.R")
+knitr::opts_chunk$set(dpi = 144, out.width = "100%")
+```
+
+::: {.aviso}
+Esta página reúne el código R del **capítulo 5** del libro, en el mismo orden del texto y con sus salidas reales.
+La explicación de cada ejemplo está en el libro. Para trabajar en su computadora, descargue el script
+[`cap05.R`](scripts/cap05.R) y lea antes la página [Datos](datos.html).
+:::
+
+```{r cap05-setup, results='hide'}
+set.seed(2026)
+reg <- read.csv(.p("data/Record_Unificado_anonimo.csv"), encoding = "UTF-8")
+reg$Curso <- toupper(reg$Curso)
+notas241 <- subset(reg, Curso == "IS241" & EstadoNota %in% c("Aprobado", "Reprobado"))
+n241   <- nrow(notas241)
+rep241 <- sum(notas241$EstadoNota == "Reprobado")
+
+# Caso de apertura: encuesta estudiantil
+n_enc <- 267; x_enc <- 139
+p_enc <- x_enc / n_enc
+me_enc <- qnorm(0.975) * sqrt(p_enc * (1 - p_enc) / n_enc)
+```
+
+## 5.1 Qué es (y qué no es) un nivel de confianza
+
+### Una simulación para entender la confianza
+
+```{r fig-5-1, fig.cap="Figura 5.1. Cien intervalos del 95 % para μ, cada uno calculado con una muestra distinta de tamaño 25. La línea vertical marca el valor verdadero μ = 70; los intervalos en rojo no lo contienen.", fig.height=5.2}
+set.seed(2026)
+mu <- 70; sigma <- 10; n <- 25; B <- 100
+z <- qnorm(0.975)
+medias <- replicate(B, mean(rnorm(n, mu, sigma)))
+li <- medias - z * sigma / sqrt(n)
+ls <- medias + z * sigma / sqrt(n)
+contiene <- li <= mu & mu <= ls
+
+par_libro()
+plot(NA, xlim = range(li, ls), ylim = c(1, B), yaxt = "n",
+     xlab = "Nota", ylab = "Muestra", main = "")
+segments(li, 1:B, ls, 1:B, col = ifelse(contiene, COL["azul"], COL["rojo"]), lwd = 1.6)
+points(medias, 1:B, pch = 16, cex = 0.4)
+abline(v = mu, lty = 2, lwd = 1.5)
+sum(contiene)
+```
+
+## 5.2 Intervalo para la media con σ conocida
+
+```{r z-criticos}
+conf <- c(0.90, 0.95, 0.99)
+data.frame(confianza = conf, z = round(qnorm(1 - (1 - conf) / 2), 3))
+```
+
+```{r ej-5-1, include=FALSE}
+set.seed(41)
+t_resp <- round(rnorm(36, 148, 12), 1)
+xb51 <- mean(t_resp); sg51 <- 12; n51 <- 36
+me51 <- qnorm(0.975) * sg51 / sqrt(n51)
+```
+
+```{r ic-z}
+ic_media_z <- function(x, sigma, conf = 0.95) {
+  z  <- qnorm(1 - (1 - conf) / 2)
+  me <- z * sigma / sqrt(length(x))
+  c(media = mean(x), inferior = mean(x) - me, superior = mean(x) + me)
+}
+ic_media_z(t_resp, sigma = 12)
+```
+
+## 5.3 Intervalo para la media con σ desconocida: la t de Student
+
+```{r fig-5-2, fig.cap="Figura 5.2. Distribución t con 2, 5 y 30 grados de libertad frente a la normal estándar. Con pocos grados de libertad la t tiene colas más pesadas; con 30 es casi indistinguible de la normal."}
+par_libro()
+curve(dnorm(x), -4, 4, lwd = 2.5, col = "black", ylab = "Densidad", xlab = "t")
+curve(dt(x, 2),  add = TRUE, lwd = 2, col = COL["rojo"])
+curve(dt(x, 5),  add = TRUE, lwd = 2, col = COL["oro"])
+curve(dt(x, 30), add = TRUE, lwd = 2, col = COL["azul"], lty = 2)
+legend("topright", c("Normal", "t, gl = 2", "t, gl = 5", "t, gl = 30"),
+       col = c("black", COL["rojo"], COL["oro"], COL["azul"]), lwd = 2, lty = c(1, 1, 1, 2), bty = "n")
+```
+
+```{r t-criticos}
+gl <- c(4, 9, 19, 29, 99)
+data.frame(gl, t_95 = round(qt(0.975, gl), 3), z_95 = round(qnorm(0.975), 3))
+```
+
+```{r ej-5-2, include=FALSE}
+x52 <- sleep$extra[sleep$group == 1]
+n52 <- length(x52); xb52 <- mean(x52); s52 <- sd(x52)
+t52 <- qt(0.975, n52 - 1); me52 <- t52 * s52 / sqrt(n52)
+```
+
+```{r ej-5-2-r}
+x <- sleep$extra[sleep$group == 1]
+t.test(x, conf.level = 0.95)$conf.int
+```
+
+```{r ej-5-3}
+temp <- airquality$Temp
+length(temp)
+t.test(temp)$conf.int
+ic_media_z(temp, sigma = sd(temp))   # usando s como si fuera σ
+```
+
+### Un ejemplo con el registro del curso
+
+```{r ej-5-4, include=FALSE}
+xb54 <- mean(notas241$Nota); s54 <- sd(notas241$Nota)
+ic54 <- t.test(notas241$Nota)$conf.int
+```
+
+```{r ej-5-4-r, fig.cap="Figura 5.3. Distribución de las notas finales de IS-241 en el registro anonimizado. La distribución es asimétrica: hay un grupo de notas muy bajas que corresponde a abandonos.", fig.height=3.6}
+notas <- notas241$Nota
+t.test(notas)$conf.int
+par_libro()
+hist(notas, breaks = seq(0, 100, 5), col = COL["azul"], border = "white",
+     main = "", xlab = "Nota final", ylab = "Frecuencia")
+```
+
+### Sensibilidad a valores atípicos
+
+```{r atipico}
+x <- sleep$extra[sleep$group == 1]
+x_mal <- x; x_mal[x_mal == 3.4] <- 34
+rbind(original = t.test(x)$conf.int, con_error = t.test(x_mal)$conf.int)
+```
+
+```{r atipico-calc, include=FALSE}
+xo <- sleep$extra[sleep$group == 1]; xm <- xo; xm[xm == 3.4] <- 34
+w_o <- diff(t.test(xo)$conf.int); w_m <- diff(t.test(xm)$conf.int)
+```
+
+### Intervalos unilaterales: cotas de confianza
+
+```{r unilateral, include=FALSE}
+cs_temp <- t.test(airquality$Temp, alternative = "less")$conf.int[2]
+```
+
+```{r unilateral-r}
+t.test(airquality$Temp, alternative = "less", conf.level = 0.95)$conf.int
+```
+
+## 5.4 Intervalo para una proporción
+
+### El intervalo de Wald
+
+```{r fig-5-4, fig.cap="Figura 5.4. Cobertura real de los intervalos de Wald y de Wilson del 95 % para n = 20, según el valor verdadero de p. La línea discontinua marca el 95 % nominal. Calculada de forma exacta sumando probabilidades binomiales.", fig.height=4}
+cobertura <- function(p, n, metodo, conf = 0.95) {
+  z <- qnorm(1 - (1 - conf) / 2); x <- 0:n; ph <- x / n
+  if (metodo == "wald") {
+    me <- z * sqrt(ph * (1 - ph) / n); li <- ph - me; ls <- ph + me
+  } else {                                     # Wilson
+    centro <- (ph + z^2 / (2 * n)) / (1 + z^2 / n)
+    me <- z * sqrt(ph * (1 - ph) / n + z^2 / (4 * n^2)) / (1 + z^2 / n)
+    li <- centro - me; ls <- centro + me
+  }
+  sum(dbinom(x, n, p)[li <= p & p <= ls])
+}
+ps <- seq(0.01, 0.99, by = 0.005)
+cw <- sapply(ps, cobertura, n = 20, metodo = "wald")
+cs <- sapply(ps, cobertura, n = 20, metodo = "wilson")
+par_libro()
+plot(ps, cw, type = "l", col = COL["rojo"], lwd = 1.6, ylim = c(0.5, 1),
+     xlab = "Valor verdadero de p", ylab = "Cobertura real")
+lines(ps, cs, col = COL["azul"], lwd = 1.6)
+abline(h = 0.95, lty = 2)
+legend("bottomright", c("Wald", "Wilson"), col = c(COL["rojo"], COL["azul"]), lwd = 2, bty = "n")
+```
+
+### El intervalo exacto (Clopper-Pearson)
+
+```{r ej-5-5, include=FALSE}
+x55 <- sum(mtcars$am == 1); n55 <- nrow(mtcars); p55 <- x55 / n55
+me55 <- qnorm(0.975) * sqrt(p55 * (1 - p55) / n55)
+w55 <- prop.test(x55, n55, correct = FALSE)$conf.int
+e55 <- binom.test(x55, n55)$conf.int
+```
+
+```{r ej-5-5-r}
+x <- sum(mtcars$am == 1); n <- nrow(mtcars)
+prop.test(x, n, correct = FALSE)$conf.int   # Wilson
+binom.test(x, n)$conf.int                   # exacto
+```
+
+```{r ej-5-6, include=FALSE}
+p56 <- rep241 / n241
+me56 <- qnorm(0.975) * sqrt(p56 * (1 - p56) / n241)
+w56 <- prop.test(rep241, n241, correct = FALSE)$conf.int
+```
+
+### Cero eventos: la regla del tres
+
+```{r regla3}
+n <- 200
+3 / n                                                     # regla del tres
+binom.test(0, n, alternative = "less")$conf.int[2]        # cota exacta
+```
+
+## 5.5 Intervalo para la varianza y la desviación estándar
+
+```{r ej-5-7, include=FALSE}
+h <- trees$Height; n57 <- length(h); s57 <- sd(h)
+ql <- qchisq(0.975, n57 - 1); qu <- qchisq(0.025, n57 - 1)
+v_li <- (n57 - 1) * s57^2 / ql; v_ls <- (n57 - 1) * s57^2 / qu
+```
+
+```{r ej-5-7-r}
+ic_varianza <- function(x, conf = 0.95) {
+  n <- length(x); a <- 1 - conf; s2 <- var(x)
+  v <- c((n - 1) * s2 / qchisq(1 - a / 2, n - 1), (n - 1) * s2 / qchisq(a / 2, n - 1))
+  rbind(varianza = v, desviacion = sqrt(v))
+}
+ic_varianza(trees$Height)
+```
+
+## 5.6 Amplitud, nivel de confianza y tamaño de muestra
+
+```{r fig-5-5, fig.cap="Figura 5.5. Margen de error de un intervalo para la media según el tamaño de muestra, para σ = 12 y tres niveles de confianza. La curva baja rápido al principio y cada vez más despacio.", fig.height=3.8}
+n <- 5:200; sigma <- 12
+me <- function(conf) qnorm(1 - (1 - conf) / 2) * sigma / sqrt(n)
+par_libro()
+plot(n, me(0.99), type = "l", lwd = 2, col = COL["rojo"], ylim = c(0, 14),
+     xlab = "Tamaño de muestra n", ylab = "Margen de error (ms)")
+lines(n, me(0.95), lwd = 2, col = COL["azul"])
+lines(n, me(0.90), lwd = 2, col = COL["oro"])
+legend("topright", c("99 %", "95 %", "90 %"), col = c(COL["rojo"], COL["azul"], COL["oro"]), lwd = 2, bty = "n")
+```
+
+```{r ej-5-8}
+ceiling((qnorm(0.975) * 12 / 3)^2)            # media: σ = 12 ms, E = 3 ms
+ceiling(qnorm(0.975)^2 * 0.5 * 0.5 / 0.03^2)  # proporción: E = 3 puntos
+```
+
+## Desafío de integración en R
+
+**¿Cuánto confiar en el 95 %?** En este desafío usted comprobará por simulación la cobertura real de los intervalos para una proporción y aplicará lo aprendido a los datos del registro.
+
+**Parte A. Simulación.** Escriba una función `cobertura_sim(p, n, metodo, B = 5000)` que genere `B` muestras binomiales, construya en cada una el intervalo del 95 % (Wald o Wilson) y devuelva la proporción de intervalos que contienen a `p`. Evalúela para $n \in \{10, 30, 100\}$ y $p \in \{0{,}02;\ 0{,}05;\ 0{,}10;\ 0{,}30;\ 0{,}50\}$ y presente los resultados en una tabla y en un gráfico.
+
+**Parte B. Datos reales.** Con el registro anonimizado, calcule la tasa de reprobación de cada curso cuyo nombre contenga «Estadística» y tenga al menos 30 notas con estado «Aprobado» o «Reprobado». Para cada curso, obtenga los intervalos de Wald y de Wilson. Ordene los cursos por tamaño de muestra y comente en qué cursos difieren más los dos métodos.
+
+**Parte C. Conclusión.** Redacte un párrafo de 120 a 180 palabras dirigido a la coordinación académica que explique qué método recomienda para informar tasas de reprobación y por qué, citando al menos un resultado de la parte A y uno de la parte B. No incluya grupos con menos de 5 casos.
+
+**Entregable.** Un archivo R Markdown que se ejecute sin errores, con el informe en HTML o Word.
+
+| Criterio | Peso |
+| --- | --- |
+| La función de simulación es correcta y reproducible (`set.seed`) | 30 % |
+| Tabla y gráfico de cobertura claros, con conclusiones correctas | 25 % |
+| Análisis del registro correcto, con filtros y criterios explícitos | 25 % |
+| Párrafo de conclusión preciso, en contexto y sin exagerar | 20 % |
+

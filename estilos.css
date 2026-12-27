@@ -1,0 +1,16 @@
+:root { --azul: #1F3864; --oro: #B58B2A; }
+.navbar-default { background-color: var(--azul); border-color: var(--azul); }
+.navbar-default .navbar-brand, .navbar-default .navbar-nav > li > a { color: #fff; }
+.navbar-default .navbar-nav > li > a:hover, .navbar-default .navbar-brand:hover { color: #f3e2b8; }
+h1.title { color: var(--azul); font-weight: 600; }
+h3.subtitle { color: var(--oro); }
+h2, h3 { color: var(--azul); }
+blockquote { border-left: 4px solid var(--oro); font-style: italic; color: #444; }
+.lead { font-size: 1.2em; }
+pre code { font-size: 0.85em; }
+.caption, p.caption { font-size: 0.9em; color: #555; }
+table { margin-bottom: 1.5em; }
+footer.pie { margin-top: 3em; padding-top: 1em; border-top: 1px solid #ddd; color: #777; font-size: 0.85em; }
+.aviso { background: #FBF7EE; border-left: 4px solid var(--oro); padding: 0.8em 1.1em; margin: 1em 0 1.5em; border-radius: 3px; }
+.aviso a { color: var(--azul); font-weight: 600; }
+.table { width: auto; }

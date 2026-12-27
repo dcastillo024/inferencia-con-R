@@ -1,0 +1,117 @@
+---
+title: "Glosario español-inglés"
+---
+
+```{r config-sitio, include=FALSE}
+source("_setup.R")
+```
+
+
+La documentación de R, las salidas de las funciones y la mayor parte de la literatura técnica están en inglés. Este glosario reúne los términos clave del libro con su equivalente en inglés y el capítulo donde se introducen.
+
+| Español | Inglés | Cap. |
+| --- | --- | --- |
+| Afijación de Neyman | Neyman allocation | 2 |
+| Aleatorización | Randomization | 9 |
+| Análisis de varianza (ANOVA) | Analysis of variance | 11 |
+| Apalancamiento | Leverage | 13 |
+| Área bajo la curva | Area under the curve (AUC) | 14 |
+| Bondad de ajuste | Goodness of fit | 10 |
+| Categoría de referencia | Reference level | 14 |
+| Coeficiente de determinación | Coefficient of determination ($R^2$) | 13 |
+| Comparaciones múltiples | Multiple comparisons | 7, 11 |
+| Consistencia | Consistency | 4 |
+| Correlación | Correlation | 13 |
+| Cuadrado medio | Mean square | 11 |
+| Cuartil, percentil | Quartile, percentile | 12 |
+| Datos pareados | Paired data | 9 |
+| Desviación estándar | Standard deviation | 3 |
+| Devianza | Deviance | 14 |
+| Diferencia de riesgos | Risk difference | 9 |
+| Distancia de Cook | Cook's distance | 13 |
+| Distribución muestral | Sampling distribution | 3 |
+| Efecto principal | Main effect | 11 |
+| Eficiencia | Efficiency | 4 |
+| Error cuadrático medio | Mean squared error (MSE) | 4 |
+| Error estándar | Standard error | 3 |
+| Error tipo I, tipo II | Type I error, type II error | 7 |
+| Especificidad | Specificity | 14 |
+| Estadístico de prueba | Test statistic | 7 |
+| Estimador | Estimator | 4 |
+| Estimador insesgado | Unbiased estimator | 4 |
+| Exactitud | Accuracy | 14 |
+| Factor de inflación de la varianza | Variance inflation factor (VIF) | 14 |
+| Frecuencia esperada, observada | Expected, observed frequency | 10 |
+| Grados de libertad | Degrees of freedom (df) | 3 |
+| Hipótesis nula, alternativa | Null, alternative hypothesis | 7 |
+| Independencia | Independence | 10 |
+| Interacción | Interaction | 11, 14 |
+| Intercepto | Intercept | 13 |
+| Intervalo de confianza | Confidence interval | 5 |
+| Intervalo de predicción | Prediction interval | 13 |
+| Máxima verosimilitud | Maximum likelihood | 4 |
+| Mínimos cuadrados | Least squares | 13 |
+| Muestreo aleatorio simple | Simple random sampling | 2 |
+| Muestreo estratificado | Stratified sampling | 2 |
+| Muestreo por conglomerados | Cluster sampling | 2 |
+| Muestreo sistemático | Systematic sampling | 2 |
+| Multicolinealidad | Multicollinearity | 14 |
+| Nivel de confianza | Confidence level | 5 |
+| Nivel de significancia | Significance level | 7 |
+| Odds, razón de odds | Odds, odds ratio | 10, 14 |
+| Pendiente | Slope | 13 |
+| Población, muestra | Population, sample | 2 |
+| Potencia | Power | 7 |
+| Prueba de permutación | Permutation test | 12 |
+| Prueba de rangos con signo | Signed-rank test | 12 |
+| Prueba exacta de Fisher | Fisher's exact test | 10 |
+| Prueba unilateral, bilateral | One-sided, two-sided test | 7 |
+| Rango (orden) | Rank | 12 |
+| Rango intercuartílico | Interquartile range | 12 |
+| Regresión hacia la media | Regression to the mean | 13 |
+| Regresión logística | Logistic regression | 14 |
+| Remuestreo | Resampling, bootstrap | 12 |
+| Residuo | Residual | 13 |
+| Residuo estandarizado | Standardized residual | 10, 13 |
+| Riesgo relativo | Relative risk | 9 |
+| Sensibilidad | Sensitivity, recall | 14 |
+| Sesgo | Bias | 4 |
+| Sesgo de selección | Selection bias | 2 |
+| Sobreajuste | Overfitting | 13 |
+| Suma de cuadrados | Sum of squares | 11 |
+| Tabla de contingencia | Contingency table | 10 |
+| Tamaño del efecto | Effect size | 9 |
+| Tamaño de muestra | Sample size | 6 |
+| Teorema central del límite | Central limit theorem | 3 |
+| Valor atípico | Outlier | 12, 13 |
+| Valor crítico | Critical value | 7 |
+| Valor p | p-value | 7 |
+| Valor predictivo positivo | Positive predictive value, precision | 14 |
+| Validación cruzada | Cross-validation | 14 |
+| Variable de confusión | Confounding variable | 13 |
+| Variable explicativa, respuesta | Explanatory (predictor), response variable | 13 |
+| Variable indicadora | Dummy (indicator) variable | 14 |
+| Varianza combinada | Pooled variance | 9 |
+| Verosimilitud | Likelihood | 4 |
+
+*Tabla F.1. Glosario español-inglés de los términos clave del libro.*
+
+## F.1 Cómo leer las salidas de R
+
+| En la salida de R | Significado |
+| --- | --- |
+| `Estimate` | Estimación del parámetro |
+| `Std. Error` | Error estándar |
+| `t value`, `z value` | Estadístico de prueba |
+| `Pr(>\|t\|)`, `p-value` | Valor p bilateral |
+| `conf.int`, `95 percent confidence interval` | Intervalo de confianza del 95 % |
+| `df`, `Df` | Grados de libertad |
+| `Sum Sq`, `Mean Sq` | Suma de cuadrados, cuadrado medio |
+| `Residual standard error` | Error estándar de la regresión |
+| `Multiple R-squared`, `Adjusted R-squared` | $R^2$ y $R^2$ ajustado |
+| `alternative hypothesis: true ... is not equal to` | La alternativa es bilateral |
+| `sample estimates` | Estimaciones muestrales |
+| `diff`, `lwr`, `upr`, `p adj` | Diferencia, límites del intervalo simultáneo y valor p ajustado (Tukey) |
+| `Null deviance`, `Residual deviance` | Devianza del modelo sin variables y del modelo ajustado |
+
+*Tabla F.2. Términos que aparecen en las salidas de las funciones de R usadas en el libro.*
