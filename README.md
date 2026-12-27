@@ -2,7 +2,7 @@
 
 **Conocer en parte, decidir con evidencia** · Sitio de código del libro de texto del curso IS-241 Estadística Inferencial (edición 2027), de Dodanim Castillo A.
 
-Sitio publicado: <https://dcastillo024.github.io/inferencia-con-r/>
+Sitio publicado: <https://dcastillo024.github.io/inferencia-con-R/>
 
 ## Contenido
 
